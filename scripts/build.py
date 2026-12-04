@@ -176,6 +176,7 @@ def clean_body_line(line: str) -> str:
 WIDGET_LINE = re.compile(
     r"(예약하기|예약\s*바로가기|예약하세요|최저가|할인\s*쿠폰|쿠폰|>>\s*할인|"
     r"여기서\s*잠깐|할인\s*(?:가격|적용)|더\s*저렴|저렴!!|비교했을|가격은\s*거의|하단의\s*할인|"
+    r"할인가로|미리\s*구매|구매하고\s*가|예약하고\s*가|세일하는\s*곳|아래에서\s*(?:신청|구매|예약)|"
     r"자세히\s*보기|특가\s*보기|가격\s*비교|사이트를?\s*비교|사진\s*설명을\s*입력하세요|"
     r"이미지\s*썸네일|링크\s*복사|블로그\s*위젯|여기어때|마이리얼트립|아고다|트립닷컴|"
     r"클룩|부킹닷컴|야놀자|인터파크|하나투어|모두투어)",
@@ -375,12 +376,17 @@ def select_blocks(
     """
     out: list[tuple[str, str]] = []
     total = 0
-    for kind, text in blocks:
+    # 소제목 뒤에 남은 본문 양(결론·총평이 진짜 마무리 구간인지 판단)
+    suffix = [0] * (len(blocks) + 1)
+    for i in range(len(blocks) - 1, -1, -1):
+        suffix[i] = suffix[i + 1] + len(blocks[i][1])
+    for i, (kind, text) in enumerate(blocks):
         if kind == "h2":
             if total >= max_chars:
                 break
-            # 결론·총평 소제목 앞에서는 분량이 모자라도 더 들어가지 않는다(반전·결말 노출 방지).
-            if total >= stop_floor and STOP_HEADING.search(text):
+            # 마무리 구간(소제목 뒤 본문이 얼마 남지 않은 경우)의 결론·총평 소제목 앞에서는
+            # 분량이 모자라도 더 들어가지 않는다(반전·결말 노출 방지).
+            if total >= stop_floor and STOP_HEADING.search(text) and suffix[i] < 500:
                 break
             out.append((kind, text))
             total += len(text)
