@@ -152,10 +152,18 @@ def group_lines(lines: list[str], target: int = 170) -> list[str]:
     return out
 
 
+BODY_DROP = re.compile(r"^(#|함께 보면 좋은 정보|이웃추가|서로이웃|블로그 구독|카테고리 이동|TOP$)")
+
+
 def load_body(post: dict) -> list[str]:
     path = CACHE_DIR / f"{post['id']}.txt"
     if path.exists():
-        lines = [ln.strip() for ln in path.read_text(encoding="utf-8").split("\n") if ln.strip()]
+        lines = []
+        for ln in path.read_text(encoding="utf-8").split("\n"):
+            ln = ln.strip()
+            if not ln or BODY_DROP.match(ln):
+                continue
+            lines.append(ln)
         if len(" ".join(lines)) >= 120:
             return lines
     return []

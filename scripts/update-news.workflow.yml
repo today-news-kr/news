@@ -1,0 +1,53 @@
+name: 뉴스 자동 업데이트
+
+on:
+  schedule:
+    # KST 07:30 / 12:30 / 20:30
+    - cron: "30 22 * * *"
+    - cron: "30 3 * * *"
+    - cron: "30 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-news
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: 파이썬 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 이미지 처리 도구 설치 (없어도 빌드는 계속)
+        run: pip install --quiet --disable-pip-version-check pillow || true
+
+      - name: 사이트 빌드 (RSS 수집 · 기사 페이지 · 사이트맵)
+        run: python3 scripts/build.py
+
+      - name: 빌드 검증
+        run: python3 scripts/verify.py
+
+      - name: 변경분 커밋 · 푸시
+        run: |
+          git config user.name "infotoday-news-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "변경 사항 없음"
+            exit 0
+          fi
+          COUNT=$(git diff --cached --numstat -- 'p/*.html' | wc -l | tr -d ' ')
+          STAMP=$(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')
+          git commit -m "chore: 뉴스 자동 업데이트 ${STAMP} KST (기사 페이지 ${COUNT}건 변경)"
+          git push origin HEAD:main
