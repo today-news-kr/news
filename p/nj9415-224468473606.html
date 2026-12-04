@@ -107,12 +107,12 @@ button{font:inherit}
 .body p{margin:0 0 18px}
 .body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
 .body .lead{font-size:1.15rem;line-height:1.85;font-weight:600;color:var(--ink)}
-.src{margin:30px 0 6px;padding:20px 18px 22px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
-.src p{margin:0 0 14px;font-size:.9rem;color:var(--ink);line-height:1.65}
-.src p.fine{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}
-.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:13px 22px;border-radius:10px;font-size:.95rem}
+.src{margin:30px 0 0;padding:0;background:none;border:0}
+.src-note{margin:0 0 12px;font-size:.9rem;color:var(--muted);line-height:1.65}
+.src .fine{margin:12px 0 0;font-size:.78rem;color:var(--muted);line-height:1.6}
+.cta{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:16px 24px;border-radius:10px;font-size:1.02rem;letter-spacing:-.01em;max-width:460px}
 .cta:hover{background:#025E2E}
-.keywords{margin:24px 0;display:flex;gap:6px;flex-wrap:wrap}
+.keywords{margin:26px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .keywords span{font-size:.77rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 .pn{display:flex;gap:16px;justify-content:space-between;margin:28px 0;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
 .pn a{max-width:49%;color:var(--muted);font-weight:600}
@@ -220,13 +220,13 @@ button{font:inherit}
       <span>·</span><span>인포투데이 뉴스</span>
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/nj9415-224468473606.jpg" alt="변기 밤새 물 흐르는 소리, 그냥 두면 수도요금 10만원 폭탄!" width="800" height="450" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
-    <div class="body"><p class="lead">변기 물샘, 레버를 내린 뒤에도 쉭 소리가 계속 난다면 필밸브부터 확인하세요 한밤중 화장실 쪽에서 들려오는 &#x27;쉭-&#x27; 하는 날카로운 급수 소리나 졸졸 흐르는 물소리에 잠을 설치신 적 있으실 거예요.</p><p>변기 레버를 내린 뒤 물이 다 찼는데도 소리가 멈추지 않거나 주기적으로 물 채워지는 소리가 난다면 분명 어딘가에서 물이 새고 있는 중이죠.</p><p>변기 물샘은 당장 눈앞에 넘치지 않다 보니 대수롭지 않게 방치하기 쉽지만, 한 달 뒤 10만 원이 훌쩍 넘는 수도세 고지서를 받고 경악하게 된답니다.</p><p>소음과 누수의 주원인은 물탱크 내부에서 수위를 조절해 주는 필밸브(볼탑) 고장이거나 바닥 고무마개의 경화 현상이 90% 이상을 차지해요.</p><p>출장 기사님을 부르면 7~10만 원이 드는 변기 물샘 수리를 단돈 1만 원대 부속품으로 20분 만에 끝내는 자가진단 및 교체법을 완벽 정리해 드릴게요.</p><p>핵심 목차 한눈에 보기</p><h2>물탱크에서 멈추지 않는 &#x27;쉭&#x27; 소리와 오버플로우 누수</h2><h2>바닥 고무마개(사이펀 마개) 경화와 도기 물고임 누수</h2><h2>방치하면 한 달 수도세 10만 원 폭탄 나오는 이유</h2><h2>앵글밸브 차단과 잔수 배출 등 안전한 분해 3단계</h2><h2>1만 원대 만능 필밸브 셀프 교체와 정상 수위 세팅</h2><h2>물탱크에서 멈추지 않는 &#x27;쉭&#x27; 소리와 오버플로우 누수</h2><p>양변기 도기 물탱크 뚜껑을 열고 내부 수위와 부속품 작동 상태를 점검하는 실사 변기 물소리가 끊이지 않을 때 가장 먼저 해야 할 일은 무거운 도기 물탱크 뚜껑을 조심스럽게 들어 올려보는 것이에요.</p><p>정상 상태라면 레버를 누른 뒤 약 1분 이내에 물이 차오르고 밸브가 딸깍 닫히며 완전한 정적이 찾아와야 하거든요.</p></div>
-    
+    <div class="body"><p class="lead">변기 물샘, 레버를 내린 뒤에도 쉭 소리가 계속 난다면 필밸브부터 확인하세요 한밤중 화장실 쪽에서 들려오는 &#x27;쉭-&#x27; 하는 날카로운 급수 소리나 졸졸 흐르는 물소리에 잠을 설치신 적 있으실 거예요.</p><p>변기 레버를 내린 뒤 물이 다 찼는데도 소리가 멈추지 않거나 주기적으로 물 채워지는 소리가 난다면 분명 어딘가에서 물이 새고 있는 중이죠.</p><p>변기 물샘은 당장 눈앞에 넘치지 않다 보니 대수롭지 않게 방치하기 쉽지만, 한 달 뒤 10만 원이 훌쩍 넘는 수도세 고지서를 받고 경악하게 된답니다.</p><p>소음과 누수의 주원인은 물탱크 내부에서 수위를 조절해 주는 필밸브(볼탑) 고장이거나 바닥 고무마개의 경화 현상이 90% 이상을 차지해요.</p><p>출장 기사님을 부르면 7~10만 원이 드는 변기 물샘 수리를 단돈 1만 원대 부속품으로 20분 만에 끝내는 자가진단 및 교체법을 완벽 정리해 드릴게요.</p><p>핵심 목차 한눈에 보기</p><h2>물탱크에서 멈추지 않는 &#x27;쉭&#x27; 소리와 오버플로우 누수</h2><p>양변기 도기 물탱크 뚜껑을 열고 내부 수위와 부속품 작동 상태를 점검하는 실사 변기 물소리가 끊이지 않을 때 가장 먼저 해야 할 일은 무거운 도기 물탱크 뚜껑을 조심스럽게 들어 올려보는 것이에요.</p><p>정상 상태라면 레버를 누른 뒤 약 1분 이내에 물이 차오르고 밸브가 딸깍 닫히며 완전한 정적이 찾아와야 하거든요.</p><p>하지만 물이 계속 차올라 중앙 원통형 오버플로우 관 상단으로 콸콸 넘쳐흘러 들어간다면 필밸브의 수위 차단 기능이 망가진 상태랍니다.</p><p>물탱크 안의 물이 멈추지 않고 변기 도기 안쪽으로 24시간 내내 흘러내리면서 하수구로 버려지고 있는 셈이에요.</p><p>부레(플로트)를 손으로 살짝 들어 올렸을 때도 소리가 멈추지 않는다면 필밸브 내부 고무 패킹이 삭아 압력을 막지 못하는 것이랍니다.</p><h2>바닥 고무마개(사이펀 마개) 경화와 도기 물고임 누수</h2><p>물탱크 내부 필밸브에서 고압의 물줄기가 멈추지 않고 쉭 소리를 내며 분사되는 상태 실사 물탱크 수위는 정상인데 몇 분 간격으로 갑자기 &#x27;쉬익&#x27; 하고 물이 스스로 보충되는 소리가 난다면 바닥 마개를 점검해야 해요.</p><p>변기 바닥 배수구를 막아주는 고무 플래퍼(사이펀 덮개)는 수돗물의 염소 성분에 2~3년 노출되면 고무가 딱딱하게 굳어버리거든요.</p></div>
     <div class="src">
-      <p><strong>자세한 사진·상세 후기·최저가 확인은 네이버 블로그 원문에서 이어집니다.</strong></p>
+      <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
       <a class="cta" href="https://blog.naver.com/nj9415/224468473606" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
       <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
     </div>
+    
   </article>
   </div>
   <aside class="art-side" aria-label="제휴 할인 배너">

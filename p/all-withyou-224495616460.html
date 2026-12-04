@@ -107,12 +107,12 @@ button{font:inherit}
 .body p{margin:0 0 18px}
 .body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
 .body .lead{font-size:1.15rem;line-height:1.85;font-weight:600;color:var(--ink)}
-.src{margin:30px 0 6px;padding:20px 18px 22px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
-.src p{margin:0 0 14px;font-size:.9rem;color:var(--ink);line-height:1.65}
-.src p.fine{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}
-.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:13px 22px;border-radius:10px;font-size:.95rem}
+.src{margin:30px 0 0;padding:0;background:none;border:0}
+.src-note{margin:0 0 12px;font-size:.9rem;color:var(--muted);line-height:1.65}
+.src .fine{margin:12px 0 0;font-size:.78rem;color:var(--muted);line-height:1.6}
+.cta{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:16px 24px;border-radius:10px;font-size:1.02rem;letter-spacing:-.01em;max-width:460px}
 .cta:hover{background:#025E2E}
-.keywords{margin:24px 0;display:flex;gap:6px;flex-wrap:wrap}
+.keywords{margin:26px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .keywords span{font-size:.77rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 .pn{display:flex;gap:16px;justify-content:space-between;margin:28px 0;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
 .pn a{max-width:49%;color:var(--muted);font-weight:600}
@@ -219,13 +219,13 @@ button{font:inherit}
       <span>·</span><span>인포투데이 뉴스</span>
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/all-withyou-224495616460.jpg" alt="11월 28일 금시세 전망 | 69만원 반등, 이제 하락은 끝났나?" width="800" height="450" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
-    <div class="body"><h2>안전자산이라 믿었던 금값이</h2><p class="lead">올해 1월 고점보다 30% 넘게 빠지면서 고민이 많으시죠. 주말인 11월 28일 오늘, 한국금거래소 순금 한 돈이 69만 1,000원으로 반등했어요.</p><p>어제 하루만 14,000원이 오르며 숨을 고르는 모습인데, 아직 마음을 놓긴 일러요.</p><p>지금이 진짜 바닥 구간인지, 아니면 한 번 더 출렁일지 핵심만 쉽게 짚어드릴게요.</p><h2>오늘 금시세·전고점 대비 낙폭</h2><p>18K · 14K (3.75g) 제품별 시세 437,400 / 339,200 순금 24K 한 돈(3.75g)은 살 때 691,000원이에요.</p><p>팔 때는 595,000원으로 살 때와 96,000원 차이죠. 실물 금은 부가세 10%와 유통 마진이 붙기 때문에 사는 순간 약 13.8%의 격차를 안고 시작한다는 뜻이에요.</p><p>올해 1월 한 돈 112만 원대 고점에 1,000만 원을 샀다면 오늘 팔 때 기준 가치는 약 531만 원 선으로 줄었어요.</p><p>주말이라 KRX 금시장과 국제 금 시장은 휴장이라 금요일 끝값 기준이에요.</p><h2>금값 급락 부른 3대 악재</h2><p>첫째는 미국 연준의 추가 금리 인상 압박이에요. 12월 FOMC에서 금리를</p><h2>25%p 올릴 확률이 99%대로</h2><p>반영되면서 이자가 없는 금은 매력이 크게 떨어졌어요. 국채나 예금 금리가 높을수록 금을 들고 있을 때 포기하는 이자 기회비용이 커지거든요.</p></div>
-    
+    <div class="body"><h2>안전자산이라 믿었던 금값이</h2><p class="lead">올해 1월 고점보다 30% 넘게 빠지면서 고민이 많으시죠. 주말인 11월 28일 오늘, 한국금거래소 순금 한 돈이 69만 1,000원으로 반등했어요.</p><p>어제 하루만 14,000원이 오르며 숨을 고르는 모습인데, 아직 마음을 놓긴 일러요.</p><p>지금이 진짜 바닥 구간인지, 아니면 한 번 더 출렁일지 핵심만 쉽게 짚어드릴게요.</p><h2>오늘 금시세·전고점 대비 낙폭</h2><p>18K · 14K (3.75g) 제품별 시세 437,400 / 339,200 순금 24K 한 돈(3.75g)은 살 때 691,000원이에요.</p><p>팔 때는 595,000원으로 살 때와 96,000원 차이죠. 실물 금은 부가세 10%와 유통 마진이 붙기 때문에 사는 순간 약 13.8%의 격차를 안고 시작한다는 뜻이에요.</p><p>올해 1월 한 돈 112만 원대 고점에 1,000만 원을 샀다면 오늘 팔 때 기준 가치는 약 531만 원 선으로 줄었어요.</p><p>주말이라 KRX 금시장과 국제 금 시장은 휴장이라 금요일 끝값 기준이에요.</p><h2>금값 급락 부른 3대 악재</h2><p>첫째는 미국 연준의 추가 금리 인상 압박이에요. 12월 FOMC에서 금리를</p><h2>25%p 올릴 확률이 99%대로</h2><p>반영되면서 이자가 없는 금은 매력이 크게 떨어졌어요. 국채나 예금 금리가 높을수록 금을 들고 있을 때 포기하는 이자 기회비용이 커지거든요.</p><p>둘째는 한국은행도 11월 26일 기준금리를 3.25%로 올렸고 원·달러 환율도 1,337원대로 강달러 흐름이 이어졌어요.</p><p>셋째는 AI 기술주 급락 속에 투자자들이 현금을 확보하려고 금까지 함께 판 영향이에요.</p><h2>3400달러 지지 vs 중앙은행 수급</h2><p>월가에서도 단기와 장기의 시선이 엇갈리고 있어요. HSBC는 기술지표상 강한 과매도 신호가 떴지만, 증시 매도가 이어지면 3,400달러도 깨질 수 있다고 경고했어요.</p><p>반면 세계금협회(WGC)를 보면 중국 인민은행은 24개월 연속 금을 사들이고 있어요.</p><p>올해 1~10월에만 약 129톤을 순매수하며 달러 의존도를 꾸준히 낮추는 중이에요.</p><p>골드만삭스도 중앙은행의 구조적 매수 덕분에 2027년 말 4,650달러 회복을 전망했어요.</p><h2>국내 환율·지금 대응 전략</h2><p>지금처럼 변동성이 큰 장에선 한 번에 전액 매수하기보다 나눠서 접근하는 게 좋아요.</p></div>
     <div class="src">
-      <p><strong>자세한 사진·상세 후기·최저가 확인은 네이버 블로그 원문에서 이어집니다.</strong></p>
+      <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
       <a class="cta" href="https://blog.naver.com/all-withyou/224495616460" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
       <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
     </div>
+    
   </article>
   <nav class="pn" aria-label="이전·다음 기사"><a class="prev" href="/p/all-withyou-224495617751.html">← AI 비서 피클 초대코드 9SWDPB 초대장 무료 리셋 티켓 받는 법</a><a class="next" href="/p/rkwhr83-224495612001.html">11월 28일 엔화 달러 환율, 월요일 더 오르기전에 사야하나 →</a></nav>
     <section class="related">

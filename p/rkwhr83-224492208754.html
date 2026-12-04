@@ -107,12 +107,12 @@ button{font:inherit}
 .body p{margin:0 0 18px}
 .body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
 .body .lead{font-size:1.15rem;line-height:1.85;font-weight:600;color:var(--ink)}
-.src{margin:30px 0 6px;padding:20px 18px 22px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
-.src p{margin:0 0 14px;font-size:.9rem;color:var(--ink);line-height:1.65}
-.src p.fine{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}
-.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:13px 22px;border-radius:10px;font-size:.95rem}
+.src{margin:30px 0 0;padding:0;background:none;border:0}
+.src-note{margin:0 0 12px;font-size:.9rem;color:var(--muted);line-height:1.65}
+.src .fine{margin:12px 0 0;font-size:.78rem;color:var(--muted);line-height:1.6}
+.cta{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:16px 24px;border-radius:10px;font-size:1.02rem;letter-spacing:-.01em;max-width:460px}
 .cta:hover{background:#025E2E}
-.keywords{margin:24px 0;display:flex;gap:6px;flex-wrap:wrap}
+.keywords{margin:26px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .keywords span{font-size:.77rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 .pn{display:flex;gap:16px;justify-content:space-between;margin:28px 0;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
 .pn a{max-width:49%;color:var(--muted);font-weight:600}
@@ -220,13 +220,13 @@ button{font:inherit}
       <span>·</span><span>인포투데이 뉴스</span>
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/rkwhr83-224492208754.jpg" alt="26/27 스키장 셔틀버스 시간표 예약방법 가격 (모나용평 하이원 휘닉스 알펜시아 웰리힐리)" width="800" height="450" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
-    <div class="body"><h2>12월이 다가오면 스키장 교통편부터</h2><p class="lead">검색하게 되는데요. 눈길 운전은 부담되고, 장비까지 들고 기차를 갈아타기도 쉽지 않더라고요.</p><p>그래서 서울에서 바로 출발하는 셔틀버스를 찾는 분이 많아요. 저도 X6+ 시즌패스를 사두고 어느 노선을 탈지 고민했거든요.</p><p>운행 기간부터 시간표, 탑승 장소까지 한 번에 정리했으니 표부터 보세요. 10:00·13:00·14:20·17:00 10:00·13:00·15:00·17:00 10:10·12:30·14:30·16:30 11:00·13:00·17:00 26/27 스키셔틀버스 운행기간 운행 기간은 12월 5일(토)부터 2027년 3월 1일(월)까지예요.</p><p>그전에 스키장이 열리면 서울 일부 노선만 임시로 다녀요. 성수기는 12월 26일부터 2월 14일까지, 비수기는 12월 5일부터 25일과 2월 15일부터 3월 1일이에요.</p><p>하이원은 11월 28일·29일 이틀 먼저 임시 운행하고, 12월 5일부터 정식으로 다녀요.</p><p>구정연휴 2월 5일~9일은 단축 운행해요. 교통시즌권 2차 판매 가격 정리 교통시즌권은 1차 판매가 11월 15일에 끝났고, 2차 판매가 11월 20일부터 12월 6일까지예요.</p><p>2차 가격은 KD통합이 335,000원, X6-Mini 통합권이 295,000원이에요. 1차보다 3만 원 올랐더라고요.</p></div>
-    
+    <div class="body"><h2>12월이 다가오면 스키장 교통편부터</h2><p class="lead">검색하게 되는데요. 눈길 운전은 부담되고, 장비까지 들고 기차를 갈아타기도 쉽지 않더라고요.</p><p>그래서 서울에서 바로 출발하는 셔틀버스를 찾는 분이 많아요. 저도 X6+ 시즌패스를 사두고 어느 노선을 탈지 고민했거든요.</p><p>운행 기간부터 시간표, 탑승 장소까지 한 번에 정리했으니 표부터 보세요. 10:00·13:00·14:20·17:00 10:00·13:00·15:00·17:00 10:10·12:30·14:30·16:30 11:00·13:00·17:00 26/27 스키셔틀버스 운행기간 운행 기간은 12월 5일(토)부터 2027년 3월 1일(월)까지예요.</p><p>그전에 스키장이 열리면 서울 일부 노선만 임시로 다녀요. 성수기는 12월 26일부터 2월 14일까지, 비수기는 12월 5일부터 25일과 2월 15일부터 3월 1일이에요.</p><p>하이원은 11월 28일·29일 이틀 먼저 임시 운행하고, 12월 5일부터 정식으로 다녀요.</p><p>구정연휴 2월 5일~9일은 단축 운행해요. 교통시즌권 2차 판매 가격 정리 교통시즌권은 1차 판매가 11월 15일에 끝났고, 2차 판매가 11월 20일부터 12월 6일까지예요.</p><p>2차 가격은 KD통합이 335,000원, X6-Mini 통합권이 295,000원이에요. 1차보다 3만 원 올랐더라고요.</p><p>X6-Mini는 용평·알펜시아, 하이원, 웰리힐리까지 탈 수 있고 휘닉스는 빠져요. X6+ 시즌패스를 산 분만 살 수 있어요.</p><p>한 곳만 간다면 용평 275,000원, 하이원 285,000원, 휘닉스 260,000원, 웰리힐리 235,000원이에요.</p><p>스키셔틀버스 예약 방법과 마감 스키셔틀버스 예약은 시즌권과 따로예요. 예약이 없으면 버스가 아예 서지 않는 노선도 있거든요.</p><p>공식 사이트에서 버스예약을 누르고, 날짜와 노선, 탑승지를 고른 뒤 이름과 연락처만 넣고 결제하면 휴대폰으로 모바일 티켓이 와요.</p><p>예약은 3주 전부터 열리고, 모나용평과 알펜시아는 4주 전부터예요. 리조트행 오전 버스는 전날 17시, 오후·야간은 4시간 전에 마감돼요.</p><p>예약 없이 타거나 예약하고 안 타면 편도 2,000원이 붙어요. 지정석이 아니라 5분 전 도착하세요.</p></div>
     <div class="src">
-      <p><strong>자세한 사진·상세 후기·최저가 확인은 네이버 블로그 원문에서 이어집니다.</strong></p>
+      <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
       <a class="cta" href="https://blog.naver.com/rkwhr83/224492208754" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
       <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
     </div>
+    
   </article>
   </div>
   <aside class="art-side" aria-label="제휴 할인 배너">

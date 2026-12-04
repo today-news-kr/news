@@ -107,12 +107,12 @@ button{font:inherit}
 .body p{margin:0 0 18px}
 .body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
 .body .lead{font-size:1.15rem;line-height:1.85;font-weight:600;color:var(--ink)}
-.src{margin:30px 0 6px;padding:20px 18px 22px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
-.src p{margin:0 0 14px;font-size:.9rem;color:var(--ink);line-height:1.65}
-.src p.fine{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}
-.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:13px 22px;border-radius:10px;font-size:.95rem}
+.src{margin:30px 0 0;padding:0;background:none;border:0}
+.src-note{margin:0 0 12px;font-size:.9rem;color:var(--muted);line-height:1.65}
+.src .fine{margin:12px 0 0;font-size:.78rem;color:var(--muted);line-height:1.6}
+.cta{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:16px 24px;border-radius:10px;font-size:1.02rem;letter-spacing:-.01em;max-width:460px}
 .cta:hover{background:#025E2E}
-.keywords{margin:24px 0;display:flex;gap:6px;flex-wrap:wrap}
+.keywords{margin:26px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .keywords span{font-size:.77rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 .pn{display:flex;gap:16px;justify-content:space-between;margin:28px 0;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
 .pn a{max-width:49%;color:var(--muted);font-weight:600}
@@ -219,13 +219,13 @@ button{font:inherit}
       <span>·</span><span>인포투데이 뉴스</span>
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/all-withyou-224502757059.jpg" alt="&quot;달러 지금 샀다가 손해 본다!&quot; 달러 적금 vs 환율 ETF, 위험 차이 따져봤습니다" width="743" height="418" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
-    <div class="body"><p class="lead">요즘 원/달러 환율이 하루가 다르게 출렁이다 보니 달러 자산을 조금씩 모아 두려는 분들이 많아졌더라고요.</p><p>12월 FOMC 금리 결정을 앞두고 한미 금리차 확대 우려까지 겹치면서 환율 변동성에 대한 관심도 커졌죠.</p><p>그런데 막상 달러 투자를 시작하려고 보면 은행에서 드는 달러 적금과 증권사에서 사는 달러 선물 ETF 중에 무엇을 골라야 할지 헷갈리곤 해요.</p><p>두 상품의 수익 구조와 세금, 주의할 리스크를 알기 쉽게 비교해 드릴게요. 은행 달러 적금·외화예금 특징 은행 달러 적금과 외화 정기예금은 말 그대로 내 통장에 실제 달러를 적립해 두고 이자를 받는 방식이에요.</p><p>가장 큰 장점은 은행 예금자보호법에 따라 원리금 5,000만 원까지 보호 되고, 만기 뒤에 환전해서 해외여행 자금이나 미국 주식 매수용으로 바로 써도 된다는 실용성에 있어요.</p><p>그리고 원/달러 환율이 올라서 얻은 환차익에 대해서는 비과세 혜택을 받는다는 점도 매력적이죠(이자에 대한 15.4% 세금만 원천징수).</p><p>다만 단점도 분명히 존재하는데요. 은행 창구나 앱에서 원화를 달러로 바꾸고 다시 찾을 때 환전 수수료 (스프레드)가 발생해요.</p><p>80~90% 환율 우대를 받더라도 잦은 매매는 수수료 부담으로 돌아오기 때문에 1년 이상 들고 갈 목돈에 어울려요.</p></div>
-    <div class="keywords" aria-label="키워드"><span>달러적금</span><span>환율ETF</span><span>달러투자</span><span>미국달러선물ETF</span><span>환율변동기재테크</span><span>외화예금비과세</span><span>환테크방법</span><span>달러분할매수</span></div>
+    <div class="body"><p class="lead">요즘 원/달러 환율이 하루가 다르게 출렁이다 보니 달러 자산을 조금씩 모아 두려는 분들이 많아졌더라고요.</p><p>12월 FOMC 금리 결정을 앞두고 한미 금리차 확대 우려까지 겹치면서 환율 변동성에 대한 관심도 커졌죠.</p><p>그런데 막상 달러 투자를 시작하려고 보면 은행에서 드는 달러 적금과 증권사에서 사는 달러 선물 ETF 중에 무엇을 골라야 할지 헷갈리곤 해요.</p><p>두 상품의 수익 구조와 세금, 주의할 리스크를 알기 쉽게 비교해 드릴게요. 은행 달러 적금·외화예금 특징 은행 달러 적금과 외화 정기예금은 말 그대로 내 통장에 실제 달러를 적립해 두고 이자를 받는 방식이에요.</p><p>가장 큰 장점은 은행 예금자보호법에 따라 원리금 5,000만 원까지 보호 되고, 만기 뒤에 환전해서 해외여행 자금이나 미국 주식 매수용으로 바로 써도 된다는 실용성에 있어요.</p><p>그리고 원/달러 환율이 올라서 얻은 환차익에 대해서는 비과세 혜택을 받는다는 점도 매력적이죠(이자에 대한 15.4% 세금만 원천징수).</p><p>다만 단점도 분명히 존재하는데요. 은행 창구나 앱에서 원화를 달러로 바꾸고 다시 찾을 때 환전 수수료 (스프레드)가 발생해요.</p><p>80~90% 환율 우대를 받더라도 잦은 매매는 수수료 부담으로 돌아오기 때문에 1년 이상 들고 갈 목돈에 어울려요.</p><p>증권사 달러 환율 ETF 특징 반면 증권사 계좌에서 주식처럼 사고 파는 달러 선물 ETF(미국달러선물 추종 상품 등)는 단기 환율 변동에 빠르게 대응하고 싶을 때 유리해요.</p><p>환전 절차를 거칠 필요 없이 원화로 1주 단위 소액 거래가 가능하고, 거래 시간 중 원할 때 즉시 팔아서 현금화할 수 있는 환금성이 뛰어나죠.</p><p>하지만 은행 달러 적금과 완전히 다른 세금 구조가 발목을 잡기도 해요. 국내 상장 달러 선물 ETF는 매매차익 에 15.4% 배당소득세가 부과되고, 금융소득이 연 2,000만 원을 넘으면 종합소득세 합산 대상이 될 수 있어요.</p><p>게다가 선물 계약을 다음 달로 넘기는 과정에서 미세한 롤오버 비용과 운용 보수가 빠져나가니, 장기 보유할수록 수수료가 누적된다는 점은 꼭 염두에 두셔야 한답니다. 만약 절세 계좌인 ISA 안에서 매매하면 세금 부담을 줄일 수 있으니 계좌 선택도 중요해요.</p></div>
     <div class="src">
-      <p><strong>자세한 사진·상세 후기·최저가 확인은 네이버 블로그 원문에서 이어집니다.</strong></p>
+      <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
       <a class="cta" href="https://blog.naver.com/all-withyou/224502757059" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
       <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
     </div>
+    <div class="keywords" aria-label="키워드"><span>달러적금</span><span>환율ETF</span><span>달러투자</span><span>미국달러선물ETF</span><span>환율변동기재테크</span><span>외화예금비과세</span><span>환테크방법</span><span>달러분할매수</span></div>
   </article>
   <nav class="pn" aria-label="이전·다음 기사"><a class="prev" href="/p/all-withyou-224502700239.html">← &quot;병원 영수증 없어도&quot; 놓친 실손보험금 3년 치 찾는다!</a><a class="next" href="/p/all-withyou-224496356053.html">샥즈 오픈닷2 E320 후기, 귀 안 아픈 오픈형 이어폰 색상 이어커프 연결 및 사용 방법 →</a></nav>
     <section class="related">

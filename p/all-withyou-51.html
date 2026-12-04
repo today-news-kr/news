@@ -107,12 +107,12 @@ button{font:inherit}
 .body p{margin:0 0 18px}
 .body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
 .body .lead{font-size:1.15rem;line-height:1.85;font-weight:600;color:var(--ink)}
-.src{margin:30px 0 6px;padding:20px 18px 22px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
-.src p{margin:0 0 14px;font-size:.9rem;color:var(--ink);line-height:1.65}
-.src p.fine{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}
-.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:13px 22px;border-radius:10px;font-size:.95rem}
+.src{margin:30px 0 0;padding:0;background:none;border:0}
+.src-note{margin:0 0 12px;font-size:.9rem;color:var(--muted);line-height:1.65}
+.src .fine{margin:12px 0 0;font-size:.78rem;color:var(--muted);line-height:1.6}
+.cta{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:16px 24px;border-radius:10px;font-size:1.02rem;letter-spacing:-.01em;max-width:460px}
 .cta:hover{background:#025E2E}
-.keywords{margin:24px 0;display:flex;gap:6px;flex-wrap:wrap}
+.keywords{margin:26px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .keywords span{font-size:.77rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 .pn{display:flex;gap:16px;justify-content:space-between;margin:28px 0;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
 .pn a{max-width:49%;color:var(--muted);font-weight:600}
@@ -219,13 +219,13 @@ button{font:inherit}
       <span>·</span><span>인포투데이 뉴스</span>
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/all-withyou-51.jpg" alt="집에서 15분 거리 연봉 3천만원, 서울 자취 4천만원 직장인보다 욕먹는 이유" width="743" height="418" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
-    <div class="body"><h2>집에서 버스 타고 15분 거리,</h2><p class="lead">연봉 3,000만 원 회사에 만족하며 다니던 신입사원이 있다. 그런데 대학 친구가 옆에서 &quot;요즘 시대에 3천으로 어떡하냐&quot;며 서울로 이직하라고 했다는 글이 올라왔다.</p><p>이 사연 하나에 댓글이 100개 넘게 달리며 의견이 갈렸다. [1. 세전 1,000만 원 차이, 통장엔 얼마나 찍힐까] 연봉 1,000만 원이면 한 달에 83만 원씩 더 받는 셈이다.</p><p>하지만 2026년 4대보험과 소득세를 떼고 나면 실수령액 차이는 그만큼 나지 않는다.</p><p>(2026년 비과세 식대 20만 원·본인 1인 기준) 연봉 3,000만 원: 월 실수령액 약 224만 원 연봉 4,000만 원: 월 실수령액 약 294만 원 통장에 실제로 꽂히는 돈은 한 달에 약 70만 원 차이다.</p><p>[2. 서울 자취 시작하면 바로 빠지는 고정비] 서울에 올라오는 순간 가장 먼저 붙는 게 주거비다.</p><p>2026년 기준 서울 원룸 평균 월세는 62~67만 원 선이다. 여기에 관리비만 평균 8~12만 원이 붙는다.</p><p>전기·가스·수도 요금에 출퇴근 교통비까지 더하면 월 80~90만 원이 그냥 나간다.</p><p>본가에서 안 들던 저녁 식비와 각종 생필품 비용까지 전부 내 월급에서 빠져나간다.</p></div>
-    <div class="keywords" aria-label="키워드"><span>연봉3000실수령액</span><span>연봉4000실수령액</span><span>서울자취비용</span><span>사회초년생재테크</span><span>본가통근</span><span>직장인월급</span><span>생활비절약</span></div>
+    <div class="body"><h2>집에서 버스 타고 15분 거리,</h2><p class="lead">연봉 3,000만 원 회사에 만족하며 다니던 신입사원이 있다. 그런데 대학 친구가 옆에서 &quot;요즘 시대에 3천으로 어떡하냐&quot;며 서울로 이직하라고 했다는 글이 올라왔다.</p><p>이 사연 하나에 댓글이 100개 넘게 달리며 의견이 갈렸다. [1. 세전 1,000만 원 차이, 통장엔 얼마나 찍힐까] 연봉 1,000만 원이면 한 달에 83만 원씩 더 받는 셈이다.</p><p>하지만 2026년 4대보험과 소득세를 떼고 나면 실수령액 차이는 그만큼 나지 않는다.</p><p>(2026년 비과세 식대 20만 원·본인 1인 기준) 연봉 3,000만 원: 월 실수령액 약 224만 원 연봉 4,000만 원: 월 실수령액 약 294만 원 통장에 실제로 꽂히는 돈은 한 달에 약 70만 원 차이다.</p><p>[2. 서울 자취 시작하면 바로 빠지는 고정비] 서울에 올라오는 순간 가장 먼저 붙는 게 주거비다.</p><p>2026년 기준 서울 원룸 평균 월세는 62~67만 원 선이다. 여기에 관리비만 평균 8~12만 원이 붙는다.</p><p>전기·가스·수도 요금에 출퇴근 교통비까지 더하면 월 80~90만 원이 그냥 나간다.</p><p>본가에서 안 들던 저녁 식비와 각종 생필품 비용까지 전부 내 월급에서 빠져나간다.</p><p>결국 연봉 4,000만 원을 받아도 주거비와 생활비를 제하면 실제로 남는 돈은 본가 3,000만 원보다 적거나 비슷한 수준으로 떨어진다.</p><p>[3. 한 달 저축 가능액 직접 비교] 같은 용돈을 쓴다고 가정하고 남는 돈을 계산해 봤다.</p><p>집 15분 거리 연봉 3,000만 원 주거비 0원에 식대 지원까지 받는다. 개인 용돈으로 50~60만 원을 써도 매달 150만 원 이상 모을 수 있다.</p><p>서울 자취 연봉 4,000만 원 월세·관리비·공과금 85만 원에 생활비·식비 70만 원을 쓰면 손에 남는 저축액은 약 130만 원 선이다.</p><p>1년이면 오히려 연봉 3천 쪽이 200만 원 이상 더 모으는 계산이 나온다. [4. 그래도 서울로 옮겨야 하는 기준] 무조건 연봉 3천에 남으라는 건 아니다.</p><p>직장 생활 초반에는 당장 통장 잔고보다 경력과 이직 폭이 중요할 때도 많다. 다만 돈 때문에 자취 이직을 고민한다면 두 가지는 계산해 보고 움직여야 한다.</p></div>
     <div class="src">
-      <p><strong>자세한 사진·상세 후기·최저가 확인은 네이버 블로그 원문에서 이어집니다.</strong></p>
+      <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
       <a class="cta" href="https://blog.naver.com/all-withyou/224499475179" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
       <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
     </div>
+    <div class="keywords" aria-label="키워드"><span>연봉3000실수령액</span><span>연봉4000실수령액</span><span>서울자취비용</span><span>사회초년생재테크</span><span>본가통근</span><span>직장인월급</span><span>생활비절약</span></div>
   </article>
   <nav class="pn" aria-label="이전·다음 기사"><a class="prev" href="/p/rkwhr83-224500827091.html">← 케이뱅크 돈나무 모니모 영어 퀴즈 정답 12월 2일 모아보기</a><a class="next" href="/p/all-withyou-10.html">소액생계비대출 신청했다가 부결되는 이유 →</a></nav>
     <section class="related">

@@ -107,12 +107,12 @@ button{font:inherit}
 .body p{margin:0 0 18px}
 .body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
 .body .lead{font-size:1.15rem;line-height:1.85;font-weight:600;color:var(--ink)}
-.src{margin:30px 0 6px;padding:20px 18px 22px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
-.src p{margin:0 0 14px;font-size:.9rem;color:var(--ink);line-height:1.65}
-.src p.fine{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}
-.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:13px 22px;border-radius:10px;font-size:.95rem}
+.src{margin:30px 0 0;padding:0;background:none;border:0}
+.src-note{margin:0 0 12px;font-size:.9rem;color:var(--muted);line-height:1.65}
+.src .fine{margin:12px 0 0;font-size:.78rem;color:var(--muted);line-height:1.6}
+.cta{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:16px 24px;border-radius:10px;font-size:1.02rem;letter-spacing:-.01em;max-width:460px}
 .cta:hover{background:#025E2E}
-.keywords{margin:24px 0;display:flex;gap:6px;flex-wrap:wrap}
+.keywords{margin:26px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .keywords span{font-size:.77rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 .pn{display:flex;gap:16px;justify-content:space-between;margin:28px 0;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
 .pn a{max-width:49%;color:var(--muted);font-weight:600}
@@ -220,13 +220,13 @@ button{font:inherit}
       <span>·</span><span>인포투데이 뉴스</span>
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/all-withyou-224487393230.jpg" alt="에어팟 5세대 한 달 사용 후기, 음질·착용감·노이즈캔슬링 장단점 솔직 리뷰" width="424" height="238" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
-    <div class="body"><h2>귀를 꽉 막는 실리콘 이어팁이 답답해서</h2><p class="lead">늘 오픈형 이어폰만 찾아 쓰게 되잖아요. 저도 오랜 고민 끝에 이번에 애플 에어팟 5세대 무선충전 모델(MKFT4KH/A)을 들였어요.</p><p>유선 충전 기본 모델이랑 딱 3만 원 차이가 나길래 결제 직전까지 고민이 많았거든요.</p><p>막상 받아서 매일 들고 다녀 보니 왜 무선충전 모델로 고르길 잘했는지 체감이 확 오더라고요.</p><p>실제로 써보며 느낀 오픈형 노이즈캔슬링 성능부터 일반 모델과의 3만 원 차이, 사용방법과 배터리, 그리고 케이스 스크래치 팁까지 솔직하게 적어 봐요.</p><p>후기보러가기 19만9천원 유선 vs 22만9천원 무선 차이 애플 공식 가격 기준으로 에어팟 5세대 유선 모델은 199,000원, 제가 고른 무선충전 모델은 229,000원으로 딱 3만 원 차이가 나요.</p><p>단순히 선을 꽂느냐 올려두느냐만 다른 줄 알기 쉬운데 실제 쓰임새 차이가 꽤 크더라고요.</p><p>무선충전 모델은 Qi 무선 충전 패드는 물론 애플워치 충전기 위에도 바로 올려서 충전할 수 있어요.</p><p>자기 전에 워치 충전기 하나만 꽂아 두면 이어폰까지 같이 채워지니 머리맡에 선이 줄어 정말 깔끔해요.</p><p>게다가 무선충전 모델 케이스 바닥에만 스피커가 들어가서 소파 틈에 이어폰을 흘렸을 때 아이폰 &#x27;나의 찾기&#x27;로 소리를 울려 바로 찾을 수 있어요.</p></div>
-    
+    <div class="body"><h2>귀를 꽉 막는 실리콘 이어팁이 답답해서</h2><p class="lead">늘 오픈형 이어폰만 찾아 쓰게 되잖아요. 저도 오랜 고민 끝에 이번에 애플 에어팟 5세대 무선충전 모델(MKFT4KH/A)을 들였어요.</p><p>유선 충전 기본 모델이랑 딱 3만 원 차이가 나길래 결제 직전까지 고민이 많았거든요.</p><p>막상 받아서 매일 들고 다녀 보니 왜 무선충전 모델로 고르길 잘했는지 체감이 확 오더라고요.</p><p>실제로 써보며 느낀 오픈형 노이즈캔슬링 성능부터 일반 모델과의 3만 원 차이, 사용방법과 배터리, 그리고 케이스 스크래치 팁까지 솔직하게 적어 봐요.</p><p>후기보러가기 19만9천원 유선 vs 22만9천원 무선 차이 애플 공식 가격 기준으로 에어팟 5세대 유선 모델은 199,000원, 제가 고른 무선충전 모델은 229,000원으로 딱 3만 원 차이가 나요.</p><p>단순히 선을 꽂느냐 올려두느냐만 다른 줄 알기 쉬운데 실제 쓰임새 차이가 꽤 크더라고요.</p><p>무선충전 모델은 Qi 무선 충전 패드는 물론 애플워치 충전기 위에도 바로 올려서 충전할 수 있어요.</p><p>자기 전에 워치 충전기 하나만 꽂아 두면 이어폰까지 같이 채워지니 머리맡에 선이 줄어 정말 깔끔해요.</p><p>게다가 무선충전 모델 케이스 바닥에만 스피커가 들어가서 소파 틈에 이어폰을 흘렸을 때 아이폰 &#x27;나의 찾기&#x27;로 소리를 울려 바로 찾을 수 있어요.</p><p>저는 이 분실 방지 기능 하나만으로도 3만 원 값어치를 톡톡히 한다고 느꼈어요.</p><p>또 뚜껑을 열자마자 아이폰 화면에 연결 창이 바로 뜨고, 맥북이나 아이패드랑 오갈 때도 전환이 매끄러워 애플 기기 함께 쓰면 역시 편하더라고요.</p><p>오픈형인데 1.5배 좋아진 노이즈캔슬링 가장 궁금했던 건 역시 오픈형 구조에 들어간 액티브 노이즈 캔슬링 성능이었어요.</p><p>전작 에어팟 4 ANC 대비 노캔 성능이 최대 1.5배 좋아졌다고 해서 기대 반 의심 반으로 지하철에서 바로 켜봤거든요.</p><p>실리콘 팁이 없어서 귀 안쪽이 먹먹하게 답답하지 않은데도 주변 웅웅거리는 저음이 부드럽게 깎여 나가서 볼륨을 무리하게 높이지 않아도 되더라고요.</p><p>대화 인지 기능 덕분에 카페에서 주문할 때도 이어폰을 빼지 않고 바로 말을 걸 수 있어서 일상에서 정말 편했어요.</p></div>
     <div class="src">
-      <p><strong>자세한 사진·상세 후기·최저가 확인은 네이버 블로그 원문에서 이어집니다.</strong></p>
+      <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
       <a class="cta" href="https://blog.naver.com/all-withyou/224487393230" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
       <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
     </div>
+    
   </article>
   </div>
   <aside class="art-side" aria-label="제휴 할인 배너">

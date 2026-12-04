@@ -107,12 +107,12 @@ button{font:inherit}
 .body p{margin:0 0 18px}
 .body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
 .body .lead{font-size:1.15rem;line-height:1.85;font-weight:600;color:var(--ink)}
-.src{margin:30px 0 6px;padding:20px 18px 22px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
-.src p{margin:0 0 14px;font-size:.9rem;color:var(--ink);line-height:1.65}
-.src p.fine{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}
-.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:13px 22px;border-radius:10px;font-size:.95rem}
+.src{margin:30px 0 0;padding:0;background:none;border:0}
+.src-note{margin:0 0 12px;font-size:.9rem;color:var(--muted);line-height:1.65}
+.src .fine{margin:12px 0 0;font-size:.78rem;color:var(--muted);line-height:1.6}
+.cta{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:16px 24px;border-radius:10px;font-size:1.02rem;letter-spacing:-.01em;max-width:460px}
 .cta:hover{background:#025E2E}
-.keywords{margin:24px 0;display:flex;gap:6px;flex-wrap:wrap}
+.keywords{margin:26px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .keywords span{font-size:.77rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 .pn{display:flex;gap:16px;justify-content:space-between;margin:28px 0;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
 .pn a{max-width:49%;color:var(--muted);font-weight:600}
@@ -219,13 +219,13 @@ button{font:inherit}
       <span>·</span><span>인포투데이 뉴스</span>
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/all-withyou-224485796665.jpg" alt="2026 육아휴직 급여 첫 3개월 월 250만원, 신청 조건과 사후지급금 폐지 정리" width="800" height="450" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
-    <div class="body"><h2>아이를 돌보려 휴직을 고민해도</h2><p class="lead">당장 줄어드는 월급 때문에 망설이는 부모님들이 정말 많습니다. 하지만 현행 육아휴직 급여는 첫 3개월 상한이 월 250만 원이고, 과거 25%를 떼어 두던 사후지급금도 폐지돼 매달 100% 전액을 받아요.</p><p>부부 맞돌봄 6+6 특례까지 챙기면 초반 소득 공백을 훨씬 크게 줄여서 부담을 덜 수 있습니다.</p><p>구간별 금액과 신청 조건 180일, 주의사항까지 한 번에 정리할게요. [목차 한눈에 보기]</p><h2>첫 3개월 250만원 금액표</h2><h2>사후지급 폐지·6+6 특례</h2><h2>신청 자격 180일·서류</h2><h2>고용24 신청 시기·주의점</h2><h2>첫 3개월 250만원 금액표</h2><p>연 최대 2,310만 원 일반 육아휴직을 쓰면 1~3개월은 통상임금 100% 기준 월 최대 250만 원을 그대로 받습니다.</p><p>4~6개월 차는 월 최대 200만 원, 7개월 이후에는 통상임금 80%에 월 최대 160만 원이 지급되며 1년 합산 최대 2,310만 원까지 나와요.</p><p>예전 상한 150만 원 시절과 비교해 초기 6개월 지원 폭이 커지면서 휴직 결심 문턱이 확 낮아졌습니다.</p><p>만약 통상임금이 250만 원보다 적더라도 최소 하한액 70만 원은 보장되며 세금 공제 부담이 적어서 실수령 체감이 상당히 괜찮은 편이에요.</p><h2>사후지급 폐지·6+6 특례</h2><p>실수령에서 가장 반가운 변화는 사후지급금 25% 제도의 폐지입니다. 과거엔 급여 25%를 남겨 두었다가 복직 후 6개월을 채워야 줬지만, 이제는 휴직 기간 중 매달 100% 전액이 바로 입금됩니다.</p></div>
-    
+    <div class="body"><h2>아이를 돌보려 휴직을 고민해도</h2><p class="lead">당장 줄어드는 월급 때문에 망설이는 부모님들이 정말 많습니다. 하지만 현행 육아휴직 급여는 첫 3개월 상한이 월 250만 원이고, 과거 25%를 떼어 두던 사후지급금도 폐지돼 매달 100% 전액을 받아요.</p><p>부부 맞돌봄 6+6 특례까지 챙기면 초반 소득 공백을 훨씬 크게 줄여서 부담을 덜 수 있습니다.</p><p>구간별 금액과 신청 조건 180일, 주의사항까지 한 번에 정리할게요. [목차 한눈에 보기]</p><h2>첫 3개월 250만원 금액표</h2><p>연 최대 2,310만 원 일반 육아휴직을 쓰면 1~3개월은 통상임금 100% 기준 월 최대 250만 원을 그대로 받습니다.</p><p>4~6개월 차는 월 최대 200만 원, 7개월 이후에는 통상임금 80%에 월 최대 160만 원이 지급되며 1년 합산 최대 2,310만 원까지 나와요.</p><p>예전 상한 150만 원 시절과 비교해 초기 6개월 지원 폭이 커지면서 휴직 결심 문턱이 확 낮아졌습니다.</p><p>만약 통상임금이 250만 원보다 적더라도 최소 하한액 70만 원은 보장되며 세금 공제 부담이 적어서 실수령 체감이 상당히 괜찮은 편이에요.</p><h2>사후지급 폐지·6+6 특례</h2><p>실수령에서 가장 반가운 변화는 사후지급금 25% 제도의 폐지입니다. 과거엔 급여 25%를 남겨 두었다가 복직 후 6개월을 채워야 줬지만, 이제는 휴직 기간 중 매달 100% 전액이 바로 입금됩니다.</p><p>또한 생후 18개월 이내 자녀를 위해 부모가 동시 또는 순차로 휴직하는 6+6 부모육아휴직제를 적용하면 첫 달 각 250만 원부터 올라가 6개월 차엔 각각 최대 450만 원까지 상한선이 크게 올라가요.</p><p>부모가 꼭 같은 달에 쉴 필요 없이 한쪽이 먼저 쓰고 이어서 써도 기간 조건만 맞으면 6+6 특례가 그대로 인정되어 활용도가 높습니다.</p><h2>신청 자격 180일·서류</h2><p>급여를 받기 위한 기본 요건은 휴직 개시일 전 고용보험 피보험단위기간 합산 180일입니다.</p><p>이 180일은 단순 재직 일수가 아니라 실제 임금 지급 기초 일수(무급휴일 제외) 기준이라 보통 주 5일 근속 7~8개월 전후면 요건을 채워요.</p><p>신청 시 회사에서 발급해 주는 육아휴직 확인서와 통상임금을 확인할 근로계약서·급여명세서를 준비하면 심사가 빠르게 넘어갑니다.</p></div>
     <div class="src">
-      <p><strong>자세한 사진·상세 후기·최저가 확인은 네이버 블로그 원문에서 이어집니다.</strong></p>
+      <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
       <a class="cta" href="https://blog.naver.com/all-withyou/224485796665" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
       <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
     </div>
+    
   </article>
   <nav class="pn" aria-label="이전·다음 기사"><a class="prev" href="/p/rkwhr83-30.html">← 다카야마 료칸 best 4, 개인탕·노천탕 비교 결과는?</a><a class="next" href="/p/rkwhr83-224496857514.html">히든베이호텔 1박 후기 조식 뷔페 라운지 할인 가격 여수 노천탕 오션뷰 숙소 추천 →</a></nav>
     <section class="related">

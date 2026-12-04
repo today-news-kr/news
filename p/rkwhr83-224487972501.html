@@ -107,12 +107,12 @@ button{font:inherit}
 .body p{margin:0 0 18px}
 .body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
 .body .lead{font-size:1.15rem;line-height:1.85;font-weight:600;color:var(--ink)}
-.src{margin:30px 0 6px;padding:20px 18px 22px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
-.src p{margin:0 0 14px;font-size:.9rem;color:var(--ink);line-height:1.65}
-.src p.fine{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}
-.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:13px 22px;border-radius:10px;font-size:.95rem}
+.src{margin:30px 0 0;padding:0;background:none;border:0}
+.src-note{margin:0 0 12px;font-size:.9rem;color:var(--muted);line-height:1.65}
+.src .fine{margin:12px 0 0;font-size:.78rem;color:var(--muted);line-height:1.6}
+.cta{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:16px 24px;border-radius:10px;font-size:1.02rem;letter-spacing:-.01em;max-width:460px}
 .cta:hover{background:#025E2E}
-.keywords{margin:24px 0;display:flex;gap:6px;flex-wrap:wrap}
+.keywords{margin:26px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .keywords span{font-size:.77rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 .pn{display:flex;gap:16px;justify-content:space-between;margin:28px 0;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
 .pn a{max-width:49%;color:var(--muted);font-weight:600}
@@ -219,13 +219,13 @@ button{font:inherit}
       <span>·</span><span>인포투데이 뉴스</span>
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/rkwhr83-224487972501.jpg" alt="11월 23일 엔화 환율·환전, 여기서 더 내려간다고??" width="800" height="450" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
-    <div class="body"><h2>일본 여행 날짜가 다가오면</h2><p class="lead">환전할 타이밍을 두고 고민이 생겨요. 바꾸고 나서 더 떨어지면 속이 쓰리고, 기다렸다가 오르면 그것도 아쉽거든요.</p><p>오늘은 아침부터 숫자가 달라졌어요. 11월 23일 100엔은 842.56원이고, 1달러는 1,338.70원에 고시됐어요.</p><p>금요일에 올랐던 폭을 일부 돌려준 자리예요. 이번 주 흐름과 현찰·카드 수수료 차이, 10만 원으로 바꾸면 몇 엔이 되는지까지 한 번에 정리해 드릴게요.</p><p>[ 목차 한눈에 보기]</p><h2>오늘 엔화 환율 100엔 시세</h2><h2>달러 환율 1달러 기준 시세</h2><h2>지난 한 달 환율 흐름 보기</h2><h2>현찰 살 때 팔 때 수수료 차이</h2><h2>수수료 0원 트래블카드 비교</h2><h2>10만 원으로 바꾸면 몇 엔일까</h2><h2>환율·환전 자주 묻는 질문 5가지</h2><p>8. 이번 주 환전 이렇게 준비해요 오늘 엔화 환율 100엔 시세 오늘 엔화 환율은 100엔 기준이에요.</p><p>1엔으로 바꾸면 8.4256원이고, 계산할 때는 100으로 나누면 돼요. 직전 고시보다 5.70원 내렸어요.</p><p>하루 만에 0.67퍼센트 빠진 거예요. 금요일에 848원대까지 올랐다가 월요일 아침에 다시 내려온 거죠.</p><p>현찰로 살 때는 100엔에 857.30원, 팔 때는 827.82원을 받아요. 1만 엔을 사려면 85,730원이고, 지난주 금요일엔 86,310원이었어요.</p><p>같은 1만 엔이 580원 싸진 셈이에요. 여행 날짜가 정해졌다면 필요한 금액을 두세 번에 나눠 사 두세요.</p><p>달러 환율 1달러 기준 시세 오늘 달러 환율은 1,338.70원이고, 1달러 기준 매매기준율이에요.</p><p>직전 고시보다 6.30원 내렸고,</p></div>
-    
+    <div class="body"><h2>일본 여행 날짜가 다가오면</h2><p class="lead">환전할 타이밍을 두고 고민이 생겨요. 바꾸고 나서 더 떨어지면 속이 쓰리고, 기다렸다가 오르면 그것도 아쉽거든요.</p><p>오늘은 아침부터 숫자가 달라졌어요. 11월 23일 100엔은 842.56원이고, 1달러는 1,338.70원에 고시됐어요.</p><p>금요일에 올랐던 폭을 일부 돌려준 자리예요. 이번 주 흐름과 현찰·카드 수수료 차이, 10만 원으로 바꾸면 몇 엔이 되는지까지 한 번에 정리해 드릴게요.</p><p>[ 목차 한눈에 보기]</p><h2>환율·환전 자주 묻는 질문 5가지</h2><p>8. 이번 주 환전 이렇게 준비해요 오늘 엔화 환율 100엔 시세 오늘 엔화 환율은 100엔 기준이에요.</p><p>1엔으로 바꾸면 8.4256원이고, 계산할 때는 100으로 나누면 돼요. 직전 고시보다 5.70원 내렸어요.</p><p>하루 만에 0.67퍼센트 빠진 거예요. 금요일에 848원대까지 올랐다가 월요일 아침에 다시 내려온 거죠.</p><p>현찰로 살 때는 100엔에 857.30원, 팔 때는 827.82원을 받아요. 1만 엔을 사려면 85,730원이고, 지난주 금요일엔 86,310원이었어요.</p><p>같은 1만 엔이 580원 싸진 셈이에요. 여행 날짜가 정해졌다면 필요한 금액을 두세 번에 나눠 사 두세요.</p><p>달러 환율 1달러 기준 시세 오늘 달러 환율은 1,338.70원이고, 1달러 기준 매매기준율이에요.</p><p>직전 고시보다 6.30원 내렸고,</p><h2>47퍼센트 하락한 숫자예요</h2><p>현찰로 살 때는 1,362.12원, 팔 때는 1,315.28원이에요. 100달러를 사면 136,212원이고, 되팔면 131,528원이에요.</p><p>사고팔면 4,684원 차이가 나요. 달러는 엔화보다 오르내림이 커서 급하게 바꾸면 그만큼 손해예요.</p><p>지난 한 달 환율 흐름 보기 한 달 전인 10월 23일 달러는 1,326.00원이었어요.</p><p>지금은 12.70원 오른 자리에서 이번 주를 시작했어요. 지난달 고점은 11월 6일 1,363.50원이었고, 지금은 고점에서 24.80원 내려온 자리예요.</p><p>엔화는 11월 6일 860.66원까지 올랐다가 11월 12일 835.73원으로 내렸고 오늘은 842.56원이에요.</p><p>일주일 전 11월 16일과 비교하면 달러는 2.20원 올랐고, 엔화는 4.31원 올랐어요.</p></div>
     <div class="src">
-      <p><strong>자세한 사진·상세 후기·최저가 확인은 네이버 블로그 원문에서 이어집니다.</strong></p>
+      <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
       <a class="cta" href="https://blog.naver.com/rkwhr83/224487972501" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
       <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
     </div>
+    
   </article>
   <nav class="pn" aria-label="이전·다음 기사"><a class="prev" href="/p/rkwhr83-224488088739.html">← 덕유산 CCTV 실시간 보는 방법 사이트 바로가기, 설천봉 눈꽃 곤도라 주말 사전 예약방법까지</a><a class="next" href="/p/rkwhr83-224487276331.html">신일 파티션히터 2주 사용 후기, 사무실 접이식 발난로 전기세 따뜻함부터 단점까지 →</a></nav>
     <section class="related">

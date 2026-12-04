@@ -107,12 +107,12 @@ button{font:inherit}
 .body p{margin:0 0 18px}
 .body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
 .body .lead{font-size:1.15rem;line-height:1.85;font-weight:600;color:var(--ink)}
-.src{margin:30px 0 6px;padding:20px 18px 22px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
-.src p{margin:0 0 14px;font-size:.9rem;color:var(--ink);line-height:1.65}
-.src p.fine{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}
-.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:13px 22px;border-radius:10px;font-size:.95rem}
+.src{margin:30px 0 0;padding:0;background:none;border:0}
+.src-note{margin:0 0 12px;font-size:.9rem;color:var(--muted);line-height:1.65}
+.src .fine{margin:12px 0 0;font-size:.78rem;color:var(--muted);line-height:1.6}
+.cta{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:16px 24px;border-radius:10px;font-size:1.02rem;letter-spacing:-.01em;max-width:460px}
 .cta:hover{background:#025E2E}
-.keywords{margin:24px 0;display:flex;gap:6px;flex-wrap:wrap}
+.keywords{margin:26px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .keywords span{font-size:.77rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 .pn{display:flex;gap:16px;justify-content:space-between;margin:28px 0;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
 .pn a{max-width:49%;color:var(--muted);font-weight:600}
@@ -219,13 +219,13 @@ button{font:inherit}
       <span>·</span><span>인포투데이 뉴스</span>
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/all-withyou-224497137122.jpg" alt="종합소득세 중간예납 분납 방법, 11월 30일 전 1천만원 기준" width="800" height="450" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
-    <div class="body"><h2>11월 초에 날아온 종합소득세</h2><p class="lead">중간예납 고지서를 보고 금액이 커서 한숨부터 나오신 사장님들 많으시죠. 2026년 중간예납 납부 기한이 바로 이번 11월 30일 월요일까지인데요.</p><p>세액이 1,000만 원을 넘으면 당장 전액을 다 내지 않고 나눌 수 있어요. 그런데 홈택스 어디를 뒤져도 &#x27;분납 신청&#x27; 버튼이 안 보여서 당황하시는 분들이 꽤 있더라고요.</p><p>분납 기준 금액부터 홈택스에서 실제로 나눠 내는 방법, 추계신고까지 마감 전에 꼭 볼 내용만 정리했어요.</p><p>종합소득세 중간예납 납부기간과 기준 중간예납은 올해 1~6월 상반기분 소득세를 미리 절반 내는 제도라서, 보통 작년 종합소득세의 절반이 11월에 고지서로 날아오더라고요.</p><p>올해 2026년 납부 마감일은 11월 30일 월요일이고, 홈택스나 손택스 전자납부는 밤 11시 30분까지 열리니 자정 직전까지 미루면 안 돼요.</p><p>고지서를 잃어버렸거나 못 받았다면 홈택스 &#x27;납부할 세액 조회/납부&#x27;나 손택스 앱에서 바로 확인 가능해요.</p><p>계산된 세액이 50만 원 미만이면 아예 고지서 자체가 안 나오고요. 신규 사업자나 이자·배당·근로소득만 있는 분들도 중간예납 대상에서 빠져요.</p><p>참고로 이렇게 미리 낸 중간예납은 내년 5월 종합소득세 확정신고 때 기납부세액으로 전액 차감되니까</p></div>
-    
+    <div class="body"><h2>11월 초에 날아온 종합소득세</h2><p class="lead">중간예납 고지서를 보고 금액이 커서 한숨부터 나오신 사장님들 많으시죠. 2026년 중간예납 납부 기한이 바로 이번 11월 30일 월요일까지인데요.</p><p>세액이 1,000만 원을 넘으면 당장 전액을 다 내지 않고 나눌 수 있어요. 그런데 홈택스 어디를 뒤져도 &#x27;분납 신청&#x27; 버튼이 안 보여서 당황하시는 분들이 꽤 있더라고요.</p><p>분납 기준 금액부터 홈택스에서 실제로 나눠 내는 방법, 추계신고까지 마감 전에 꼭 볼 내용만 정리했어요.</p><p>종합소득세 중간예납 납부기간과 기준 중간예납은 올해 1~6월 상반기분 소득세를 미리 절반 내는 제도라서, 보통 작년 종합소득세의 절반이 11월에 고지서로 날아오더라고요.</p><p>올해 2026년 납부 마감일은 11월 30일 월요일이고, 홈택스나 손택스 전자납부는 밤 11시 30분까지 열리니 자정 직전까지 미루면 안 돼요.</p><p>고지서를 잃어버렸거나 못 받았다면 홈택스 &#x27;납부할 세액 조회/납부&#x27;나 손택스 앱에서 바로 확인 가능해요.</p><p>계산된 세액이 50만 원 미만이면 아예 고지서 자체가 안 나오고요. 신규 사업자나 이자·배당·근로소득만 있는 분들도 중간예납 대상에서 빠져요.</p><p>참고로 이렇게 미리 낸 중간예납은 내년 5월 종합소득세 확정신고 때 기납부세액으로 전액 차감되니까</p><p>이중으로 세금 내는 건 절대 아니에요. 만약 기한 안에 못 내면 바로 납부지연가산세 3%가 붙고, 하루마다</p><h2>022%씩 계속 불어나니 주의하세요</h2><p>중간예납 분납 기준 1천만원 계산 고지된 중간예납세액이 1,000만 원을 넘는다면 두 번으로 나눠 낼 수 있어요.</p><p>반대로 1,000만 원 이하라면 분납이 안 되니까 기한 내 전액 내야 하죠. 나누는 계산식은 금액 구간에 따라 딱 두 가지로 갈려요. 고지세액이 1,000만 초과 2,000만 원 이하라면 1,000만 원을 넘는 금액만 미뤄요.</p><p>예를 들어 1,400만 원이 나왔으면 11월 30일까지 1,000만 원을 내고, 400만 원은 내년으로 넘기는 식이에요.</p><p>2,000만 원을 넘는다면 전체 세액의 최대 50%까지 분납할 수 있으니까 3,000만 원 고지 시 절반인 1,500만 원만 내면 숨통이 트여요.</p></div>
     <div class="src">
-      <p><strong>자세한 사진·상세 후기·최저가 확인은 네이버 블로그 원문에서 이어집니다.</strong></p>
+      <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
       <a class="cta" href="https://blog.naver.com/all-withyou/224497137122" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
       <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
     </div>
+    
   </article>
   <nav class="pn" aria-label="이전·다음 기사"><a class="prev" href="/p/rkwhr83-28.html">← 도쿄 롯폰기 크리스마스 마켓, 점등시간과 포토존은?</a><a class="next" href="/p/rkwhr83-224497106947.html">여수 오션뷰 가성비 숙소 추천! 깔라까따 호텔 영스위트룸 1박 후기, 조식 수영장 라테라스 윈터빌리지 →</a></nav>
     <section class="related">

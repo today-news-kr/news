@@ -107,12 +107,12 @@ button{font:inherit}
 .body p{margin:0 0 18px}
 .body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
 .body .lead{font-size:1.15rem;line-height:1.85;font-weight:600;color:var(--ink)}
-.src{margin:30px 0 6px;padding:20px 18px 22px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
-.src p{margin:0 0 14px;font-size:.9rem;color:var(--ink);line-height:1.65}
-.src p.fine{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}
-.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:13px 22px;border-radius:10px;font-size:.95rem}
+.src{margin:30px 0 0;padding:0;background:none;border:0}
+.src-note{margin:0 0 12px;font-size:.9rem;color:var(--muted);line-height:1.65}
+.src .fine{margin:12px 0 0;font-size:.78rem;color:var(--muted);line-height:1.6}
+.cta{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:16px 24px;border-radius:10px;font-size:1.02rem;letter-spacing:-.01em;max-width:460px}
 .cta:hover{background:#025E2E}
-.keywords{margin:24px 0;display:flex;gap:6px;flex-wrap:wrap}
+.keywords{margin:26px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .keywords span{font-size:.77rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 .pn{display:flex;gap:16px;justify-content:space-between;margin:28px 0;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
 .pn a{max-width:49%;color:var(--muted);font-weight:600}
@@ -219,13 +219,13 @@ button{font:inherit}
       <span>·</span><span>인포투데이 뉴스</span>
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/all-withyou-53.jpg" alt="연말정산 신용카드 25% 기준은? 세전 연봉 계산법부터 체크카드 전환 시기까지" width="743" height="418" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
-    <div class="body"><h2>12월이 다가오면 연말정산에서</h2><p class="lead">카드 공제를 얼마나 받을 수 있을지 슬슬 계산해 보게 되더라고요. 결론부터 말씀드리면 연말정산 신용카드 25% 보는법은 내 세전 총급여에 0.25를 곱한 뒤 홈택스 미리보기에서 1~9월 사용액을 확인하면 바로 알 수 있어요.</p><p>총급여 25%까지는 어떤 카드를 써도 소득공제가 0원이거든요. 반대로 그 문턱을 넘긴 순간부터는 체크카드 공제율이 신용카드의 두 배라 12월 결제 수단이 꽤 중요해져요.</p><p>[목차 한눈에 보기]</p><h2>연말정산 신용카드 25% 세전 기준</h2><h2>연말정산 신용카드 25% 초과 체크카드</h2><h2>연말정산 신용카드 25% 홈택스 확인</h2><h2>연말정산 신용카드 25% 의료비 중복</h2><p>연말정산 신용카드 25% 세전 기준 많은 분들이 통장에 찍히는 세후 실수령액으로 계산하시는데 세법상 기준은 세전 총급여예요.</p><p>월급명세서에서 비과세 식대나 자가운전보조금을 뺀 연간 급여가 정확한 총급여에 해당하거든요.</p><p>세전 총급여가 4,000만 원이라면 25%인 1,000만 원이 기준선이에요. 총급여 5,000만 원은 1,250만 원, 6,000만 원은 1,500만 원을 넘겨야 그때부터 공제가 계산되기 시작해요.</p><p>1월부터 12월까지 쓴 카드 합계가 1,000만 원을 넘지 못했다면 아쉽게도 카드 공제는 0원이 되죠.</p><p>반대로 중도입사자나 퇴사자라도 재직 기간 받은 세전 총급여의 25%를 똑같이 기준으로 삼아 계산한답니다.</p></div>
-    <div class="keywords" aria-label="키워드"><span>연말정산신용카드25</span><span>연말정산신용카드공제</span><span>연말정산체크카드</span><span>연말정산미리보기</span><span>총급여25</span><span>신용카드소득공제</span><span>체크카드공제율</span><span>연말정산의료비중복</span></div>
+    <div class="body"><h2>12월이 다가오면 연말정산에서</h2><p class="lead">카드 공제를 얼마나 받을 수 있을지 슬슬 계산해 보게 되더라고요. 결론부터 말씀드리면 연말정산 신용카드 25% 보는법은 내 세전 총급여에 0.25를 곱한 뒤 홈택스 미리보기에서 1~9월 사용액을 확인하면 바로 알 수 있어요.</p><p>총급여 25%까지는 어떤 카드를 써도 소득공제가 0원이거든요. 반대로 그 문턱을 넘긴 순간부터는 체크카드 공제율이 신용카드의 두 배라 12월 결제 수단이 꽤 중요해져요.</p><p>[목차 한눈에 보기]</p><h2>연말정산 신용카드 25% 의료비 중복</h2><p>연말정산 신용카드 25% 세전 기준 많은 분들이 통장에 찍히는 세후 실수령액으로 계산하시는데 세법상 기준은 세전 총급여예요.</p><p>월급명세서에서 비과세 식대나 자가운전보조금을 뺀 연간 급여가 정확한 총급여에 해당하거든요.</p><p>세전 총급여가 4,000만 원이라면 25%인 1,000만 원이 기준선이에요. 총급여 5,000만 원은 1,250만 원, 6,000만 원은 1,500만 원을 넘겨야 그때부터 공제가 계산되기 시작해요.</p><p>1월부터 12월까지 쓴 카드 합계가 1,000만 원을 넘지 못했다면 아쉽게도 카드 공제는 0원이 되죠.</p><p>반대로 중도입사자나 퇴사자라도 재직 기간 받은 세전 총급여의 25%를 똑같이 기준으로 삼아 계산한답니다.</p><p>그래서 연말이 오기 전에 내가 올해 어디쯤 와 있는지 꼭 살펴봐야 해요. 공제액이 두 배씩 벌어지더라고요.</p><p>국세청은 총급여 25% 문턱을 채울 때 공제율이 가장 낮은 신용카드부터 우선 차감하는 방식으로 계산해요.</p><p>덕분에 문턱까지는 혜택 좋은 신용카드로 할인이나 적립을 챙기는 게 이득이죠. 반대로 이미 25%를 넘겼다면 남은 12월 한 달은 체크카드나 현금영수증으로 결제하는 편이 나아요.</p><p>또 올해 귀속분부터는 자녀 수에 따라 기본 공제한도도 넓어졌거든요. 총급여 7천만 이하 기본 300만 원, 자녀 1명은 350만 원, 2명 이상이면 400만 원까지 한도가 올라가요.</p><p>총급여 7,000만 원 이하 직장인은 수영장과 체력단련장 시설이용료도 30% 공제에 포함되니 챙겨 보세요.</p><p>연말정산 신용카드 25% 홈택스 확인 직접 영수증을 모아서 계산할 필요 없이 홈택스 연말정산 미리보기를 열면 올해 1~9월 카드 사용액이 바로 떠요.</p></div>
     <div class="src">
-      <p><strong>자세한 사진·상세 후기·최저가 확인은 네이버 블로그 원문에서 이어집니다.</strong></p>
+      <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
       <a class="cta" href="https://blog.naver.com/all-withyou/224497135675" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
       <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
     </div>
+    <div class="keywords" aria-label="키워드"><span>연말정산신용카드25</span><span>연말정산신용카드공제</span><span>연말정산체크카드</span><span>연말정산미리보기</span><span>총급여25</span><span>신용카드소득공제</span><span>체크카드공제율</span><span>연말정산의료비중복</span></div>
   </article>
   <nav class="pn" aria-label="이전·다음 기사"><a class="prev" href="/p/rkwhr83-224498762151.html">← 포항 구룡포 과메기 야채세트 주문 후기! 효능 비린내 없이 먹는 방법 보관방법</a><a class="next" href="/p/all-withyou-224496349849.html">삼성 보조배터리 20000 45W 후기, 기내반입·충전시간·무게·발열까지 →</a></nav>
     <section class="related">

@@ -107,12 +107,12 @@ button{font:inherit}
 .body p{margin:0 0 18px}
 .body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
 .body .lead{font-size:1.15rem;line-height:1.85;font-weight:600;color:var(--ink)}
-.src{margin:30px 0 6px;padding:20px 18px 22px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
-.src p{margin:0 0 14px;font-size:.9rem;color:var(--ink);line-height:1.65}
-.src p.fine{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}
-.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:13px 22px;border-radius:10px;font-size:.95rem}
+.src{margin:30px 0 0;padding:0;background:none;border:0}
+.src-note{margin:0 0 12px;font-size:.9rem;color:var(--muted);line-height:1.65}
+.src .fine{margin:12px 0 0;font-size:.78rem;color:var(--muted);line-height:1.6}
+.cta{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:16px 24px;border-radius:10px;font-size:1.02rem;letter-spacing:-.01em;max-width:460px}
 .cta:hover{background:#025E2E}
-.keywords{margin:24px 0;display:flex;gap:6px;flex-wrap:wrap}
+.keywords{margin:26px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .keywords span{font-size:.77rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 .pn{display:flex;gap:16px;justify-content:space-between;margin:28px 0;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
 .pn a{max-width:49%;color:var(--muted);font-weight:600}
@@ -219,13 +219,13 @@ button{font:inherit}
       <span>·</span><span>인포투데이 뉴스</span>
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/all-withyou-224485761674.jpg" alt="이자 세금1.4%?? 이자 세금 아끼는 2026년 절세통장 2종 혜택과 가입 조건 정리" width="800" height="450" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
-    <div class="body"><h2>은행 정기예금 이자에는 기본적으로</h2><p class="lead">15.4%의 세금이 곧바로 빠져나갑니다. 이 세금을 0%나 1.4%까지 확 줄여 주는 통장이 바로 비과세종합저축과 상호금융 세금우대예탁금이에요.</p><p>그런데 2026년부터 두 상품 모두 가입 자격과 세율이 크게 달라졌죠. 바뀐 핵심 조건과 연말 만기 자금 배치 전 꼭 따져볼 차이를 한눈에 알기 쉽게 정리해 드릴게요.</p><p>[목차 한눈에 보기]</p><h2>비과세 vs 세금우대 비교</h2><h2>비과세종합저축 변경점</h2><h2>세금우대 소득별 차등 세율</h2><h2>가입 전 주의할 함정 3가지</h2><h2>비과세 vs 세금우대 비교</h2><h2>4%(과세)</h2><p>0%(전액 비과세)</p><h2>4%~5.9%(소득별)</h2><p>원금 5,000만 원을 연 3% 예금에 1년간 묻어 두면 이자가 150만 원입니다. 일반 과세면 23만 1,000원을 세금으로 떼이지만 비과세종합저축은 0원이에요.</p><p>반면 세금우대예탁금은 농협·수협 신협·새마을금고 등에서 3,000만 원까지 저율과세 혜택을 받는 구조입니다.</p><p>세금우대 1.4%를 적용받으면 이자 90만 원에 세금이 1만 2,600원만 부과되니 체감 수익률이 확 달라지죠.</p><p>두 상품 한도는 서로 합산되지 않아 자격만 맞으면 비과세 5,000만 원과 세금우대 3,000만 원을 모두 챙깁니다.</p><h2>비과세종합저축 변경점</h2><p>가장 큰 변화는 만 65세 이상 고령자 가입 문턱이 높아졌다는 점입니다. 작년까지는 만 65세 이상 거주자면 누구나 신규 가입할 수 있었지만, 2026년 1월 1일부터는 만 65세 이상 기초연금 수급자만 가입이 열렸어요.</p></div>
-    
+    <div class="body"><h2>은행 정기예금 이자에는 기본적으로</h2><p class="lead">15.4%의 세금이 곧바로 빠져나갑니다. 이 세금을 0%나 1.4%까지 확 줄여 주는 통장이 바로 비과세종합저축과 상호금융 세금우대예탁금이에요.</p><p>그런데 2026년부터 두 상품 모두 가입 자격과 세율이 크게 달라졌죠. 바뀐 핵심 조건과 연말 만기 자금 배치 전 꼭 따져볼 차이를 한눈에 알기 쉽게 정리해 드릴게요.</p><p>[목차 한눈에 보기]</p><h2>4%(과세)</h2><p>0%(전액 비과세)</p><h2>4%~5.9%(소득별)</h2><p>원금 5,000만 원을 연 3% 예금에 1년간 묻어 두면 이자가 150만 원입니다. 일반 과세면 23만 1,000원을 세금으로 떼이지만 비과세종합저축은 0원이에요.</p><p>반면 세금우대예탁금은 농협·수협 신협·새마을금고 등에서 3,000만 원까지 저율과세 혜택을 받는 구조입니다.</p><p>세금우대 1.4%를 적용받으면 이자 90만 원에 세금이 1만 2,600원만 부과되니 체감 수익률이 확 달라지죠.</p><p>두 상품 한도는 서로 합산되지 않아 자격만 맞으면 비과세 5,000만 원과 세금우대 3,000만 원을 모두 챙깁니다.</p><h2>비과세종합저축 변경점</h2><p>가장 큰 변화는 만 65세 이상 고령자 가입 문턱이 높아졌다는 점입니다. 작년까지는 만 65세 이상 거주자면 누구나 신규 가입할 수 있었지만, 2026년 1월 1일부터는 만 65세 이상 기초연금 수급자만 가입이 열렸어요.</p><p>장애인, 독립유공자와 유족, 기초생활 수급자 등 기존 취약계층 요건은 변동 없이 그대로 유지되며 적용 기한은 2028년 말까지 연장됐습니다.</p><p>2025년 말 이전에 가입해 둔 계약은 만기까지 비과세가 유지되지만 새로 부모님 통장을 여실 땐 기초연금 수급자 확인서 등 증빙부터 먼저 해당 은행에 체크해 보셔야 해요.</p><p>예금·적금 신규 시 지정도 필수입니다.</p><h2>세금우대 소득별 차등 세율</h2><p>상호금융 세금우대예탁금 역시 올해부터 소득 기준이 깐깐하게 적용됩니다. 조합원·준조합원 가운데 직전 연도 총급여 7,000만 원(종합소득 6,000만) 이하인 분만 2028년 말까지 1.4% 농특세만 내는 기존 혜택이 이어져요.</p><p>기준을 초과한 준조합원은 2026년 신규 가입분부터 5.9%(소득세 5%+ 농특세 0.9%) 분리과세가 붙고, 2027년에는 9.5%로 더 올라가요.</p></div>
     <div class="src">
-      <p><strong>자세한 사진·상세 후기·최저가 확인은 네이버 블로그 원문에서 이어집니다.</strong></p>
+      <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
       <a class="cta" href="https://blog.naver.com/all-withyou/224485761674" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
       <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
     </div>
+    
   </article>
   <nav class="pn" aria-label="이전·다음 기사"><a class="prev" href="/p/rkwhr83-224492170661.html">← 삼성 김치냉장고 뚜껑형 221L 1등급 추천 2도어 온도조절 사용방법 내돈내산 한달 후기</a><a class="next" href="/p/all-withyou-224487403276.html">아이폰 17 자급제 256GB 화이트 후기, 알뜰폰 조합 이유 →</a></nav>
     <section class="related">

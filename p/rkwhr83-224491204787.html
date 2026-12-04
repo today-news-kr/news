@@ -107,12 +107,12 @@ button{font:inherit}
 .body p{margin:0 0 18px}
 .body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
 .body .lead{font-size:1.15rem;line-height:1.85;font-weight:600;color:var(--ink)}
-.src{margin:30px 0 6px;padding:20px 18px 22px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
-.src p{margin:0 0 14px;font-size:.9rem;color:var(--ink);line-height:1.65}
-.src p.fine{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}
-.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:13px 22px;border-radius:10px;font-size:.95rem}
+.src{margin:30px 0 0;padding:0;background:none;border:0}
+.src-note{margin:0 0 12px;font-size:.9rem;color:var(--muted);line-height:1.65}
+.src .fine{margin:12px 0 0;font-size:.78rem;color:var(--muted);line-height:1.6}
+.cta{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:16px 24px;border-radius:10px;font-size:1.02rem;letter-spacing:-.01em;max-width:460px}
 .cta:hover{background:#025E2E}
-.keywords{margin:24px 0;display:flex;gap:6px;flex-wrap:wrap}
+.keywords{margin:26px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .keywords span{font-size:.77rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 .pn{display:flex;gap:16px;justify-content:space-between;margin:28px 0;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
 .pn a{max-width:49%;color:var(--muted);font-weight:600}
@@ -220,13 +220,13 @@ button{font:inherit}
       <span>·</span><span>인포투데이 뉴스</span>
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/rkwhr83-224491204787.jpg" alt="서울 온천 사우나 호텔 추천 TOP 3 연말 스파 호캉스 숙소" width="800" height="450" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
-    <div class="body"><h2>서울 온천 사우나 호텔</h2><p class="lead">추운 날씨에는 멀리 여행을 떠나는 것보다 따뜻한 물에 몸을 담그고 편하게 쉬는 호캉스가 더 간절해지는 것 같아요.</p><p>서울에서도 객실 안에서 프라이빗 스파를 즐기거나, 수영장과 사우나를 이용하면서 하루를 여유롭게 보낼 수 있는 호텔들이 있는데요.</p><p>오늘은 서울에서 따뜻한 물놀이와 휴식을 함께 즐기기 좋은 호텔 세 곳을 골라봤어요. 객실 스파부터 숲속 리조트, 한강 전망의 웰니스 시설까지 각각 다른 매력이 있답니다.</p><p>참고로 이번에 소개하는 곳들은 천연 온천수가 나오는 온천 숙소라기보다는 스파와 사우나, 온수풀 등을 즐기는 호캉스 숙소예요.</p><h2>반얀트리 클럽 앤 스파 서울</h2><p>서울특별시 중구 장충단로 60 &lt;PRIVATE_PERSON&gt; 서울에서 객실 안에 마련된 프라이빗 풀을 즐기고 싶다면 반얀트리를 먼저 살펴보시는 것도 좋은데요.</p><p>이곳의 대표적인 특징은 객실 유형에 따라 릴랙세이션 풀이 설치되어 있다는 점이에요. 디럭스 풀 룸과 프리미어 풀 룸 등 풀 객실을 선택하면 객실 안에서 여유롭게 스파를 즐길 수 있답니다.</p><p>특히 일정한 온도로 유지되는 릴랙세이션 풀과 남산 또는 서울 도심 전망이 어우러져 외부로 나가지 않고도 특별한 시간을 보낼 수 있다는 점이 인상적이에요.</p></div>
-    
+    <div class="body"><h2>서울 온천 사우나 호텔</h2><p class="lead">추운 날씨에는 멀리 여행을 떠나는 것보다 따뜻한 물에 몸을 담그고 편하게 쉬는 호캉스가 더 간절해지는 것 같아요.</p><p>서울에서도 객실 안에서 프라이빗 스파를 즐기거나, 수영장과 사우나를 이용하면서 하루를 여유롭게 보낼 수 있는 호텔들이 있는데요.</p><p>오늘은 서울에서 따뜻한 물놀이와 휴식을 함께 즐기기 좋은 호텔 세 곳을 골라봤어요. 객실 스파부터 숲속 리조트, 한강 전망의 웰니스 시설까지 각각 다른 매력이 있답니다.</p><p>참고로 이번에 소개하는 곳들은 천연 온천수가 나오는 온천 숙소라기보다는 스파와 사우나, 온수풀 등을 즐기는 호캉스 숙소예요.</p><h2>반얀트리 클럽 앤 스파 서울</h2><p>서울특별시 중구 장충단로 60 &lt;PRIVATE_PERSON&gt; 서울에서 객실 안에 마련된 프라이빗 풀을 즐기고 싶다면 반얀트리를 먼저 살펴보시는 것도 좋은데요.</p><p>이곳의 대표적인 특징은 객실 유형에 따라 릴랙세이션 풀이 설치되어 있다는 점이에요. 디럭스 풀 룸과 프리미어 풀 룸 등 풀 객실을 선택하면 객실 안에서 여유롭게 스파를 즐길 수 있답니다.</p><p>특히 일정한 온도로 유지되는 릴랙세이션 풀과 남산 또는 서울 도심 전망이 어우러져 외부로 나가지 않고도 특별한 시간을 보낼 수 있다는 점이 인상적이에요.</p><p>객실 외에도 실내 수영장과 사우나, 반얀트리 스파 트리트먼트 시설이 있어요. 사우나에는 온도별 탕과 허브 사우나실, 아로마 한증실 등이 마련되어 있답니다.</p><p>다만 객실 풀은 모든 객실에 해당하지 않으니 예약할 때 객실 이름을 꼭 확인해야 해요. 사우나 역시 객실 투숙 혜택과 별도 요금이 적용될 수 있으니 미리 확인해 보세요.</p><p>기념일이나 특별한 날을 맞아 프라이빗한 객실 스파와 럭셔리한 휴식을 원한다면 반얀트리 클럽 앤 스파 서울을 추천해요.</p><h2>안토 (구 파라스파라 서울)</h2><p>서울특별시 강북구 삼양로 689 서울에서 북한산의 자연을 가까이 느끼며 휴식을 취하고 싶다면 안토를 추천해요.</p><p>기존 파라스파라 서울이 2025년 8월 안토라는 새로운 브랜드로 바뀌었는데요. 북한산국립공원 자락에 자리 잡은 만큼 도심 호텔과는 다른 자연 친화적인 리조트 분위기를 느낄 수 있는 곳이에요.</p></div>
     <div class="src">
-      <p><strong>자세한 사진·상세 후기·최저가 확인은 네이버 블로그 원문에서 이어집니다.</strong></p>
+      <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
       <a class="cta" href="https://blog.naver.com/rkwhr83/224491204787" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
       <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
     </div>
+    
   </article>
   </div>
   <aside class="art-side" aria-label="제휴 할인 배너">

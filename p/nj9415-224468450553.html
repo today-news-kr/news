@@ -107,12 +107,12 @@ button{font:inherit}
 .body p{margin:0 0 18px}
 .body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
 .body .lead{font-size:1.15rem;line-height:1.85;font-weight:600;color:var(--ink)}
-.src{margin:30px 0 6px;padding:20px 18px 22px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
-.src p{margin:0 0 14px;font-size:.9rem;color:var(--ink);line-height:1.65}
-.src p.fine{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}
-.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:13px 22px;border-radius:10px;font-size:.95rem}
+.src{margin:30px 0 0;padding:0;background:none;border:0}
+.src-note{margin:0 0 12px;font-size:.9rem;color:var(--muted);line-height:1.65}
+.src .fine{margin:12px 0 0;font-size:.78rem;color:var(--muted);line-height:1.6}
+.cta{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:16px 24px;border-radius:10px;font-size:1.02rem;letter-spacing:-.01em;max-width:460px}
 .cta:hover{background:#025E2E}
-.keywords{margin:24px 0;display:flex;gap:6px;flex-wrap:wrap}
+.keywords{margin:26px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .keywords span{font-size:.77rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 .pn{display:flex;gap:16px;justify-content:space-between;margin:28px 0;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
 .pn a{max-width:49%;color:var(--muted);font-weight:600}
@@ -220,13 +220,13 @@ button{font:inherit}
       <span>·</span><span>인포투데이 뉴스</span>
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/nj9415-224468450553.jpg" alt="건강 생각해 흰쌀밥 버렸는데… 잡곡밥이 오히려 독이다?" width="800" height="450" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
-    <div class="body"><p class="lead">건강 생각해 흰쌀밥 버렸는데... 잡곡밥이 오히려 독이다? 건강을 위해, 혹은 혈당 관리를 위해 매일 먹던 흰쌀밥 대신 현미나 잡곡을 듬뿍 넣은 잡곡밥으로 식단을 바꾸신 주부님들 많으시죠?</p><p>식이섬유도 풍부하고 영양도 가득해서 당연히 몸에 훨씬 좋을 거라 믿으셨을 텐데요. 그런데 오히려 잡곡밥을 먹기 시작한 뒤로 속이 더부룩하고 가스가 차거나, 소화가 안 돼서 답답한 불편함을 호소하시는 분들이 의외로 많습니다.</p><p>체질과 소화 상태를 고려하지 않고 무작정 바꾸면 오히려 위장에 큰 부담이 될 수 있답니다.</p><h2>잡곡밥 영양성분과 식이섬유 효능 (혈당 조절 팩트)</h2><p>공식 출처: 농촌진흥청 국립농업과학원 국가표준식품성분표 식이섬유와 미네랄이 풍부한 현미, 귀리, 보리 등 통곡물 농촌진흥청 국가표준식품성분표에 따르면 현미와 잡곡은 도정하지 않은 겉껍질 덕분에 백미보다 식이섬유가 약 3~4배 이상 풍부해요.</p><p>식이섬유는 포도당의 체내 흡수를 지연시켜 식후 혈당 스파이크를 예방하는 데 큰 도움을 줍니다. 또한 비타민 B군과 마그네슘, 철분 같은 미량 영양소가 풍부하게 살아있어 신진대사를 원활하게 돕는 훌륭한 장점이 있죠.</p><p>혈당과 체중 관리가 필요한 분들에게 잡곡밥이 대표적인 건강식으로 꼽히는 이유랍니다.</p></div>
-    
+    <div class="body"><p class="lead">건강 생각해 흰쌀밥 버렸는데... 잡곡밥이 오히려 독이다? 건강을 위해, 혹은 혈당 관리를 위해 매일 먹던 흰쌀밥 대신 현미나 잡곡을 듬뿍 넣은 잡곡밥으로 식단을 바꾸신 주부님들 많으시죠?</p><p>식이섬유도 풍부하고 영양도 가득해서 당연히 몸에 훨씬 좋을 거라 믿으셨을 텐데요. 그런데 오히려 잡곡밥을 먹기 시작한 뒤로 속이 더부룩하고 가스가 차거나, 소화가 안 돼서 답답한 불편함을 호소하시는 분들이 의외로 많습니다.</p><p>체질과 소화 상태를 고려하지 않고 무작정 바꾸면 오히려 위장에 큰 부담이 될 수 있답니다.</p><h2>잡곡밥 영양성분과 식이섬유 효능 (혈당 조절 팩트)</h2><p>공식 출처: 농촌진흥청 국립농업과학원 국가표준식품성분표 식이섬유와 미네랄이 풍부한 현미, 귀리, 보리 등 통곡물 농촌진흥청 국가표준식품성분표에 따르면 현미와 잡곡은 도정하지 않은 겉껍질 덕분에 백미보다 식이섬유가 약 3~4배 이상 풍부해요.</p><p>식이섬유는 포도당의 체내 흡수를 지연시켜 식후 혈당 스파이크를 예방하는 데 큰 도움을 줍니다. 또한 비타민 B군과 마그네슘, 철분 같은 미량 영양소가 풍부하게 살아있어 신진대사를 원활하게 돕는 훌륭한 장점이 있죠.</p><p>혈당과 체중 관리가 필요한 분들에게 잡곡밥이 대표적인 건강식으로 꼽히는 이유랍니다.</p><h2>잡곡밥 먹고 속 쓰림·복부 팽만감 생기는 의학적 이유</h2><p>공식 출처: 질병관리청 국가건강정보포털 소화기 질환 가이드 소화력이 약한 상태에서 과도한 불용성 식이섬유 섭취 시 복부 팽만 발생 하지만 질병관리청 소화기 가이드라인에 따르면 잡곡의 거친 겉껍질에 든 &#x27;불용성 식이섬유&#x27;는 위장에서 거의 소화 분해되지 않는 특징이 있어요.</p><p>소화 기능이 약하거나 위염, 과민성 대장 증후군이 있다면 거친 곡물이 위벽을 자극해 속 쓰림을 유발합니다. 또한 장내 유익균이 분해되지 않은 잡곡을 발효시키는 과정에서 수소와 메탄가스가 다량 발생해 아랫배가 빵빵해지고 잦은 방귀와 복통을 부르게 돼요.</p><p>영양이 아무리 좋아도 소화 흡수가 안 되면 우리 몸에는 오히려 독이 되는 셈이랍니다. 약 0.7g (부드러움) 약 2시간 (소화 빠름) 약 3~4시간 (보통) 약 4시간 이상 (부담) 농촌진흥청 국가표준식품성분표 및 대한소화기학회 영양 가이드 기준</p></div>
     <div class="src">
-      <p><strong>자세한 사진·상세 후기·최저가 확인은 네이버 블로그 원문에서 이어집니다.</strong></p>
+      <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
       <a class="cta" href="https://blog.naver.com/nj9415/224468450553" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
       <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
     </div>
+    
   </article>
   </div>
   <aside class="art-side" aria-label="제휴 할인 배너">

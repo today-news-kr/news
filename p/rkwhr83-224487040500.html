@@ -107,12 +107,12 @@ button{font:inherit}
 .body p{margin:0 0 18px}
 .body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
 .body .lead{font-size:1.15rem;line-height:1.85;font-weight:600;color:var(--ink)}
-.src{margin:30px 0 6px;padding:20px 18px 22px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
-.src p{margin:0 0 14px;font-size:.9rem;color:var(--ink);line-height:1.65}
-.src p.fine{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}
-.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:13px 22px;border-radius:10px;font-size:.95rem}
+.src{margin:30px 0 0;padding:0;background:none;border:0}
+.src-note{margin:0 0 12px;font-size:.9rem;color:var(--muted);line-height:1.65}
+.src .fine{margin:12px 0 0;font-size:.78rem;color:var(--muted);line-height:1.6}
+.cta{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:16px 24px;border-radius:10px;font-size:1.02rem;letter-spacing:-.01em;max-width:460px}
 .cta:hover{background:#025E2E}
-.keywords{margin:24px 0;display:flex;gap:6px;flex-wrap:wrap}
+.keywords{margin:26px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .keywords span{font-size:.77rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 .pn{display:flex;gap:16px;justify-content:space-between;margin:28px 0;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
 .pn a{max-width:49%;color:var(--muted);font-weight:600}
@@ -219,13 +219,13 @@ button{font:inherit}
       <span>·</span><span>인포투데이 뉴스</span>
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/rkwhr83-224487040500.jpg" alt="네이버페이 머니카드 일본 여행 혜택, 해외 결제 수수료 0원 조건 실전 활용팁" width="241" height="136" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
-    <div class="body"><h2>일본 여행 준비물에서 제일 고민한 게</h2><p class="lead">결제 카드였는데요. 현금을 얼마나 바꿔 갈지, 카드를 만들지 검색만 하다가 저녁이 다 갔어요.</p><p>그러다 다시 본 카드가 있는데요, 바로 네이버페이 머니카드 !! 연회비도 전월실적도 없는 대신 해외 결제 2% 적립에 수수료 환급까지 붙어 있어서 조건을 하나씩 따져 봤어요.</p><p>다만 광고에 크게 적힌 0원을 믿으면 계산이 조금 어긋나더라고요. 일본 결제 기준으로 혜택과 수수료, 이벤트 조건까지 정리해 볼게요.</p><h2>1% + 0.5달러</h2><p>네이버페이 머니카드 기본 혜택 이 카드는 신용카드가 아니라 네이버페이 머니를 담아 쓰는 선불카드예요.</p><p>비자 브랜드라 일본 가맹점에서도 일반 해외카드처럼 긁으면 됩니다. 연회비도 전월실적도 없어요.</p><p>실적을 채워야 혜택이 열리는 카드가 아니라 여행 한 달 전에 만들어도 손해가 없죠. 신분증 없이 30초 발급이라고 안내하지만, 본인 확인 뒤 배송은 따로 기다려야 해요.</p><p>일본 결제 2% 적립 받는 조건 해외 결제 적립은 2%인데요. 여기서 갈리는 게 머니 결제분이에요.</p><p>포인트를 같이 쓰면 그 부분은 빠집니다. 1만 원 중 포인트 3천 원을 쓰면 7천 원만 적립 대상이에요.</p><p>비자 해외 가맹점에서 외화로 승인된 거래만 인정된다는 점도 기억하세요. 일본 매장에서 원화를 고르면 해외원화결제로 빠져 적립이 안 돼요.</p></div>
-    
+    <div class="body"><h2>일본 여행 준비물에서 제일 고민한 게</h2><p class="lead">결제 카드였는데요. 현금을 얼마나 바꿔 갈지, 카드를 만들지 검색만 하다가 저녁이 다 갔어요.</p><p>그러다 다시 본 카드가 있는데요, 바로 네이버페이 머니카드 !! 연회비도 전월실적도 없는 대신 해외 결제 2% 적립에 수수료 환급까지 붙어 있어서 조건을 하나씩 따져 봤어요.</p><p>다만 광고에 크게 적힌 0원을 믿으면 계산이 조금 어긋나더라고요. 일본 결제 기준으로 혜택과 수수료, 이벤트 조건까지 정리해 볼게요.</p><h2>1% + 0.5달러</h2><p>네이버페이 머니카드 기본 혜택 이 카드는 신용카드가 아니라 네이버페이 머니를 담아 쓰는 선불카드예요.</p><p>비자 브랜드라 일본 가맹점에서도 일반 해외카드처럼 긁으면 됩니다. 연회비도 전월실적도 없어요.</p><p>실적을 채워야 혜택이 열리는 카드가 아니라 여행 한 달 전에 만들어도 손해가 없죠. 신분증 없이 30초 발급이라고 안내하지만, 본인 확인 뒤 배송은 따로 기다려야 해요.</p><p>일본 결제 2% 적립 받는 조건 해외 결제 적립은 2%인데요. 여기서 갈리는 게 머니 결제분이에요.</p><p>포인트를 같이 쓰면 그 부분은 빠집니다. 1만 원 중 포인트 3천 원을 쓰면 7천 원만 적립 대상이에요.</p><p>비자 해외 가맹점에서 외화로 승인된 거래만 인정된다는 점도 기억하세요. 일본 매장에서 원화를 고르면 해외원화결제로 빠져 적립이 안 돼요.</p><p>이 카드는 원화 결제가 기본 차단이라 실수할 일은 거의 없어요. 적립은 다음 달 15일에 포인트로 들어와요.</p><p>결제할 때 바로 깎이는 방식은 아니에요. 해외 수수료 0원의 진짜 구조 소개엔 수수료 0원이라고 적혀 있지만 결제 순간부터 0원인 건 아니에요.</p><p>국제브랜드 1.1%와 건당 0.5달러가 붙은 금액으로 먼저 결제됩니다. 그 금액을 다음 달 15일에 돌려받아요.</p><p>그래서 앱 결제 내역을 보면 처음 빠져나간 금액이 조금 커 보여요. 바로 아래 환급액과 함께 보면 돼요.</p><p>환급 이벤트는 12월 31일까지예요. 내년 조건은 아직 공지가 없으니 연말 이후 출국이라면 다시 확인하세요.</p><p>일본·미국·베트남 누적 페이백 지금 가장 큰 이벤트예요. 일본, 미국, 베트남에서 실물카드로 오프라인 결제한 금액이 누적돼요.</p></div>
     <div class="src">
-      <p><strong>자세한 사진·상세 후기·최저가 확인은 네이버 블로그 원문에서 이어집니다.</strong></p>
+      <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
       <a class="cta" href="https://blog.naver.com/rkwhr83/224487040500" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
       <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
     </div>
+    
   </article>
   <nav class="pn" aria-label="이전·다음 기사"><a class="prev" href="/p/rkwhr83-224487061375.html">← 제주항공 무료 좌석지정 시간 신청 및 변경방법! 좌석 배치도 창가 추천자리</a><a class="next" href="/p/rkwhr83-224486045444.html">오사카 소라니와 온천, 타투 있어도 갈 수 있을까? 입장권 할인·가족탕·조이패스 총정리 →</a></nav>
     <section class="related">

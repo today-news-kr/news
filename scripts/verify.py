@@ -146,7 +146,7 @@ def main() -> int:
         if not m:
             body_problems.append(f"{p['id']}: 본문 영역 없음")
             continue
-        text = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+", " ", m.group(1)))).strip()
+        text = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m.group(1)))).strip()
         if len(text) > 1150:
             body_problems.append(f"{p['id']}: 본문 {len(text)}자(분량 초과)")
         if len(text) < 300:

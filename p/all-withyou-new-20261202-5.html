@@ -107,12 +107,12 @@ button{font:inherit}
 .body p{margin:0 0 18px}
 .body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
 .body .lead{font-size:1.15rem;line-height:1.85;font-weight:600;color:var(--ink)}
-.src{margin:30px 0 6px;padding:20px 18px 22px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
-.src p{margin:0 0 14px;font-size:.9rem;color:var(--ink);line-height:1.65}
-.src p.fine{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}
-.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:13px 22px;border-radius:10px;font-size:.95rem}
+.src{margin:30px 0 0;padding:0;background:none;border:0}
+.src-note{margin:0 0 12px;font-size:.9rem;color:var(--muted);line-height:1.65}
+.src .fine{margin:12px 0 0;font-size:.78rem;color:var(--muted);line-height:1.6}
+.cta{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:16px 24px;border-radius:10px;font-size:1.02rem;letter-spacing:-.01em;max-width:460px}
 .cta:hover{background:#025E2E}
-.keywords{margin:24px 0;display:flex;gap:6px;flex-wrap:wrap}
+.keywords{margin:26px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .keywords span{font-size:.77rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 .pn{display:flex;gap:16px;justify-content:space-between;margin:28px 0;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
 .pn a{max-width:49%;color:var(--muted);font-weight:600}
@@ -219,13 +219,13 @@ button{font:inherit}
       <span>·</span><span>인포투데이 뉴스</span>
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/all-withyou-new-20261202-5.jpg" alt="연말정산 월세 세액공제, 집주인 동의 필요할까? 한도·조건·필요서류 총정리" width="743" height="418" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
-    <div class="body"><h2>월세로 살면서 매달 나가는 돈이</h2><p class="lead">만만치 않은데, 연말정산에서 월세 세액공제만 제대로 챙겨도 한 달 치 이상 돌려받을 수 있어요.</p><p>그런데 아직도 &#x27;집주인 눈치 보여서 못 받는다&#x27;거나 &#x27;계약서에 특약이 있어서 안 된다&#x27;고 아시는 분들이 생각보다 정말 많더라고요.</p><p>결론부터 말씀드리면 집주인 동의도 확정일자도 전혀 필요 없고요. 2026년 지출분부터 넓어진 조건까지 한 번에 싹 정리해 드릴게요.</p><p>월세 세액공제 집주인 동의 전입신고 월세 세액공제 요건에는 집주인의 동의나 확정일자가 아예 없어요.</p><p>세무서에서 집주인한테 세입자가 공제 신청했다고 알리지도 않거든요. 설령 임대차계약서 특약에 세액공제 금지 조항을 적어 뒀더라도 세법상 요건만 맞으면 공제받는 데 문제없어요.</p><p>대신 정말 중요한 건 전입신고예요. 임대차계약서에 적힌 주소와 동·호수, 주민등록등본상 주소가 12월 31일 기준으로 똑같아야 인정되더라고요.</p><p>예를 들어 지방 대학에 간 자녀에게 오피스텔을 얻어 주고 부모 주소지가 다른 곳이라면 공제가 안 되는 거죠.</p><p>또 올해 중간에 이사를 했다면 이전 집과 새 집 모두 전입신고가 되어 있던 기간 월세만 합산 가능해요.</p><p>만약 집주인과의 마찰 때문에 지금 신청하기 껄끄럽다면, 이사 나간 뒤에 5년 이내 경정청구로 한꺼번에 돌려받는 게 훨씬 마음이 편해요.</p></div>
-    <div class="keywords" aria-label="키워드"><span>연말정산월세세액공제</span><span>월세세액공제집주인동의</span><span>월세세액공제전입신고</span><span>월세세액공제세대원</span><span>월세세액공제한도</span><span>월세세액공제서류</span><span>월세경정청구</span><span>오피스텔월세공제</span></div>
+    <div class="body"><h2>월세로 살면서 매달 나가는 돈이</h2><p class="lead">만만치 않은데, 연말정산에서 월세 세액공제만 제대로 챙겨도 한 달 치 이상 돌려받을 수 있어요.</p><p>그런데 아직도 &#x27;집주인 눈치 보여서 못 받는다&#x27;거나 &#x27;계약서에 특약이 있어서 안 된다&#x27;고 아시는 분들이 생각보다 정말 많더라고요.</p><p>결론부터 말씀드리면 집주인 동의도 확정일자도 전혀 필요 없고요. 2026년 지출분부터 넓어진 조건까지 한 번에 싹 정리해 드릴게요.</p><p>월세 세액공제 집주인 동의 전입신고 월세 세액공제 요건에는 집주인의 동의나 확정일자가 아예 없어요.</p><p>세무서에서 집주인한테 세입자가 공제 신청했다고 알리지도 않거든요. 설령 임대차계약서 특약에 세액공제 금지 조항을 적어 뒀더라도 세법상 요건만 맞으면 공제받는 데 문제없어요.</p><p>대신 정말 중요한 건 전입신고예요. 임대차계약서에 적힌 주소와 동·호수, 주민등록등본상 주소가 12월 31일 기준으로 똑같아야 인정되더라고요.</p><p>예를 들어 지방 대학에 간 자녀에게 오피스텔을 얻어 주고 부모 주소지가 다른 곳이라면 공제가 안 되는 거죠.</p><p>또 올해 중간에 이사를 했다면 이전 집과 새 집 모두 전입신고가 되어 있던 기간 월세만 합산 가능해요.</p><p>만약 집주인과의 마찰 때문에 지금 신청하기 껄끄럽다면, 이사 나간 뒤에 5년 이내 경정청구로 한꺼번에 돌려받는 게 훨씬 마음이 편해요.</p><p>계약서 특약 때문에 포기했던 과거 월세도 5년이 안 지났다면 홈택스로 얼마든지 소급 환급 신청이 가능해요.</p><p>월세 세액공제 세대원과 올해 기준 기본 조건은 12월 31일 기준 무주택 세대의 세대주이면서 총급여가 8,000만 원(종합소득 7,000만 원) 이하인 근로자예요.</p><p>세대원이더라도 세대주가 주택자금 관련 공제를 안 받았다면 세대원이 대신 월세 세액공제를 받을 수 있죠.</p><p>부모님 집에 살다 독립하면서 분양권이나 입주권을 보유한 경우엔 분양권만으로는 주택으로 안 보지만, 본인·세대원 명의 주택이 하나라도 있으면 무주택 요건에서 탈락해요.</p><p>주택은 전용 85㎡ 이하이거나 기준시가 4억 원 이하이면 되는데, 주거용 오피스텔과 고시원도 포함돼요.</p><p>면적과 기준시가 둘 중 하나만 충족해도 되니까, 85㎡가 넘는 지방 구축 아파트라도 기준시가가 4억 원 이하라면 공제가 가능하죠.</p></div>
     <div class="src">
-      <p><strong>자세한 사진·상세 후기·최저가 확인은 네이버 블로그 원문에서 이어집니다.</strong></p>
+      <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
       <a class="cta" href="https://blog.naver.com/all-withyou/224497140192" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
       <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
     </div>
+    <div class="keywords" aria-label="키워드"><span>연말정산월세세액공제</span><span>월세세액공제집주인동의</span><span>월세세액공제전입신고</span><span>월세세액공제세대원</span><span>월세세액공제한도</span><span>월세세액공제서류</span><span>월세경정청구</span><span>오피스텔월세공제</span></div>
   </article>
   <nav class="pn" aria-label="이전·다음 기사"><a class="prev" href="/p/all-withyou-new-20261202-4.html">← 삼성전자 잘나가니 미국이 견제하나, 25% 관세보다 무서운 변수는?</a><a class="next" href="/p/all-withyou-0.html">아기 대류식 온풍기 일주일 써보니 벌어진 일 →</a></nav>
     <section class="related">

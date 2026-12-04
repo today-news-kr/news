@@ -107,12 +107,12 @@ button{font:inherit}
 .body p{margin:0 0 18px}
 .body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
 .body .lead{font-size:1.15rem;line-height:1.85;font-weight:600;color:var(--ink)}
-.src{margin:30px 0 6px;padding:20px 18px 22px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
-.src p{margin:0 0 14px;font-size:.9rem;color:var(--ink);line-height:1.65}
-.src p.fine{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}
-.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:13px 22px;border-radius:10px;font-size:.95rem}
+.src{margin:30px 0 0;padding:0;background:none;border:0}
+.src-note{margin:0 0 12px;font-size:.9rem;color:var(--muted);line-height:1.65}
+.src .fine{margin:12px 0 0;font-size:.78rem;color:var(--muted);line-height:1.6}
+.cta{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:16px 24px;border-radius:10px;font-size:1.02rem;letter-spacing:-.01em;max-width:460px}
 .cta:hover{background:#025E2E}
-.keywords{margin:24px 0;display:flex;gap:6px;flex-wrap:wrap}
+.keywords{margin:26px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .keywords span{font-size:.77rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 .pn{display:flex;gap:16px;justify-content:space-between;margin:28px 0;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
 .pn a{max-width:49%;color:var(--muted);font-weight:600}
@@ -219,13 +219,13 @@ button{font:inherit}
       <span>·</span><span>인포투데이 뉴스</span>
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/all-withyou-4.jpg" alt="중도퇴사자 연말정산 어떻게 할까? 필요 서류와 이직자·미취업자 환급 방법" width="743" height="418" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
-    <div class="body"><h2>올해 회사를 그만두었거나 다른 곳으로</h2><p class="lead">이직한 분들은 연말정산 시즌이 되면 내가 지금 뭘 준비해야 하는지 은근히 헷갈리는 게 많더라고요.</p><p>회사마다 전 직장 영수증을 내라고 하기도 하고, 쉬고 있는 분들은 아예 안 해도 되는지 궁금해하시죠.</p><p>특히 퇴사한 뒤 공백기에 쓴 카드나 병원비까지 다 넣었다가 나중에 가산세를 무는 실수가 잦아요.</p><p>중도퇴사자 서류 발급부터 이직자, 미취업자 5월 환급까지 상황별로 깔끔하게 정리해 드릴게요.</p><p>중도퇴사자 원천징수영수증 발급 방법 회사를 중도 퇴사하면 회사는 퇴사하는 달 급여를 줄 때 1월부터 퇴사일까지의 소득을 먼저 정산해요.</p><p>이때 공제 서류를 따로 안 냈으면 본인 기본공제랑 표준세액공제 13만 원만 넣어서 계산하거든요.</p><p>그래서 원천징수영수증을 받아 결정세액 칸을 먼저 보셔야 해요. 여기가 0원이면 이미 낸 세금을 다 돌려받았다는 뜻이라 더 나올 게 없죠.</p><p>반대로 결정세액에 수십만 원이 적혀 있다면, 공제 서류를 넣었을 때 그 금액 한도 안에서 환급이 나와요.</p><p>영수증은 퇴사 달 급여를 준 달의 다음 달 말일까지 회사가 발급해 줘야 하는 의무가 있어요. 연락하기 껄끄러우면 홈택스 지급명세서 조회에서도 보는데, 회사가 내년 3월 10일까지 내는 거라 2월 이직 땐 회사에 받는 게 빨라요.</p></div>
-    <div class="keywords" aria-label="키워드"><span>연말정산중도퇴사자</span><span>중도퇴사자원천징수영수증</span><span>이직자연말정산</span><span>중도퇴사자환급</span><span>퇴사자5월종합소득세</span><span>근로소득지급명세서</span><span>퇴사후실업급여연말정산</span><span>퇴사공백기카드공제</span></div>
+    <div class="body"><h2>올해 회사를 그만두었거나 다른 곳으로</h2><p class="lead">이직한 분들은 연말정산 시즌이 되면 내가 지금 뭘 준비해야 하는지 은근히 헷갈리는 게 많더라고요.</p><p>회사마다 전 직장 영수증을 내라고 하기도 하고, 쉬고 있는 분들은 아예 안 해도 되는지 궁금해하시죠.</p><p>특히 퇴사한 뒤 공백기에 쓴 카드나 병원비까지 다 넣었다가 나중에 가산세를 무는 실수가 잦아요.</p><p>중도퇴사자 서류 발급부터 이직자, 미취업자 5월 환급까지 상황별로 깔끔하게 정리해 드릴게요.</p><p>중도퇴사자 원천징수영수증 발급 방법 회사를 중도 퇴사하면 회사는 퇴사하는 달 급여를 줄 때 1월부터 퇴사일까지의 소득을 먼저 정산해요.</p><p>이때 공제 서류를 따로 안 냈으면 본인 기본공제랑 표준세액공제 13만 원만 넣어서 계산하거든요.</p><p>그래서 원천징수영수증을 받아 결정세액 칸을 먼저 보셔야 해요. 여기가 0원이면 이미 낸 세금을 다 돌려받았다는 뜻이라 더 나올 게 없죠.</p><p>반대로 결정세액에 수십만 원이 적혀 있다면, 공제 서류를 넣었을 때 그 금액 한도 안에서 환급이 나와요.</p><p>영수증은 퇴사 달 급여를 준 달의 다음 달 말일까지 회사가 발급해 줘야 하는 의무가 있어요. 연락하기 껄끄러우면 홈택스 지급명세서 조회에서도 보는데, 회사가 내년 3월 10일까지 내는 거라 2월 이직 땐 회사에 받는 게 빨라요.</p><p>만약 전 회사가 폐업했거나 연락이 안 된다면 관할 세무서나 국세청 126에 근무 기간과 급여 자료를 알리고 확인 절차를 안내받으시면 돼요.</p><p>연말정산 중도퇴사자 이직 합산신고 2026년 안에 새 회사로 이직했다면 전 직장의 근로소득 원천징수영수증을 새 회사 인사팀에 꼭 내셔야 해요.</p><p>가끔 퇴직금 정산 서류인 &#x27;퇴직소득 원천징수영수증&#x27;을 잘못 내시는 분도 있는데, 급여 합산용은 근로소득이에요.</p><p>올해 회사를 두 번 이상 옮겼다면 가장 직전 회사 영수증에 이전 회사 급여가 합산됐는지 확인한 뒤에 중복 없이 다 챙겨서 내야 맞아요.</p><p>또 하나 많이 물으시는 게 내년 1월 입사자인데요. 2026년 12월 31일 이후에 입사했다면 새 회사에서 2026년 소득을 합산할 수 없어요.</p><p>만약 전 직장 서류를 안 내서 새 회사 소득만 연말정산하고 넘어가면 내년 5월 종합소득세 신고 기간에 직접 합산 신고를 해야 할 의무가 생겨요.</p></div>
     <div class="src">
-      <p><strong>자세한 사진·상세 후기·최저가 확인은 네이버 블로그 원문에서 이어집니다.</strong></p>
+      <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
       <a class="cta" href="https://blog.naver.com/all-withyou/224497132551" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
       <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
     </div>
+    <div class="keywords" aria-label="키워드"><span>연말정산중도퇴사자</span><span>중도퇴사자원천징수영수증</span><span>이직자연말정산</span><span>중도퇴사자환급</span><span>퇴사자5월종합소득세</span><span>근로소득지급명세서</span><span>퇴사후실업급여연말정산</span><span>퇴사공백기카드공제</span></div>
   </article>
   <nav class="pn" aria-label="이전·다음 기사"><a class="prev" href="/p/rkwhr83-224500955872.html">← 토스 박스 쌓기 5천원 참여방법 출금조건 12월 7일 마감</a><a class="next" href="/p/apptech-3.html">카뱅 AI 이모지 퀴즈 정답, 12월 2일 포인트는? →</a></nav>
     <section class="related">

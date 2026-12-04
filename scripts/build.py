@@ -175,6 +175,7 @@ def clean_body_line(line: str) -> str:
 # 쿠폰/광고 블록은 기사 본문에 절대 섞이지 않게 통째로 걷어낸다.
 WIDGET_LINE = re.compile(
     r"(예약하기|예약\s*바로가기|예약하세요|최저가|할인\s*쿠폰|쿠폰|>>\s*할인|"
+    r"여기서\s*잠깐|할인\s*(?:가격|적용)|더\s*저렴|저렴!!|비교했을|가격은\s*거의|하단의\s*할인|"
     r"자세히\s*보기|특가\s*보기|가격\s*비교|사이트를?\s*비교|사진\s*설명을\s*입력하세요|"
     r"이미지\s*썸네일|링크\s*복사|블로그\s*위젯|여기어때|마이리얼트립|아고다|트립닷컴|"
     r"클룩|부킹닷컴|야놀자|인터파크|하나투어|모두투어)",
@@ -340,24 +341,55 @@ def split_to_fit(text: str, budget: int) -> str:
     return out
 
 
+def collapse_toc_runs(blocks: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """본문 앞머리에 소제목만 연달아 나열된 목차 블록(같은 제목이 뒤에서 반복)은 버린다."""
+    out: list[tuple[str, str]] = []
+    i, n = 0, len(blocks)
+    while i < n:
+        if blocks[i][0] != "h2":
+            out.append(blocks[i])
+            i += 1
+            continue
+        j = i
+        while j < n and blocks[j][0] == "h2":
+            j += 1
+        if j - i >= 3:
+            out.append(blocks[j - 1])  # 목차 나열 → 실제 첫 소제목만 남긴다
+        else:
+            out.extend(blocks[i:j])
+        i = j
+    return out
+
+
 def select_blocks(
-    blocks: list[tuple[str, str]], min_chars: int = 460, max_chars: int = 630
+    blocks: list[tuple[str, str]],
+    min_chars: int = 950,
+    max_chars: int = 1100,
+    stop_floor: int = 420,
 ) -> tuple[list[tuple[str, str]], int]:
-    """핵심 도입~본문 550~750자만 남기고 결정적 대목(결론·가격 정리 등) 직전에서 끊는다."""
+    """도입 + 소제목 2~3개가 자연스럽게 읽히는 950~1,100자까지 남기고,
+    결론·총평 같은 결정적 대목(마지막 소제목) 직전에서 끊는다.
+
+    문단 경계에서 끊는 것이 기본이고, 아직 min_chars 에 못 미친 채 문단 하나가
+    max_chars 를 넘길 때만 문장 단위로 잘라 채운다.
+    """
     out: list[tuple[str, str]] = []
     total = 0
     for kind, text in blocks:
         if kind == "h2":
             if total >= max_chars:
                 break
-            if total >= min_chars and STOP_HEADING.search(text):
+            # 결론·총평 소제목 앞에서는 분량이 모자라도 더 들어가지 않는다(반전·결말 노출 방지).
+            if total >= stop_floor and STOP_HEADING.search(text):
                 break
             out.append((kind, text))
+            total += len(text)
             continue
         if total + len(text) > max_chars:
             if total < min_chars:
                 take = split_to_fit(text, max_chars - total)
-                if len(take) >= 80:
+                # 문장 단위로 잘랐을 때만 채우고, 예산을 넘는 통짜 문단은 넣지 않는다.
+                if 80 <= len(take) <= max_chars - total:
                     out.append(("p", take))
                     total += len(take)
             break
@@ -1264,12 +1296,12 @@ button{font:inherit}
 .body p{margin:0 0 18px}
 .body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
 .body .lead{font-size:1.15rem;line-height:1.85;font-weight:600;color:var(--ink)}
-.src{margin:30px 0 6px;padding:20px 18px 22px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
-.src p{margin:0 0 14px;font-size:.9rem;color:var(--ink);line-height:1.65}
-.src p.fine{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}
-.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:13px 22px;border-radius:10px;font-size:.95rem}
+.src{margin:30px 0 0;padding:0;background:none;border:0}
+.src-note{margin:0 0 12px;font-size:.9rem;color:var(--muted);line-height:1.65}
+.src .fine{margin:12px 0 0;font-size:.78rem;color:var(--muted);line-height:1.6}
+.cta{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:16px 24px;border-radius:10px;font-size:1.02rem;letter-spacing:-.01em;max-width:460px}
 .cta:hover{background:#025E2E}
-.keywords{margin:24px 0;display:flex;gap:6px;flex-wrap:wrap}
+.keywords{margin:26px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .keywords span{font-size:.77rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 .pn{display:flex;gap:16px;justify-content:space-between;margin:28px 0;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
 .pn a{max-width:49%;color:var(--muted);font-weight:600}
@@ -1683,7 +1715,7 @@ def render_article(cfg: dict, post: dict, posts: list[dict]) -> str:
     body_html = ""
     body_lines = load_body(post)
     if body_lines:
-        blocks, _chars = select_blocks(build_article_blocks(body_lines))
+        blocks, _chars = select_blocks(collapse_toc_runs(build_article_blocks(body_lines)))
         first_p = True
         for kind, text in blocks:
             if kind == "h2":
@@ -1784,12 +1816,12 @@ def render_article(cfg: dict, post: dict, posts: list[dict]) -> str:
     </div>
     <figure class="hero-img" style="margin:22px 0">{img_tag(post, eager=True)}</figure>
     <div class="body">{body_html}</div>
-    {tag_html}
     <div class="src">
-      <p><strong>자세한 사진·상세 후기·최저가 확인은 네이버 블로그 원문에서 이어집니다.</strong></p>
+      <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
       <a class="cta" href="{esc(source_href)}" target="_blank" rel="sponsored nofollow noopener">{esc(source_label)}</a>
       <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
     </div>
+    {tag_html}
   </article>"""
     article_tail = f"""{pn}
     <section class="related">

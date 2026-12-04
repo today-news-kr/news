@@ -107,12 +107,12 @@ button{font:inherit}
 .body p{margin:0 0 18px}
 .body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
 .body .lead{font-size:1.15rem;line-height:1.85;font-weight:600;color:var(--ink)}
-.src{margin:30px 0 6px;padding:20px 18px 22px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
-.src p{margin:0 0 14px;font-size:.9rem;color:var(--ink);line-height:1.65}
-.src p.fine{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}
-.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:13px 22px;border-radius:10px;font-size:.95rem}
+.src{margin:30px 0 0;padding:0;background:none;border:0}
+.src-note{margin:0 0 12px;font-size:.9rem;color:var(--muted);line-height:1.65}
+.src .fine{margin:12px 0 0;font-size:.78rem;color:var(--muted);line-height:1.6}
+.cta{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:16px 24px;border-radius:10px;font-size:1.02rem;letter-spacing:-.01em;max-width:460px}
 .cta:hover{background:#025E2E}
-.keywords{margin:24px 0;display:flex;gap:6px;flex-wrap:wrap}
+.keywords{margin:26px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .keywords span{font-size:.77rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 .pn{display:flex;gap:16px;justify-content:space-between;margin:28px 0;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
 .pn a{max-width:49%;color:var(--muted);font-weight:600}
@@ -220,13 +220,13 @@ button{font:inherit}
       <span>·</span><span>인포투데이 뉴스</span>
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/nj9415-224468498902.jpg" alt="겨울철 자동차 고장 비상! 배터리 방전·시동 불량 막는 7가지" width="743" height="418" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
-    <div class="body"><p class="lead">날씨가 추워지기 시작하면 자동차도 평소보다 세심한 관리가 필요합니다. 기온이 낮아지면 배터리 성능이 떨어지고 타이어 공기압이 변할 수 있으며, 냉각수나 워셔액 관리에도 신경 써야 하기 때문입니다.</p><p>특히 겨울철에는 갑작스러운 시동 불량이나 눈길·빙판길에서의 미끄러짐 등 운전자의 안전과 직결되는 문제가 발생할 수 있습니다. 본격적인 추위가 시작되기 전 자동차 상태를 미리 확인해 두면 예상치 못한 고장과 불편을 줄이는 데 도움이 됩니다.</p><p>오늘은 겨울이 오기 전 운전자라면 꼭 확인해야 할 겨울철 자동차 점검 리스트 7가지와 셀프 관리 방법을 정리해 보겠습니다. 겨울철 자동차 점검 체크리스트 7가지 시동 불량, 단자 부식, 성능 저하 한파 전 배터리 상태와 교체 이력 확인 타이어 공기압 및 마모 공기압 부족, 트레드 마모, 타이어 손상 차량 권장 공기압과 마모 상태 점검 부동액 및 냉각수 냉각수 양, 누수 흔적, 냉각 계통 이상 엔진이 식은 상태에서 냉각수 양 확인 와이퍼 및 워셔액 닦임 불량, 고무 마모, 워셔액 동결 가능성</p></div>
-    <div class="keywords" aria-label="키워드"><span>겨울철자동차점검</span><span>겨울철차량관리</span><span>자동차점검리스트</span><span>자동차배터리점검</span><span>타이어공기압</span><span>부동액점검</span><span>와이퍼교체시기</span><span>자동차엔진오일</span></div>
+    <div class="body"><p class="lead">날씨가 추워지기 시작하면 자동차도 평소보다 세심한 관리가 필요합니다. 기온이 낮아지면 배터리 성능이 떨어지고 타이어 공기압이 변할 수 있으며, 냉각수나 워셔액 관리에도 신경 써야 하기 때문입니다.</p><p>특히 겨울철에는 갑작스러운 시동 불량이나 눈길·빙판길에서의 미끄러짐 등 운전자의 안전과 직결되는 문제가 발생할 수 있습니다. 본격적인 추위가 시작되기 전 자동차 상태를 미리 확인해 두면 예상치 못한 고장과 불편을 줄이는 데 도움이 됩니다.</p><p>오늘은 겨울이 오기 전 운전자라면 꼭 확인해야 할 겨울철 자동차 점검 리스트 7가지와 셀프 관리 방법을 정리해 보겠습니다. 겨울철 자동차 점검 체크리스트 7가지 시동 불량, 단자 부식, 성능 저하 한파 전 배터리 상태와 교체 이력 확인 타이어 공기압 및 마모 공기압 부족, 트레드 마모, 타이어 손상 차량 권장 공기압과 마모 상태 점검 부동액 및 냉각수 냉각수 양, 누수 흔적, 냉각 계통 이상 엔진이 식은 상태에서 냉각수 양 확인 와이퍼 및 워셔액 닦임 불량, 고무 마모, 워셔액 동결 가능성</p><p>와이퍼 상태 확인 및 겨울용 워셔액 보충 브레이크 패드 및 브레이크액 제동력 저하, 이상 소음, 누유 브레이크 상태 점검 및 이상 시 정비 엔진오일 및 소모품 오일 양, 교환 주기, 필터 오염 차량 제조사 권장 주기에 따라 관리 히터 및 성에 제거 장치 난방, 앞·뒷유리 열선, 김 서림 제거 한파 전 작동 상태 확인</p><h2>자동차 배터리 수명과 방전 여부 확인하기</h2><p>겨울철 자동차 관리에서 가장 먼저 확인해야 할 항목은 배터리입니다. 기온이 낮아지면 배터리의 성능이 떨어져 시동이 잘 걸리지 않거나 방전되는 문제가 발생할 수 있습니다.</p><p>평소보다 시동이 늦게 걸리거나 계기판 조명이 약해지고 전기장치 작동이 불안정하다면 배터리 상태를 확인해 보세요. 자동차 배터리 수명은 사용 환경과 주행 습관에 따라 달라지지만, 일반적으로 교체 후 3~5년 정도가 지나면 성능을 꼼꼼하게 확인하는 것이 좋습니다.</p></div>
     <div class="src">
-      <p><strong>자세한 사진·상세 후기·최저가 확인은 네이버 블로그 원문에서 이어집니다.</strong></p>
+      <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
       <a class="cta" href="https://blog.naver.com/nj9415/224468498902" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
       <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
     </div>
+    <div class="keywords" aria-label="키워드"><span>겨울철자동차점검</span><span>겨울철차량관리</span><span>자동차점검리스트</span><span>자동차배터리점검</span><span>타이어공기압</span><span>부동액점검</span><span>와이퍼교체시기</span><span>자동차엔진오일</span></div>
   </article>
   </div>
   <aside class="art-side" aria-label="제휴 할인 배너">
