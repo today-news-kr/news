@@ -406,8 +406,12 @@ def make_id(blog: str, url: str, title: str) -> str:
 
 
 # ────────────────────────────── 이미지 ──────────────────────────────
-def normalize_image(raw: bytes, dest: Path) -> tuple[int, int] | None:
-    """이미지를 1200px 이하 JPEG로 정규화해 저장한다. Pillow가 없으면 원본 그대로 저장."""
+def normalize_image(raw: bytes, dest: Path, aspect: float = 16 / 9) -> tuple[int, int] | None:
+    """이미지를 16:9(위쪽 기준)로 다듬어 800px JPEG로 저장한다. Pillow가 없으면 원본 그대로 저장.
+
+    네이버 썸네일은 정사각형이라 그대로 16:9 카드에 넣으면 위쪽 제목 글자가 잘린다.
+    그래서 위쪽을 살짝만 남기고 잘라 카드·대표 이미지에서 글자가 온전히 보이게 한다.
+    """
     try:
         from PIL import Image  # type: ignore
 
@@ -421,8 +425,12 @@ def normalize_image(raw: bytes, dest: Path) -> tuple[int, int] | None:
         else:
             im = im.convert("RGB")
         w, h = im.size
-        if w > 1200:
-            im = im.resize((1200, max(1, round(h * 1200 / w))), Image.LANCZOS)
+        target_h = round(w / aspect)
+        if h > target_h * 1.05:
+            top = min(h - target_h, round(h * 0.02))
+            im = im.crop((0, top, w, top + target_h))
+        if im.width > 800:
+            im = im.resize((800, max(1, round(im.height * 800 / im.width))), Image.LANCZOS)
         dest.parent.mkdir(parents=True, exist_ok=True)
         im.save(dest, "JPEG", quality=82, optimize=True, progressive=True)
         return im.size
@@ -459,23 +467,35 @@ def ensure_image(post: dict, allow_network: bool = True) -> None:
     if int(post.get("imgTries") or 0) >= 3:
         return
 
+    candidates = [remote]
+    if "blogthumb.pstatic.net" in remote and "type=" in remote:
+        big = re.sub(r"type=[^&]+", "type=w2", remote)
+        if big != remote:
+            candidates.insert(0, big)
+
     dest = IMG_DIR / f"{post['id']}.jpg"
-    try:
-        raw = http_get(remote, timeout=25, retries=2)
-        if len(raw) < 1200 or not (raw[:4] in (b"\xff\xd8\xff\xe0", b"\xff\xd8\xff\xe1", b"\x89PNG") or raw[:6] in (b"GIF87a", b"GIF89a") or raw[:4] == b"RIFF"):
-            raise ValueError(f"이미지 형식 아님 ({len(raw)} bytes)")
-        size = normalize_image(raw, dest)
-        if not dest.exists() or dest.stat().st_size < 800:
-            raise ValueError("저장된 이미지가 비어 있음")
-        post["img"] = f"/assets/img/{post['id']}.jpg"
-        if size:
-            post["imgW"], post["imgH"] = size
-        post["imgTries"] = 0
-    except Exception as exc:  # noqa: BLE001
-        post["imgTries"] = int(post.get("imgTries") or 0) + 1
-        log(f"  ! 썸네일 실패 {post['id']}: {exc}")
-        if post["imgTries"] >= 3:
-            post["imgRemote"] = ""
+    last_error = None
+    for url in candidates:
+        try:
+            raw = http_get(url, timeout=25, retries=1)
+            if len(raw) < 1200:
+                raise ValueError(f"이미지가 너무 작음 ({len(raw)} bytes)")
+            if not (raw[:3] == b"\xff\xd8\xff" or raw[:4] == b"\x89PNG" or raw[:6] in (b"GIF87a", b"GIF89a") or raw[:4] == b"RIFF"):
+                raise ValueError("이미지 형식 아님")
+            size = normalize_image(raw, dest)
+            if not dest.exists() or dest.stat().st_size < 800:
+                raise ValueError("저장된 이미지가 비어 있음")
+            post["img"] = f"/assets/img/{post['id']}.jpg"
+            if size:
+                post["imgW"], post["imgH"] = size
+            post["imgTries"] = 0
+            return
+        except Exception as exc:  # noqa: BLE001
+            last_error = exc
+    post["imgTries"] = int(post.get("imgTries") or 0) + 1
+    log(f"  ! 썸네일 실패 {post['id']}: {last_error}")
+    if post["imgTries"] >= 3:
+        post["imgRemote"] = ""
 
 
 # ────────────────────────────── 데이터 병합 ──────────────────────────────
