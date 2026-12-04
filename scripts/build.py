@@ -26,6 +26,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -771,21 +772,49 @@ def probe_image(raw: bytes):
         return None
 
 
-def upgrade_travel_image(post: dict, allow_network: bool = True) -> bool:
-    """여행 글 썸네일을 대표 이미지(글자 박힌 카드) 대신 본문 2번째 이후 사진으로 교체한다.
+BANNER_HINTS = re.compile(
+    r"(vevent|event|banner|coupon|sticker|advert|쿠폰|안내|공지|배너|이벤트|스티커|상품권|할인|광고)",
+    re.I,
+)
 
-    본문에 사진이 1장뿐인 글은 엑박을 만들지 않도록 기존 썸네일을 그대로 둔다.
+
+def thumb_overrides() -> dict:
+    """검수로 확정한 글별 대표 사진(scripts/manual/thumbs.json: id → 이미지 URL)."""
+    data = read_json(MANUAL_DIR / "thumbs.json", {})
+    return data if isinstance(data, dict) else {}
+
+
+def _fetch_photo(url: str) -> bytes | None:
+    for suffix in ("", "?type=w966", "?type=w800"):
+        try:
+            raw = http_get(url + suffix, timeout=25, retries=1)
+        except Exception:  # noqa: BLE001
+            continue
+        if len(raw) < 8000:
+            continue
+        size = probe_image(raw)
+        if not size:
+            continue
+        # 카드(16:9)에 넣을 수 있는 가로 사진만 쓴다. 세로·정사각 썸네일은 제외.
+        if size[0] < 520 or size[0] < size[1] * 1.12:
+            continue
+        return raw
+    return None
+
+
+def pick_body_photo(blog: str, url: str, pid: str, allow_network: bool = True) -> bytes | None:
+    """본문 사진 중 카드에 쓸 '순수 사진' 한 장을 고른다.
+
+    - 첫 이미지(대표 카드)와 쿠폰·스티커·이벤트 안내 이미지는 후보에서 뺀다.
+    - 가로 사진(16:9에 가까울수록 좋음)을 우선하고, 글 중간(2~8번째) 사진을 먼저 본다.
     """
-    if post.get("imgFrom") == "body":
-        return False
-    pid = post["id"]
     cache = CACHE_DIR / f"{pid}.imgs.txt"
     urls: list[str] = []
     if cache.exists():
         urls = [u for u in cache.read_text(encoding="utf-8").split() if u]
-    if len(urls) < 2 and allow_network and url_log_no(post.get("url") or ""):
+    if len(urls) < 2 and allow_network and url_log_no(url or ""):
         try:
-            fetched = body_image_urls(post["blog"], post["url"])
+            fetched = body_image_urls(blog, url)
             if fetched:
                 CACHE_DIR.mkdir(parents=True, exist_ok=True)
                 write_text(cache, "\n".join(fetched) + "\n")
@@ -793,34 +822,74 @@ def upgrade_travel_image(post: dict, allow_network: bool = True) -> bool:
         except Exception as exc:  # noqa: BLE001
             log(f"  ! 본문 이미지 수집 실패 {pid}: {exc}")
     if len(urls) < 2:
+        return None
+
+    cands: list[tuple[int, str]] = []
+    for i, u in enumerate(urls):
+        if i == 0:
+            continue
+        if BANNER_HINTS.search(urllib.parse.unquote(u)):
+            continue
+        cands.append((i, u))
+    if not cands:
+        return None
+    order = sorted(cands, key=lambda t: (0 if 2 <= t[0] <= 8 else (1 if t[0] == 1 else 2), t[0]))
+
+    best: tuple[float, bytes] | None = None
+    for i, u in order[:10]:
+        raw = _fetch_photo(u)
+        if raw is None:
+            continue
+        size = probe_image(raw) or (1, 1)
+        ar = size[0] / size[1]
+        score = 3.0 - 2.0 * abs(ar - 1.55) + min(1.2, size[0] / 1000.0) + (0.6 if 2 <= i <= 8 else 0.0)
+        if best is None or score > best[0]:
+            best = (score, raw)
+    return best[1] if best else None
+
+
+def upgrade_travel_image(post: dict, allow_network: bool = True) -> bool:
+    """여행 글 썸네일을 대표 이미지(글자 박힌 카드) 대신 본문의 순수 사진으로 교체한다.
+
+    - 검수로 확정한 사진(scripts/manual/thumbs.json)이 있으면 그것을 쓴다.
+    - 이미 본문 사진으로 바꾼 글(imgFrom=body/manual)은 다시 건드리지 않는다.
+    - 쓸 만한 가로 사진이 없으면 기존 썸네일을 그대로 둔다(엑박 방지).
+    """
+    pid = post["id"]
+    dest = IMG_DIR / f"{pid}.jpg"
+    if post.get("imgFrom") in ("body", "manual", "verified"):
         return False
 
-    dest = IMG_DIR / f"{pid}.jpg"
-    attempts: list[tuple[str, bool]] = []
-    for u in urls[1:6]:
-        for q in ("?type=w966", ""):
-            attempts.append((u + q, True))
-    attempts.append((urls[1], False))
-    for url, strict in attempts:
-        try:
-            raw = http_get(url, timeout=25, retries=1)
-            if len(raw) < 5000:
-                raise ValueError(f"이미지가 너무 작음 ({len(raw)} bytes)")
-            size = probe_image(raw)
-            if strict and size and (size[0] < 500 or size[0] < size[1] * 1.05):
-                raise ValueError(f"가로 사진 아님 ({size[0]}x{size[1]})")
-            new_size = normalize_image(raw, dest)
-            if not dest.exists() or dest.stat().st_size < 2000:
-                raise ValueError("저장된 이미지가 비어 있음")
+    override = thumb_overrides().get(pid)
+    if override:
+        raw = _fetch_photo(str(override))
+        if raw is None and not allow_network and dest.exists() and dest.stat().st_size > 3000:
             post["img"] = f"/assets/img/{pid}.jpg"
-            if new_size:
-                post["imgW"], post["imgH"] = new_size
-            post["imgFrom"] = "body"
+            post["imgFrom"] = "manual"
+            return True
+        if raw is not None:
+            size = normalize_image(raw, dest)
+            post["img"] = f"/assets/img/{pid}.jpg"
+            if size:
+                post["imgW"], post["imgH"] = size
+            post["imgFrom"] = "manual"
             post["imgTries"] = 0
             return True
-        except Exception:  # noqa: BLE001
-            continue
-    return False
+
+    if not allow_network:
+        return False
+    raw = pick_body_photo(post["blog"], post.get("url") or "", pid, allow_network=True)
+    if raw is None:
+        return False
+    size = normalize_image(raw, dest)
+    if not dest.exists() or dest.stat().st_size < 2000:
+        return False
+    post["img"] = f"/assets/img/{pid}.jpg"
+    if size:
+        post["imgW"], post["imgH"] = size
+    post["imgFrom"] = "body"
+    post["imgTries"] = 0
+    return True
 
 
 def ensure_image(post: dict, allow_network: bool = True) -> None:
@@ -987,6 +1056,7 @@ def build_data_json(posts: list[dict], cfg: dict) -> dict:
                 "ts": p["ts"],
                 "excerpt": p.get("excerpt") or "",
                 "img": p.get("img") or "",
+                "imgFrom": p.get("imgFrom") or "",
                 "imgW": p.get("imgW"),
                 "imgH": p.get("imgH"),
                 "tags": p.get("tags") or [],
@@ -2063,6 +2133,7 @@ def main() -> int:
                 "ts": p["ts"],
                 "excerpt": p.get("excerpt") or "",
                 "img": p.get("img") or "",
+                "imgFrom": p.get("imgFrom") or "",
                 "imgW": p.get("imgW"),
                 "imgH": p.get("imgH"),
                 "tags": p.get("tags") or [],
