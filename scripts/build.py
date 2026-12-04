@@ -2088,18 +2088,18 @@ def main() -> int:
                 downloaded += 1
         log(f"· 썸네일 확보: {downloaded}건 새로 저장 (전체 {sum(1 for p in posts if p.get('img'))}건)")
 
-        # 여행 글은 글자 박힌 대표 카드 대신 본문 2번째 이후 순수 사진을 썸네일로 쓴다.
+        # 여행·쇼핑 글은 글자 박힌 대표 카드 대신 본문의 순수 사진을 썸네일로 쓴다.
         upgraded = 0
         if not args.no_travel_img:
             for p in posts:
-                if p["cat"] != "여행":
+                if p["cat"] not in ("여행", "쇼핑"):
                     continue
                 if args.max_travel and upgraded >= args.max_travel:
                     break
                 if upgrade_travel_image(p, allow_network=not args.offline):
                     upgraded += 1
         if upgraded:
-            log(f"· 여행 썸네일 교체: {upgraded}건 (본문 2번째 이후 사진)")
+            log(f"· 여행·쇼핑 썸네일 교체: {upgraded}건 (본문 실사진)")
 
     dup_count = mark_duplicates(posts)
     if dup_count:
