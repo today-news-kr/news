@@ -942,7 +942,9 @@ def render_index(cfg: dict, posts: list[dict], data: dict) -> str:
 <meta property="og:title" content="{esc(site['title'])}">
 <meta property="og:description" content="{esc(site['tagline'])}">
 <meta property="og:url" content="{base}/">
-<meta property="og:image" content="{base}/assets/img/logo.png">
+<meta property="og:image" content="{base}/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="{esc(site['name'])}" href="{base}/feed.xml">
 {ld}"""
@@ -1074,7 +1076,9 @@ def render_category(cfg: dict, cat: str, posts: list[dict]) -> str:
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{base}/assets/img/logo.png">
+<meta property="og:image" content="{base}/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 {ld}"""
 
@@ -1309,6 +1313,41 @@ FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 """
 
 
+def ensure_og_cover() -> None:
+    """SNS 공유용 1200x630 대표 이미지를 만든다(없을 때만)."""
+    dest = IMG_DIR / "og-cover.png"
+    if dest.exists():
+        return
+    try:
+        from PIL import Image, ImageDraw, ImageFont  # type: ignore
+
+        im = Image.new("RGB", (1200, 630), (246, 247, 248))
+        draw = ImageDraw.Draw(im)
+        draw.rectangle((0, 0, 1200, 14), fill=(11, 107, 58))
+        font_path = None
+        for candidate in (
+            "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.otf",
+            "C:/Windows/Fonts/malgun.ttf",
+            "/System/Library/Fonts/AppleSDGothicNeo.ttc",
+        ):
+            if os.path.exists(candidate):
+                font_path = candidate
+                break
+        if font_path:
+            title = ImageFont.truetype(font_path, 86)
+            sub = ImageFont.truetype(font_path, 38)
+            draw.rounded_rectangle((90, 150, 230, 290), radius=34, fill=(11, 107, 58))
+            draw.text((160, 220), "인", font=ImageFont.truetype(font_path, 120), fill=(255, 255, 255), anchor="mm")
+            draw.text((270, 222), "인포투데이 뉴스", font=title, fill=(17, 22, 27), anchor="lm")
+            draw.text((92, 350), "여행 · 경제 · 리빙 · 쇼핑 · 앱테크", font=sub, fill=(93, 103, 115))
+            draw.text((92, 410), "매일 아침, 생활에 바로 닿는 핵심 정보", font=sub, fill=(93, 103, 115))
+            draw.text((92, 540), "news.infotoday.kr", font=sub, fill=(11, 107, 58))
+        im.save(dest, "PNG", optimize=True)
+        log(f"  · og-cover.png 생성 ({dest.stat().st_size:,} bytes)")
+    except Exception as exc:  # noqa: BLE001
+        log(f"  ! og-cover.png 생성 실패: {exc}")
+
+
 def ensure_logo() -> None:
     dest = IMG_DIR / "logo.png"
     if dest.exists():
@@ -1485,6 +1524,7 @@ def main() -> int:
     write_text(IMG_DIR / "fallback.svg", FALLBACK_SVG)
     write_text(IMG_DIR / "favicon.svg", FAVICON_SVG)
     ensure_logo()
+    ensure_og_cover()
     ensure_protected_files()
 
     size = (ROOT / "index.html").stat().st_size
