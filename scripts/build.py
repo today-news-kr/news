@@ -29,6 +29,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from difflib import SequenceMatcher
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -66,6 +67,16 @@ CATEGORY_INTRO = {
     "리빙": "집안 관리부터 건강, 자동차, 계절 생활 수칙까지 매일 쓰는 살림 정보를 모았습니다.",
     "쇼핑": "코스트코·다이소·올리브영 등 실제로 써 본 제품의 가격과 후기를 솔직하게 비교합니다.",
     "앱테크": "토스·카카오뱅크·케이뱅크 등 앱 혜택과 퀴즈 정답, 포인트 적립 방법을 한눈에 정리합니다.",
+}
+
+# 기사 본문 시작 직전에 넣는 카테고리별 뉴스 큐레이션 한 줄.
+# 뉴스 기사에서 1인칭 후기·정보 글로 넘어가는 지점을 부드럽게 잇는다.
+CURATION_LEADS = {
+    "여행": "가장 인기 있는 여행지의 생생한 리얼 후기와 핵심 일정을 정리해 소개합니다.",
+    "쇼핑": "실제 구매·사용 기준에서 꼼꼼히 따져본 인기 제품 핵심 리뷰를 소개합니다.",
+    "경제": "꼭 알아둬야 할 생활 금융·경제 이슈와 실전 포인트를 정리해 소개합니다.",
+    "리빙": "일상에 바로 적용할 수 있는 실용적인 생활 정보와 꿀팁을 소개합니다.",
+    "앱테크": "오늘 바로 참여해 혜택을 챙길 수 있는 핵심 리워드·시세 정보를 소개합니다.",
 }
 
 
@@ -428,6 +439,59 @@ def short_title(post: dict, cfg: dict) -> str:
     """목록 카드에 쓰는 제목. 지금까지 만들어 둔 홈판 제목(HOME_TITLES)을 우선 사용한다."""
     mapped = cfg.get("home_titles", {}).get(post["title"])
     return (mapped or post["title"]).strip()
+
+
+def _title_key(text: str) -> str:
+    """비교용 제목 키: 공백·문장부호·특수문자를 지우고 소문자로 맞춘다."""
+    return re.sub(r"[^0-9A-Za-z가-힣]", "", text or "").lower()
+
+
+def _strip_title_prefix(text: str, title: str) -> str | None:
+    """문단이 제목으로 시작하면 그 앞부분을 걷어 낸 나머지를 돌려준다(아니면 None).
+
+    공백·문장부호는 무시하고 글자만 맞춰 보고, 실제 원문에서 제목이 끝나는 지점을 찾는다.
+    """
+    key = _title_key(title)
+    if len(key) < 4:
+        return None
+    norm: list[str] = []
+    pos: list[int] = []
+    for i, ch in enumerate(text):
+        if re.match(r"[0-9A-Za-z가-힣]", ch):
+            norm.append(ch.lower())
+            pos.append(i)
+    if len(norm) < len(key) or "".join(norm[: len(key)]) != key:
+        return None
+    return text[pos[len(key) - 1] + 1 :]
+
+
+def dedupe_first_block(blocks: list[tuple[str, str]], title: str) -> list[tuple[str, str]]:
+    """본문 첫 블록에 기사 제목이 한 번 더 반복되면 걷어 낸다.
+
+    제목만 덩그러니 반복된 소제목·문단은 통째로 버리고, 제목 뒤에 실제 내용이
+    이어지는 문단은 중복된 제목 부분만 지우고 나머지를 살린다.
+    """
+    if not blocks:
+        return blocks
+    kind, text = blocks[0]
+    rest = _strip_title_prefix(text, title)
+    if rest is not None:
+        rest = re.sub(r"\s+", " ", rest).strip(" .,!?·…\"'“”‘’()[]<>-—|:/~")
+        if len(re.sub(r"[^0-9A-Za-z가-힣]", "", rest)) >= 15:
+            return [(kind, rest)] + blocks[1:]
+        return blocks[1:]
+    # 제목 앞부분만 잘라 쓴 소제목·짧은 문단도 제목 반복으로 본다.
+    a, b = _title_key(text), _title_key(title)
+    if a and b and len(a) >= 6 and b.startswith(a):
+        if kind == "h2" or len(a) <= len(b) * 0.6:
+            return blocks[1:]
+    if kind == "h2" and a and a == b:
+        return blocks[1:]
+    if kind == "h2" and a and b and len(text) <= len(title) * 1.2:
+        if SequenceMatcher(None, a, b).ratio() >= 0.8:
+            return blocks[1:]
+    return blocks
+    return blocks
 
 
 def cat_slug(cfg: dict, cat: str) -> str:
@@ -1298,6 +1362,8 @@ button{font:inherit}
 .byline{color:var(--muted);font-size:.85rem;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .hero-img{margin:22px 0;border-radius:var(--radius);overflow:hidden;background:var(--soft)}
 .hero-img img{width:100%;display:block}
+.curation-lead{margin:0 0 24px;padding:13px 16px;border-left:3px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0;color:var(--muted);font-size:.92rem;line-height:1.7;letter-spacing:-.01em}
+.curation-lead b{display:block;margin-bottom:3px;color:var(--accent);font-size:.74rem;font-weight:900;letter-spacing:.02em}
 .body{font-size:1.06rem;line-height:1.9;color:var(--ink)}
 .body p{margin:0 0 18px}
 .body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
@@ -1722,6 +1788,8 @@ def render_article(cfg: dict, post: dict, posts: list[dict]) -> str:
     body_lines = load_body(post)
     if body_lines:
         blocks, _chars = select_blocks(collapse_toc_runs(build_article_blocks(body_lines)))
+        # 제목 바로 아래에 제목과 똑같은 말이 한 번 더 나오면 지운다(상단 중복 제거).
+        blocks = dedupe_first_block(blocks, post["title"])
         first_p = True
         for kind, text in blocks:
             if kind == "h2":
@@ -1808,10 +1876,17 @@ def render_article(cfg: dict, post: dict, posts: list[dict]) -> str:
 {ld_crumb}"""
 
     aside = banners_inner(cfg, cat)
+    # 위치 표시는 '홈 › 카테고리'까지만. 기사 제목은 바로 아래 h1이 이미 보여 준다.
+    # (SEO용 JSON-LD BreadcrumbList 의 3단계 항목은 그대로 둔다.)
     crumb = (
         f'<nav class="crumb" aria-label="위치"><a href="/">홈</a><span>›</span>'
-        f'<a href="{category_url(cfg, cat)}">{esc(cat)}</a><span>›</span>'
-        f'<span>{esc(short_title(post, cfg))}</span></nav>'
+        f'<a href="{category_url(cfg, cat)}">{esc(cat)}</a></nav>'
+    )
+    lead_text = (cfg.get("curation_leads") or {}).get(cat) or CURATION_LEADS.get(cat, "")
+    curation = (
+        f'<p class="curation-lead"><b>인포투데이 {esc(cat)} 큐레이션</b>{esc(lead_text)}</p>'
+        if lead_text
+        else ""
     )
     article_head = f"""<article>
     <div>{chip(cat, cfg)}</div>
@@ -1821,6 +1896,7 @@ def render_article(cfg: dict, post: dict, posts: list[dict]) -> str:
       <span>·</span><span>{esc(site['publisher'])}</span>
     </div>
     <figure class="hero-img" style="margin:22px 0">{img_tag(post, eager=True)}</figure>
+    {curation}
     <div class="body">{body_html}</div>
     <div class="src">
       <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
