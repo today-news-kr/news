@@ -8,7 +8,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7295173736023787" crossorigin="anonymous"></script>
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/logo.png">
-<meta name="theme-color" content="#0b6b3a">
+<meta name="theme-color" content="#F6F3EC">
 <title>ISA 만기 후 60일이 중요! 연금저축으로 옮기면 300만원 세금 혜택 더 받는다 | 인포투데이 뉴스</title>
 <meta name="description" content="ISA 계좌 3년 의무가입 기간을 채우고 만기가 다가오는 분들, 그냥 해지해서 일반 통장으로 빼기엔 세액공제 혜택이 너무 아깝다는 얘기 들어 보셨을 거예요. 만기 자금을 60일 안에 연금저축이나 IRP 계좌로 옮기면 이체 금액의 10%, 최대 300만 원까지 연말정산…">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -28,10 +28,11 @@
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
---ink:#11161b;--muted:#5d6773;--line:#e4e7eb;--bg:#fff;--soft:#f6f7f8;
---accent:#0b6b3a;--accent-soft:#e7f2eb;
+--ink:#18181B;--muted:#6B675E;--line:#E6E0D4;--bg:#F6F3EC;--surface:#FFFFFF;--soft:#F2EDE3;
+--accent:#037A3B;--accent-soft:#E6F2EA;
 --travel:#0f766e;--economy:#b45309;--living:#1d4ed8;--shopping:#be2350;--apptech:#4d7c0f;
 --radius:14px;--max:1120px;
+--shadow:0 1px 2px rgba(24,24,27,.04),0 12px 26px -14px rgba(24,24,27,.20);
 }
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -40,8 +41,8 @@ img{max-width:100%}
 button{font:inherit}
 .skip{position:absolute;left:-9999px;top:0}
 .skip:focus{left:8px;top:8px;background:#fff;padding:10px 14px;z-index:99;border:1px solid var(--line);border-radius:8px}
-.site-head{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
-@supports (backdrop-filter:blur(8px)){.site-head{background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(8px)}}
+.site-head{position:sticky;top:0;z-index:30;background:#FFFDF9;border-bottom:1px solid var(--line)}
+@supports (backdrop-filter:blur(8px)){.site-head{background:rgba(255,253,249,.92);backdrop-filter:saturate(1.3) blur(10px)}}
 .head-in{max-width:var(--max);margin:0 auto;padding:12px 20px 8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .brand{display:inline-flex;align-items:center;gap:9px}
 .mark{width:30px;height:30px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:900;font-size:.95rem;letter-spacing:-.03em}
@@ -61,7 +62,6 @@ button{font:inherit}
 .lead:hover .lead-img img{transform:scale(1.02)}
 .kicker{display:inline-block;font-size:.78rem;font-weight:800;color:var(--accent);margin:14px 0 6px}
 .lead h2{font-size:1.82rem;line-height:1.33;font-weight:900;letter-spacing:-.03em;margin:0 0 10px}
-.lead p{color:var(--muted);font-size:1rem;line-height:1.65;margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lead time{color:var(--muted);font-size:.82rem}
 .side{min-width:0}
 .side h2{font-size:.95rem;font-weight:800;margin:2px 0 2px;padding-bottom:8px;border-bottom:1px solid var(--line)}
@@ -78,8 +78,9 @@ button{font:inherit}
 .search input{width:250px;max-width:100%;padding:10px 15px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-size:.92rem;color:var(--ink)}
 .search input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 20px}
-.card{display:flex;flex-direction:column;gap:9px;min-width:0}
-.card-img{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--soft);display:block}
+.card{display:flex;flex-direction:column;gap:9px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 10px 15px;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(24,24,27,.05),0 18px 34px -16px rgba(24,24,27,.28)}
+.card-img{aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:var(--soft);display:block}
 .card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
 .card:hover .card-img img{transform:scale(1.03)}
 .card-meta{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);font-weight:600}
@@ -90,9 +91,8 @@ button{font:inherit}
 .chip.shopping{color:var(--shopping);background:#fce8ee}
 .chip.apptech{color:var(--apptech);background:#eef4e2}
 .card-title{font-size:1.03rem;font-weight:800;line-height:1.42;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card-excerpt{margin:0;color:var(--muted);font-size:.85rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .more-wrap{text-align:center;margin:32px 0 6px}
-.more{border:1px solid var(--line);background:#fff;padding:13px 34px;border-radius:999px;font-weight:800;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.more{border:1px solid var(--line);background:var(--surface);padding:13px 34px;border-radius:999px;font-weight:800;font-size:.95rem;cursor:pointer;color:var(--ink)}
 .more:hover{border-color:var(--accent);color:var(--accent)}
 .result{margin:0 0 16px;color:var(--muted);font-size:.9rem}
 .empty{padding:64px 0;text-align:center;color:var(--muted)}
@@ -103,13 +103,15 @@ button{font:inherit}
 .byline{color:var(--muted);font-size:.85rem;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .hero-img{margin:22px 0;border-radius:var(--radius);overflow:hidden;background:var(--soft)}
 .hero-img img{width:100%;display:block}
-.body{font-size:1.06rem;line-height:1.9;color:#1b2229}
+.body{font-size:1.06rem;line-height:1.9;color:var(--ink)}
 .body p{margin:0 0 18px}
+.body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
 .body .lead{font-size:1.15rem;line-height:1.85;font-weight:600;color:var(--ink)}
-.src{margin:30px 0 6px;padding:18px 18px 20px;background:var(--soft);border:1px solid var(--line);border-radius:12px}
-.src p{margin:0 0 14px;font-size:.87rem;color:var(--muted);line-height:1.65}
+.src{margin:30px 0 6px;padding:20px 18px 22px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
+.src p{margin:0 0 14px;font-size:.9rem;color:var(--ink);line-height:1.65}
+.src p.fine{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}
 .cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:13px 22px;border-radius:10px;font-size:.95rem}
-.cta:hover{background:#095a31}
+.cta:hover{background:#025E2E}
 .keywords{margin:24px 0;display:flex;gap:6px;flex-wrap:wrap}
 .keywords span{font-size:.77rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 .pn{display:flex;gap:16px;justify-content:space-between;margin:28px 0;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
@@ -120,6 +122,38 @@ button{font:inherit}
 .related .grid{grid-template-columns:repeat(2,1fr)}
 .back{display:inline-block;margin-top:32px;font-weight:800;color:var(--accent)}
 .notice{margin:18px 0 0;padding:14px 16px;border-left:3px solid var(--accent);background:var(--soft);color:var(--muted);font-size:.86rem;line-height:1.6}
+/* ── 제휴 할인 배너 (여행·쇼핑·리빙) ── */
+.art-wrap{max-width:var(--max);margin:0 auto;padding:22px 20px 72px;display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"main side" "rest side";gap:0 36px;align-items:start}
+.art-wrap .art{padding:0;max-width:none;margin:0}
+.art-main{grid-area:main;min-width:0}
+.art-rest{grid-area:rest;min-width:0}
+.art-side{grid-area:side;align-self:start;position:sticky;top:96px;min-width:0}
+.cat-wrap{max-width:var(--max);margin:0 auto;padding:6px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 36px;align-items:start}
+.cat-main{min-width:0}
+.cat-side{align-self:start;position:sticky;top:96px;min-width:0}
+.bn-head{font-size:.8rem;font-weight:900;letter-spacing:.01em;color:var(--muted);margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.bn-list{display:grid;gap:12px}
+.bn{--bn:var(--accent);display:flex;flex-direction:column;gap:5px;position:relative;overflow:hidden;padding:15px 16px 14px 19px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+.bn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--bn)}
+.bn:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(24,24,27,.05),0 18px 34px -16px rgba(24,24,27,.28)}
+.bn-tag{font-size:.67rem;font-weight:900;letter-spacing:.06em;color:var(--bn)}
+.bn-title{font-size:.97rem;font-weight:800;line-height:1.4;letter-spacing:-.01em;color:var(--ink)}
+.bn-desc{font-size:.78rem;line-height:1.55;color:var(--muted)}
+.bn-btn{margin-top:5px;align-self:flex-start;font-size:.76rem;font-weight:900;color:var(--bn)}
+.bn-main{--bn:#037A3B;padding:20px 18px 18px;border:0;background:linear-gradient(140deg,#083f27 0%,#0a6b41 58%,#118a52 100%);box-shadow:0 16px 32px -20px rgba(8,63,39,.8)}
+.bn-main::before{display:none}
+.bn-main .bn-tag{color:#b9e3c8}
+.bn-main .bn-title{color:#fff;font-size:1.1rem;line-height:1.38}
+.bn-main .bn-desc{color:rgba(255,255,255,.84)}
+.bn-main .bn-btn{align-self:stretch;text-align:center;margin-top:9px;padding:9px 10px;border-radius:9px;background:rgba(255,255,255,.16);color:#fff}
+.bn-tone-mrt{--bn:#0f768f;background:linear-gradient(180deg,#f0f9fb,#fff)}
+.bn-tone-agoda{--bn:#2f5fb3;background:linear-gradient(180deg,#f1f5fc,#fff)}
+.bn-tone-yeogi{--bn:#c2185b;background:linear-gradient(180deg,#fdf1f5,#fff)}
+.bn-tone-hotdeal{--bn:#b85c00;background:linear-gradient(180deg,#fdf6ec,#fff)}
+.bn-tone-coupang{--bn:#1f5fa8;background:linear-gradient(180deg,#f1f6fc,#fff)}
+.bn-tone-gmarket{--bn:#0d7a54;background:linear-gradient(180deg,#eff9f4,#fff)}
+.bn-tone-oliveyoung{--bn:#6d8f1f;background:linear-gradient(180deg,#f6faee,#fff)}
+.bn-note{margin:12px 2px 0;font-size:.7rem;line-height:1.6;color:var(--muted)}
 .foot{border-top:1px solid var(--line);background:var(--soft);margin-top:48px}
 .foot-in{max-width:var(--max);margin:0 auto;padding:30px 20px 40px;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:26px;font-size:.85rem;color:var(--muted);line-height:1.7}
 .foot b{color:var(--ink);display:block;margin-bottom:8px;font-size:.9rem}
@@ -133,6 +167,17 @@ button{font:inherit}
 .art h1{font-size:1.65rem}
 .foot-in{grid-template-columns:1fr 1fr}
 }
+@media (max-width:940px){
+.art-wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"main" "side" "rest";gap:0}
+.art-side,.cat-side{position:static;top:auto}
+.art-side{margin:20px 0 8px}
+.cat-wrap{grid-template-columns:minmax(0,1fr)}
+.cat-side{margin:24px 0 8px}
+}
+@media (min-width:601px) and (max-width:940px){
+.bn-list{grid-template-columns:repeat(2,1fr)}
+.bn-main{grid-column:1/-1}
+}
 @media (max-width:600px){
 .grid{grid-template-columns:1fr}
 .wrap{padding:6px 16px 48px}
@@ -144,6 +189,8 @@ button{font:inherit}
 .art h1{font-size:1.5rem}
 .search{margin-left:0;width:100%}
 .search input{width:100%}
+.art-wrap{padding:18px 16px 60px}
+.cat-wrap{padding:6px 16px 48px}
 .related .grid{grid-template-columns:1fr 1fr;gap:16px 12px}
 .foot-in{grid-template-columns:1fr;gap:18px}
 }
@@ -158,7 +205,7 @@ button{font:inherit}
     <a class="brand" href="/" aria-label="인포투데이 뉴스 홈">
       <span class="mark" aria-hidden="true">인</span><span class="brand-name">인포투데이 뉴스</span>
     </a>
-    <div class="head-date" id="siteDate">2026년 12월 4일 금요일 기준 · 전체 154개 기사</div>
+    <div class="head-date" id="siteDate">2026년 12월 4일 금요일 기준 · 전체 361개 기사</div>
   </div>
   <nav class="cat-nav" aria-label="카테고리"><a href="/">전체</a><a href="/c/travel.html">여행</a><a href="/c/economy.html" aria-current="page">경제</a><a href="/c/living.html">리빙</a><a href="/c/shopping.html">쇼핑</a><a href="/c/apptech.html">앱테크</a></nav>
 </header>
@@ -172,19 +219,20 @@ button{font:inherit}
       <span>·</span><span>인포투데이 뉴스</span>
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/all-withyou-224502709829.jpg" alt="ISA 만기 후 60일이 중요! 연금저축으로 옮기면 300만원 세금 혜택 더 받는다" width="743" height="418" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
-    <div class="body"><p class="lead">ISA 계좌 3년 의무가입 기간을 채우고 만기가 다가오는 분들, 그냥 해지해서 일반 통장으로 빼기엔 세액공제 혜택이 너무 아깝다는 얘기 들어 보셨을 거예요. 만기 자금을 60일 안에 연금저축이나 IRP 계좌로 옮기면 이체 금액의 10%, 최대 300만 원까지 연말정산 세액공제 한도를 더 얹어 주거든요. 특히 11월이나 12월에 만기가 걸려 있다면 해를 넘기느냐 마느냐에 따라 올해 환급액이 크게 달라지니 전환 절차와 기한 꼭 확인해 보세요.</p><p>ISA 만기 전환 60일 규정 평소 ISA 계좌에 돈을 넣을 때는 연말정산 소득공제나 세액공제가 전혀 붙지 않는다는 건 아실 거예요. 대신 순이익 200만~400만 원까지 비과세 혜택을 주고 끝나는 구조죠. 그런데 딱 한 번, 연말정산에서 큰 힘을 발휘하는 순간이 바로 만기 자금을 연금계좌로 옮길 때예요.</p><p>만기일로부터 60일 이내에 해지한 자금을 연금저축이나 IRP로 넣으면 전환 금액의 10%를 추가 공제해 줘요. 최대 한도가 300만 원이니까 3,000만 원을 이전하면 상한까지 꽉 채워 공제 대상이 되는데요. 중요한 건 기존 연금저축 600만 원, IRP 합산 900만 원 한도와 겹치지 않고 별도로 더해진다는 점이에요.</p><p>총급여 5,500만 이하(16.5%)면 최대 49.5만 원, 초과(13.2%)면 39만 6,000원을 더 돌려받아요. 12월 31일 입금 기준과 처리 기간 12월 만기자분들이 가장 헷갈리는 게 바로 귀속 연도 기준인데요. 만기일이 12월 10일이라면 60일 기한은 내년 2월 초까지 남아 있지만, 올해분 연말정산에 넣으려면 무조건 12월 31일 안에 연금계좌로 돈이 실제로 들어가야 반영이 돼요.</p><p>반대로 1월에 이체가 완료되면 내년 귀속 연말정산으로 넘어가죠. 만기 전환은 내가 직접 출금해서 다시 이체하는 방식이 아니라 증권사나 은행 앱의 만기 자금 연금계좌 전환 메뉴로 신청해야 해요. 보통 만기 해지 정산과 이체까지 영업일 기준 2~4일 정도 걸리니까 올해 환급을 노린다면 12월 중순엔 신청을 끝내는 게 안전하더라고요.</p><p>실수로 일반 계좌로 출금해 버리면 추가 공제 자격이 날아가니 주의하세요. 만약 만기일이 12월 26일 이후라면 연말 휴장일과 영업일 때문에 올해 안에 입금 처리가 끝나는지 반드시 가입 금융사 고객센터에 먼저 확인한 뒤 신청해야 해요. 해가 넘어가도 공제 혜택 자체가 없어지는 건 아니지만 내년 귀속으로 밀리기 때문에 계획이 달라지거든요.</p><p>연금저축 vs IRP 선택 기준 전환할 그릇은 연금저축펀드와 IRP 둘 중 편한 쪽을 고르면 되는데요. 둘 다 세액공제 한도와 추가 공제 300만 원 조건은 똑같이 적용돼요. 다만 자금 유연성을 중요하게 본다면 연금저축 쪽이 훨씬 편하더라고요.</p><p>IRP는 법에서 정한 주택 구입이나 요양 같은 사유가 아니면 부분 중도인출 자체가 아예 막혀 있고, 위험자산 투자 비중도 70%로 제한돼요. 반면 연금저축은 세액공제를 받지 않은 원금은 세금 없이 뺄 수 있고 공제받은 금액도 필요시 기타소득세 16.5%를 내고 부분 인출이 가능하죠. 물론 55세 이후 연금으로 받는 게 제일 유리하지만, 혹시 모를 비상금을 생각한다면 연금저축이 낫답니다.</p><p>수수료 면에서도 증권사 온라인 연금저축펀드는 운용관리수수료가 대부분 0원이라 장기 투자에 유리해요. ISA에서 굴리던 ETF와 비슷한 국내 상장 해외지수 ETF로 바로 갈아타면 투자 흐름도 이어진답니다. 간소화 누락 확인과 재가입 전략 ISA에서 연금계좌로 넘어간 돈은 일반 납입금과 따로 구분돼서 1월 홈택스 간소화 서비스에 자동으로 안 뜨는 경우가 생각보다 많아요.</p><p>그래서 전환을 마친 뒤에는 해당 금융사 앱에서 전환금액이 따로 찍힌 연금납입확인서를 발급받아 두었다가 회사에 같이 내는 게 안전해요. 만약 결정세액이 이미 0원이라면 추가 공제를 넣어도 환급액이 없으니 원천징수영수증부터 확인해 보세요. 전환 후엔 새 ISA 계좌를 바로 만들어 두는 것도 추천해요.</p><p>의무가입 3년을 다시 채우면서 비과세 한도를 새로 열어 둘 수 있으니까 목돈 굴리기와 연말정산 두 마리 토끼를 다 잡을 수 있어요. 많이 궁금해하시는 점도 짚어 볼게요. ISA 만기 자금이 3,000만 원보다 적은 1,500만 원만 있더라도 그중 10%인 150만 원은 추가로 공제돼요.</p><p>반대로 5,000만 원을 한꺼번에 연금저축으로 옮긴다 해도 추가 공제 상한은 300만 원까지예요. 나머지 금액은 세액공제 안 받은 원금으로 들어가기 때문에 나중에 필요할 때 세금 없이 뺄 수 있죠. 또 연금·IRP 한도 900만 원을 이미 다 채운 상태에서도 ISA 전환분 300만 원은 별도로 얹어 주니까 12월 말 전 계좌 상태부터 보세요.</p><p>만기 통지 문자를 받으셨다면 일정 미루지 말고 증권사 앱에서 전환 신청 날짜부터 잡아 두세요. 실제 전환 전 체크리스트도 봐요. 먼저 내 ISA 계좌가 의무가입 기간 3년을 채우고 만기가 도래했는지, 중도 해지가 아닌 만기 해지인지부터 앱에서 정확히 확인해야 해요.</p><p>중도 해지로 빼면 비과세 혜택이 토해내야 할 뿐 아니라 연금계좌 전환 추가 공제도 안 되거든요. 그다음 받을 연금저축이나 IRP 계좌가 이미 개설돼 있어야 바로 이체되니 계좌 번호부터 미리 준비해 두시고, 이체 완료 후엔 연금납입확인서를 PDF로 저장해 두시길 추천해요. 특히 연말 마지막 주에는 금융사마다 전산 처리가 몰려 며칠씩 밀리니 12월 중순 전엔 꼭 끝내 두세요.</p><p>ISA 만기 자금은 그냥 묵혀 두면 일반 예금 이자소득세 15.4%가 바로 붙기 시작하므로 만기일 알림이 오면 바로 연금계좌로 전환할지 재가입할지 정하세요. 비교 항목 기본 연금계좌 ISA 만기 전환 추가 세액공제 한도 연금저축 600·합산 900만 전환액 10% (최대 300만) 공제율 (지방세 포함) 13.2% 또는 16.5% 13.2% 또는 16.5% 동일 신청 기한 매년 12월 31일 입금분 만기일로부터 60일 이내 올해 귀속 조건 12월 31일 전 입금 12월 31일 전 전환 완료</p></div>
+    <div class="body"><h2>ISA 계좌 3년 의무가입 기간을</h2><p class="lead">채우고 만기가 다가오는 분들, 그냥 해지해서 일반 통장으로 빼기엔 세액공제 혜택이 너무 아깝다는 얘기 들어 보셨을 거예요.</p><p>만기 자금을 60일 안에 연금저축이나 IRP 계좌로 옮기면 이체 금액의 10%, 최대 300만 원까지 연말정산 세액공제 한도를 더 얹어 주거든요.</p><p>특히 11월이나 12월에 만기가 걸려 있다면 해를 넘기느냐 마느냐에 따라 올해 환급액이 크게 달라지니 전환 절차와 기한 꼭 확인해 보세요.</p><p>ISA 만기 전환 60일 규정 평소 ISA 계좌에 돈을 넣을 때는 연말정산 소득공제나 세액공제가 전혀 붙지 않는다는 건 아실 거예요.</p><p>대신 순이익 200만~400만 원까지 비과세 혜택을 주고 끝나는 구조죠. 그런데 딱 한 번, 연말정산에서 큰 힘을 발휘하는 순간이 바로 만기 자금을 연금계좌로 옮길 때예요.</p><p>만기일로부터 60일 이내에 해지한 자금을 연금저축이나 IRP로 넣으면 전환 금액의 10%를 추가 공제해 줘요.</p><h2>최대 한도가 300만 원이니까</h2><p>3,000만 원을 이전하면 상한까지 꽉 채워 공제 대상이 되는데요. 중요한 건 기존 연금저축 600만 원, IRP 합산 900만 원 한도와 겹치지 않고 별도로 더해진다는 점이에요.</p><p>총급여 5,500만 이하(16.5%)면 최대 49.5만 원, 초과(13.2%)면 39만 6,000원을 더 돌려받아요.</p></div>
     <div class="keywords" aria-label="키워드"><span>ISA만기연금저축전환</span><span>ISA만기전환60일</span><span>ISA연금저축전환</span><span>ISA추가세액공제</span><span>연금저축300만원</span><span>IRP연금저축</span><span>연말정산절세</span><span>ISA해지후재가입</span></div>
     <div class="src">
-      <p>이 기사는 공개된 원출처의 정보를 요약해 정리했습니다. 전체 내용과 세부 조건은 아래 원문에서 확인하세요.</p>
-      <a class="cta" href="https://blog.naver.com/all-withyou/224502709829" target="_blank" rel="sponsored nofollow noopener">원문 전체 내용 보기 →</a>
+      <p><strong>자세한 사진·상세 후기·최저가 확인은 네이버 블로그 원문에서 이어집니다.</strong></p>
+      <a class="cta" href="https://blog.naver.com/all-withyou/224502709829" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
+      <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
     </div>
-    <nav class="pn" aria-label="이전·다음 기사"><a class="next" href="/p/nj9415-224504191760.html">토스 두근두근 1등 찍기 행운퀴즈 12월 4일 30초 적립 모음 →</a></nav>
+  </article>
+  <nav class="pn" aria-label="이전·다음 기사"><a class="next" href="/p/nj9415-224504191760.html">토스 두근두근 1등 찍기 행운퀴즈 12월 4일 30초 적립 모음 →</a></nav>
     <section class="related">
       <h2>같은 경제 기사 더 보기</h2>
-      <div class="grid"><a class="card" href="/p/all-withyou-224502750498.html" aria-label="&quot;예금만 믿다가 손해본다!&quot; 12월 목돈 어디에 넣어야 유리할까?"><span class="card-img"><img src="/assets/img/all-withyou-224502750498.jpg" alt="&quot;예금만 믿다가 손해본다!&quot; 12월 목돈 어디에 넣어야 유리할까?" width="743" height="418" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip economy">경제</span><time datetime="2026-12-04">2026년 12월 4일</time></span><span class="card-title">&quot;예금만 믿다가 손해본다!&quot; 12월 목돈 어디에 넣어야 유리할까?</span><span class="card-excerpt">한국은행이 기준금리를 연 3.25%로 올리자마자 은행과 증권사들이 발 빠르게 금리를 올리고 있잖아요. 2026년 12월을 앞두고 안전자산에 돈을 넣어 두려는 분들이…</span></a><a class="card" href="/p/all-withyou-224503640769.html" aria-label="&quot;청년미래적금 이자 30%라고??&quot; 대상 조건 딱 정해져 있다는데"><span class="card-img"><img src="/assets/img/all-withyou-224503640769.jpg" alt="&quot;청년미래적금 이자 30%라고??&quot; 대상 조건 딱 정해져 있다는데" width="743" height="418" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip economy">경제</span><time datetime="2026-12-04">2026년 12월 4일</time></span><span class="card-title">&quot;청년미래적금 이자 30%라고??&quot; 대상 조건 딱 정해져 있다는데</span><span class="card-excerpt">시중 적금 금리가 연 3~4%대에 머물다 보니 청년미래적금 이자 30%라는 이야기가 솔깃하게 들리죠. 은행에서 정말 30%를 준다는 건지, 아니면 다른 혜택이 붙은 건지…</span></a><a class="card" href="/p/all-withyou-224503635537.html" aria-label="새마을금고 정기예금 특판 12월 금리 비교 6개월·12개월 4.31%"><span class="card-img"><img src="/assets/img/all-withyou-224503635537.jpg" alt="새마을금고 정기예금 특판 12월 금리 비교 6개월·12개월 4.31%" width="743" height="418" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip economy">경제</span><time datetime="2026-12-04">2026년 12월 4일</time></span><span class="card-title">새마을금고 정기예금 특판 12월 금리 비교 6개월·12개월 4.31%</span><span class="card-excerpt">시중은행 예금 금리가 주춤한 사이, 새마을금고 지점별 특판에 눈길이 많이 가더라고요. 지점마다 법인이 달라서 같은 1,000만 원을 넣어도 어디를 고르느냐에 따라 만기…</span></a><a class="card" href="/p/all-withyou-224503600103.html" aria-label="오늘의 엔화 달러 환율 시세 12월 4일 금요일 실시간 최저가 환테크 타이밍"><span class="card-img"><img src="/assets/img/all-withyou-224503600103.jpg" alt="오늘의 엔화 달러 환율 시세 12월 4일 금요일 실시간 최저가 환테크 타이밍" width="743" height="418" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip economy">경제</span><time datetime="2026-12-04">2026년 12월 4일</time></span><span class="card-title">오늘의 엔화 달러 환율 시세 12월 4일 금요일 실시간 최저가 환테크 타이밍</span><span class="card-excerpt">12월 4일 금요일 오전 원·달러와 원·엔 환율이 어제보다 나란히 내려왔습니다. 오늘(09시 12분 우리은행 고시) 기준 실시간 시세와 환전 팁을 깔끔하게 정리해…</span></a></div>
+      <div class="grid"><a class="card" href="/p/all-withyou-224502750498.html" aria-label="&quot;예금만 믿다가 손해본다!&quot; 12월 목돈 어디에 넣어야 유리할까?"><span class="card-img"><img src="/assets/img/all-withyou-224502750498.jpg" alt="&quot;예금만 믿다가 손해본다!&quot; 12월 목돈 어디에 넣어야 유리할까?" width="743" height="418" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip economy">경제</span><time datetime="2026-12-04">2026년 12월 4일</time></span><span class="card-title">&quot;예금만 믿다가 손해본다!&quot; 12월 목돈 어디에 넣어야 유리할까?</span></a><a class="card" href="/p/all-withyou-224503640769.html" aria-label="&quot;청년미래적금 이자 30%라고??&quot; 대상 조건 딱 정해져 있다는데"><span class="card-img"><img src="/assets/img/all-withyou-224503640769.jpg" alt="&quot;청년미래적금 이자 30%라고??&quot; 대상 조건 딱 정해져 있다는데" width="743" height="418" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip economy">경제</span><time datetime="2026-12-04">2026년 12월 4일</time></span><span class="card-title">&quot;청년미래적금 이자 30%라고??&quot; 대상 조건 딱 정해져 있다는데</span></a><a class="card" href="/p/all-withyou-224503635537.html" aria-label="새마을금고 정기예금 특판 12월 금리 비교 6개월·12개월 4.31%"><span class="card-img"><img src="/assets/img/all-withyou-224503635537.jpg" alt="새마을금고 정기예금 특판 12월 금리 비교 6개월·12개월 4.31%" width="743" height="418" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip economy">경제</span><time datetime="2026-12-04">2026년 12월 4일</time></span><span class="card-title">새마을금고 정기예금 특판 12월 금리 비교 6개월·12개월 4.31%</span></a><a class="card" href="/p/all-withyou-224502738727.html" aria-label="12월 FOMC 앞두고 비상! 주식 팔아야 할까? 현금·채권 비중 이렇게 바꾸세요"><span class="card-img"><img src="/assets/img/all-withyou-224502738727.jpg" alt="12월 FOMC 앞두고 비상! 주식 팔아야 할까? 현금·채권 비중 이렇게 바꾸세요" width="743" height="418" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip economy">경제</span><time datetime="2026-12-04">2026년 12월 4일</time></span><span class="card-title">12월 FOMC 앞두고 비상! 주식 팔아야 할까? 현금·채권 비중 이렇게 바꾸세요</span></a></div>
     </section>
     <a class="back" href="/c/economy.html">← 경제 기사 목록으로</a>
-  </article>
 </main>
 <footer class="foot">
   <div class="foot-in">

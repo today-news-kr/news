@@ -8,7 +8,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7295173736023787" crossorigin="anonymous"></script>
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/logo.png">
-<meta name="theme-color" content="#0b6b3a">
+<meta name="theme-color" content="#F6F3EC">
 <title>재혼황후 시즌2 나오나? 나비에 재혼부터 라스타 아기까지, 결말이 남긴 소름 돋는 복선 | 인포투데이 뉴스</title>
 <meta name="description" content="**이렇게 끝난다고? 재혼황후 시즌2, 진짜 나오는 걸까?** 와, 마지막까지 보고 나니 아쉬움이 너무 크다. 나비에와 하인리는 드디어 재혼에 성공했는데, 정작 궁금했던 라스타의 결말은 제대로 보여주지도 않고 끝나버렸다.">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -28,10 +28,11 @@
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
---ink:#11161b;--muted:#5d6773;--line:#e4e7eb;--bg:#fff;--soft:#f6f7f8;
---accent:#0b6b3a;--accent-soft:#e7f2eb;
+--ink:#18181B;--muted:#6B675E;--line:#E6E0D4;--bg:#F6F3EC;--surface:#FFFFFF;--soft:#F2EDE3;
+--accent:#037A3B;--accent-soft:#E6F2EA;
 --travel:#0f766e;--economy:#b45309;--living:#1d4ed8;--shopping:#be2350;--apptech:#4d7c0f;
 --radius:14px;--max:1120px;
+--shadow:0 1px 2px rgba(24,24,27,.04),0 12px 26px -14px rgba(24,24,27,.20);
 }
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -40,8 +41,8 @@ img{max-width:100%}
 button{font:inherit}
 .skip{position:absolute;left:-9999px;top:0}
 .skip:focus{left:8px;top:8px;background:#fff;padding:10px 14px;z-index:99;border:1px solid var(--line);border-radius:8px}
-.site-head{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
-@supports (backdrop-filter:blur(8px)){.site-head{background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(8px)}}
+.site-head{position:sticky;top:0;z-index:30;background:#FFFDF9;border-bottom:1px solid var(--line)}
+@supports (backdrop-filter:blur(8px)){.site-head{background:rgba(255,253,249,.92);backdrop-filter:saturate(1.3) blur(10px)}}
 .head-in{max-width:var(--max);margin:0 auto;padding:12px 20px 8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .brand{display:inline-flex;align-items:center;gap:9px}
 .mark{width:30px;height:30px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:900;font-size:.95rem;letter-spacing:-.03em}
@@ -61,7 +62,6 @@ button{font:inherit}
 .lead:hover .lead-img img{transform:scale(1.02)}
 .kicker{display:inline-block;font-size:.78rem;font-weight:800;color:var(--accent);margin:14px 0 6px}
 .lead h2{font-size:1.82rem;line-height:1.33;font-weight:900;letter-spacing:-.03em;margin:0 0 10px}
-.lead p{color:var(--muted);font-size:1rem;line-height:1.65;margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lead time{color:var(--muted);font-size:.82rem}
 .side{min-width:0}
 .side h2{font-size:.95rem;font-weight:800;margin:2px 0 2px;padding-bottom:8px;border-bottom:1px solid var(--line)}
@@ -78,8 +78,9 @@ button{font:inherit}
 .search input{width:250px;max-width:100%;padding:10px 15px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-size:.92rem;color:var(--ink)}
 .search input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 20px}
-.card{display:flex;flex-direction:column;gap:9px;min-width:0}
-.card-img{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--soft);display:block}
+.card{display:flex;flex-direction:column;gap:9px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 10px 15px;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(24,24,27,.05),0 18px 34px -16px rgba(24,24,27,.28)}
+.card-img{aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:var(--soft);display:block}
 .card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
 .card:hover .card-img img{transform:scale(1.03)}
 .card-meta{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);font-weight:600}
@@ -90,9 +91,8 @@ button{font:inherit}
 .chip.shopping{color:var(--shopping);background:#fce8ee}
 .chip.apptech{color:var(--apptech);background:#eef4e2}
 .card-title{font-size:1.03rem;font-weight:800;line-height:1.42;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card-excerpt{margin:0;color:var(--muted);font-size:.85rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .more-wrap{text-align:center;margin:32px 0 6px}
-.more{border:1px solid var(--line);background:#fff;padding:13px 34px;border-radius:999px;font-weight:800;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.more{border:1px solid var(--line);background:var(--surface);padding:13px 34px;border-radius:999px;font-weight:800;font-size:.95rem;cursor:pointer;color:var(--ink)}
 .more:hover{border-color:var(--accent);color:var(--accent)}
 .result{margin:0 0 16px;color:var(--muted);font-size:.9rem}
 .empty{padding:64px 0;text-align:center;color:var(--muted)}
@@ -103,13 +103,15 @@ button{font:inherit}
 .byline{color:var(--muted);font-size:.85rem;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .hero-img{margin:22px 0;border-radius:var(--radius);overflow:hidden;background:var(--soft)}
 .hero-img img{width:100%;display:block}
-.body{font-size:1.06rem;line-height:1.9;color:#1b2229}
+.body{font-size:1.06rem;line-height:1.9;color:var(--ink)}
 .body p{margin:0 0 18px}
+.body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
 .body .lead{font-size:1.15rem;line-height:1.85;font-weight:600;color:var(--ink)}
-.src{margin:30px 0 6px;padding:18px 18px 20px;background:var(--soft);border:1px solid var(--line);border-radius:12px}
-.src p{margin:0 0 14px;font-size:.87rem;color:var(--muted);line-height:1.65}
+.src{margin:30px 0 6px;padding:20px 18px 22px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
+.src p{margin:0 0 14px;font-size:.9rem;color:var(--ink);line-height:1.65}
+.src p.fine{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}
 .cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:13px 22px;border-radius:10px;font-size:.95rem}
-.cta:hover{background:#095a31}
+.cta:hover{background:#025E2E}
 .keywords{margin:24px 0;display:flex;gap:6px;flex-wrap:wrap}
 .keywords span{font-size:.77rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 .pn{display:flex;gap:16px;justify-content:space-between;margin:28px 0;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
@@ -120,6 +122,38 @@ button{font:inherit}
 .related .grid{grid-template-columns:repeat(2,1fr)}
 .back{display:inline-block;margin-top:32px;font-weight:800;color:var(--accent)}
 .notice{margin:18px 0 0;padding:14px 16px;border-left:3px solid var(--accent);background:var(--soft);color:var(--muted);font-size:.86rem;line-height:1.6}
+/* ── 제휴 할인 배너 (여행·쇼핑·리빙) ── */
+.art-wrap{max-width:var(--max);margin:0 auto;padding:22px 20px 72px;display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"main side" "rest side";gap:0 36px;align-items:start}
+.art-wrap .art{padding:0;max-width:none;margin:0}
+.art-main{grid-area:main;min-width:0}
+.art-rest{grid-area:rest;min-width:0}
+.art-side{grid-area:side;align-self:start;position:sticky;top:96px;min-width:0}
+.cat-wrap{max-width:var(--max);margin:0 auto;padding:6px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 36px;align-items:start}
+.cat-main{min-width:0}
+.cat-side{align-self:start;position:sticky;top:96px;min-width:0}
+.bn-head{font-size:.8rem;font-weight:900;letter-spacing:.01em;color:var(--muted);margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.bn-list{display:grid;gap:12px}
+.bn{--bn:var(--accent);display:flex;flex-direction:column;gap:5px;position:relative;overflow:hidden;padding:15px 16px 14px 19px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+.bn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--bn)}
+.bn:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(24,24,27,.05),0 18px 34px -16px rgba(24,24,27,.28)}
+.bn-tag{font-size:.67rem;font-weight:900;letter-spacing:.06em;color:var(--bn)}
+.bn-title{font-size:.97rem;font-weight:800;line-height:1.4;letter-spacing:-.01em;color:var(--ink)}
+.bn-desc{font-size:.78rem;line-height:1.55;color:var(--muted)}
+.bn-btn{margin-top:5px;align-self:flex-start;font-size:.76rem;font-weight:900;color:var(--bn)}
+.bn-main{--bn:#037A3B;padding:20px 18px 18px;border:0;background:linear-gradient(140deg,#083f27 0%,#0a6b41 58%,#118a52 100%);box-shadow:0 16px 32px -20px rgba(8,63,39,.8)}
+.bn-main::before{display:none}
+.bn-main .bn-tag{color:#b9e3c8}
+.bn-main .bn-title{color:#fff;font-size:1.1rem;line-height:1.38}
+.bn-main .bn-desc{color:rgba(255,255,255,.84)}
+.bn-main .bn-btn{align-self:stretch;text-align:center;margin-top:9px;padding:9px 10px;border-radius:9px;background:rgba(255,255,255,.16);color:#fff}
+.bn-tone-mrt{--bn:#0f768f;background:linear-gradient(180deg,#f0f9fb,#fff)}
+.bn-tone-agoda{--bn:#2f5fb3;background:linear-gradient(180deg,#f1f5fc,#fff)}
+.bn-tone-yeogi{--bn:#c2185b;background:linear-gradient(180deg,#fdf1f5,#fff)}
+.bn-tone-hotdeal{--bn:#b85c00;background:linear-gradient(180deg,#fdf6ec,#fff)}
+.bn-tone-coupang{--bn:#1f5fa8;background:linear-gradient(180deg,#f1f6fc,#fff)}
+.bn-tone-gmarket{--bn:#0d7a54;background:linear-gradient(180deg,#eff9f4,#fff)}
+.bn-tone-oliveyoung{--bn:#6d8f1f;background:linear-gradient(180deg,#f6faee,#fff)}
+.bn-note{margin:12px 2px 0;font-size:.7rem;line-height:1.6;color:var(--muted)}
 .foot{border-top:1px solid var(--line);background:var(--soft);margin-top:48px}
 .foot-in{max-width:var(--max);margin:0 auto;padding:30px 20px 40px;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:26px;font-size:.85rem;color:var(--muted);line-height:1.7}
 .foot b{color:var(--ink);display:block;margin-bottom:8px;font-size:.9rem}
@@ -133,6 +167,17 @@ button{font:inherit}
 .art h1{font-size:1.65rem}
 .foot-in{grid-template-columns:1fr 1fr}
 }
+@media (max-width:940px){
+.art-wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"main" "side" "rest";gap:0}
+.art-side,.cat-side{position:static;top:auto}
+.art-side{margin:20px 0 8px}
+.cat-wrap{grid-template-columns:minmax(0,1fr)}
+.cat-side{margin:24px 0 8px}
+}
+@media (min-width:601px) and (max-width:940px){
+.bn-list{grid-template-columns:repeat(2,1fr)}
+.bn-main{grid-column:1/-1}
+}
 @media (max-width:600px){
 .grid{grid-template-columns:1fr}
 .wrap{padding:6px 16px 48px}
@@ -144,6 +189,8 @@ button{font:inherit}
 .art h1{font-size:1.5rem}
 .search{margin-left:0;width:100%}
 .search input{width:100%}
+.art-wrap{padding:18px 16px 60px}
+.cat-wrap{padding:6px 16px 48px}
 .related .grid{grid-template-columns:1fr 1fr;gap:16px 12px}
 .foot-in{grid-template-columns:1fr;gap:18px}
 }
@@ -158,13 +205,14 @@ button{font:inherit}
     <a class="brand" href="/" aria-label="인포투데이 뉴스 홈">
       <span class="mark" aria-hidden="true">인</span><span class="brand-name">인포투데이 뉴스</span>
     </a>
-    <div class="head-date" id="siteDate">2026년 12월 4일 금요일 기준 · 전체 154개 기사</div>
+    <div class="head-date" id="siteDate">2026년 12월 4일 금요일 기준 · 전체 361개 기사</div>
   </div>
   <nav class="cat-nav" aria-label="카테고리"><a href="/">전체</a><a href="/c/travel.html">여행</a><a href="/c/economy.html">경제</a><a href="/c/living.html" aria-current="page">리빙</a><a href="/c/shopping.html">쇼핑</a><a href="/c/apptech.html">앱테크</a></nav>
 </header>
-<main class="art" id="main">
-  <nav class="crumb" aria-label="위치"><a href="/">홈</a><span>›</span><a href="/c/living.html">리빙</a><span>›</span><span>재혼황후 시즌2 나오나? 나비에 재혼부터 라스타 아기까지, 결말이 남긴 소름 돋는 복선</span></nav>
-  <article>
+<main class="art-wrap" id="main">
+  <div class="art-main art">
+    <nav class="crumb" aria-label="위치"><a href="/">홈</a><span>›</span><a href="/c/living.html">리빙</a><span>›</span><span>재혼황후 시즌2 나오나? 나비에 재혼부터 라스타 아기까지, 결말이 남긴 소름 돋는 복선</span></nav>
+    <article>
     <div><span class="chip living">리빙</span></div>
     <h1>재혼황후 시즌2 나오나? 나비에 재혼부터 라스타 아기까지, 결말이 남긴 소름 돋는 복선</h1>
     <div class="byline">
@@ -172,19 +220,26 @@ button{font:inherit}
       <span>·</span><span>인포투데이 뉴스</span>
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/nj9415-224492840194.jpg" alt="재혼황후 시즌2 나오나? 나비에 재혼부터 라스타 아기까지, 결말이 남긴 소름 돋는 복선" width="399" height="208" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
-    <div class="body"><p class="lead">이렇게 끝난다고? 재혼황후 시즌2, 진짜 나오는 걸까? 와, 마지막까지 보고 나니 아쉬움이 너무 크다. 나비에와 하인리는 드디어 재혼에 성공했는데, 정작 궁금했던 라스타의 결말은 제대로 보여주지도 않고 끝나버렸다. 아기 이야기는 아직 남아 있고, 홍염석의 행방도 묘하게 마무리됐다.</p><p>이 정도면 시즌2를 예고한 것 아닌가 싶을 정도다. 특히 디즈니플러스에서 공개된 &lt;재혼황후&gt;가 큰 화제를 모으면서 후속 시즌에 대한 기대감도 높아지고 있는데. 오늘은 방영 종료된 드라마 &lt;재혼황후&gt;의 마지막 9화를 중심으로 이혼과 재혼 승인 장면부터 결말 해석, 시즌2 가능성까지 정리해 보려고 한다.</p><p>※ 아래에는 드라마 결말과 주요 반전이 포함되어 있습니다. 1. 재혼황후 이혼과 재혼 승인은 몇 화? 가장 궁금했던 장면부터 살펴보자. 나비에와 소비에슈의 이혼, 그리고 하인리와의 재혼 승인이 나오는 회차는 바로 마지막 9화다.</p><p>소비에슈는 이혼을 선포하며 랑트를 변호사로 선임하고 철저하게 준비한다. 그런데 나비에는 달랐다. 변호사를 선임하는 대신, 단 한마디를 꺼낸다. &quot;다만 재혼 승인을 요청합니다.&quot; 이 장면에서 정말 감탄했다. 이혼을 당하는 입장이 아니라, 이미 다음 삶을 준비해 둔 사람의 여유가 느껴졌기 때문이다.</p><p>자신을 버린 황제 앞에서 무너지기는커녕 오히려 재혼을 요청하는 나비에. 소비에슈 입장에서는 그야말로 예상하지 못한 한 방이었을 것이다. 게다가 이때 서왕국의 하인리 왕까지 등장한다. 나비에를 자신의 왕비로 모시고 싶다며 대법관에게 정중하게 재혼 승인을 요청하는데, 소비에슈의 표정이 어떨지는 굳이 설명하지 않아도 알 것 같다.</p><p>이 장면이야말로 &lt;재혼황후&gt;의 가장 통쾌한 순간 중 하나였다. 2. 재혼황후 결말, 나비에는 결국 하인리와 재혼했다 이혼과 재혼 승인을 받은 나비에. 하지만 모든 일이 순조롭게 끝난 것은 아니었다. 소비에슈는 재혼을 받아들이지 못하고 나비에를 서궁에 감금한다.</p><p>새로운 황후와 연락하지 못하도록 창문까지 막아버리고, 하인리마저 감옥에 가둔다. 이쯤 되면 정말 어디까지 추해질 수 있는 건가 싶었다. 그러게 있을 때 잘하지! 하지만 나비에와 하인리가 순순히 당할 리 없었다. 동대제국에는 여전히 나비에의 편이 남아 있었고, 맥켄나와 파르앙 공작, 엘리자 부인의 도움으로 두 사람은 탈출에 성공한다.</p><p>드디어 서왕국 땅을 밟은 나비에와 하인리. 두 사람이 서로를 바라보며 행복하게 미소 짓는 장면은 그동안의 고생을 보상받는 듯했다. 그리고 우아하게 등장한 나비에. 신민아 배우가 정말 인생 캐릭터를 만났다는 생각이 들었다.</p><p>차갑고 이성적이면서도 품위를 잃지 않는 황후의 모습이 너무나 잘 어울렸다. 개인적으로는 나비에 역할을 이보다 더 훌륭하게 소화할 배우가 있을까 싶을 정도였다. 그렇게 나비에는 하인리와 재혼하며 새로운 삶을 시작한다.</p><p>그런데 여기서 끝이라니. 아쉬움이 남을 수밖에 없다. 3. 재혼황후 시즌2 나올까? 결말이 남긴 결정적 복선 이제 가장 궁금한 이야기. 과연 &lt;재혼황후&gt; 시즌2가 나올까? 공식적으로 시즌2가 확정됐다고 단정할 수는 없지만, 마지막 회를 보고 나면 후속 시즌을 기대하게 만드는 요소가 분명히 남아 있다.</p><p>특히 세 가지가 눈에 띈다. 라스타의 결말을 기다렸던 분들이라면 가장 아쉬웠을 부분이다. 라스타는 황후가 된 뒤 점점 기고만장해진다. 자신의 자리를 위협할 수 있는 인물들을 제거하려 하고, 주변 사람들까지 두려움에 떨게 만든다.</p><p>하지만 정작 라스타의 아기는 태어나지 않은 채로 이야기가 끝난다. 이 부분이 상당히 의미심장했다. 라스타의 아이가 태어난 이후 어떤 일이 벌어질지, 아이가 앞으로 어떤 운명을 맞게 될지 궁금증이 남기 때문이다. 라스타의 아기와 관련해서 더욱 눈여겨볼 장면이 있다.</p><p>라스타는 후환을 없애기 위해 로테슈의 아들과의 사이에서 낳은 아이까지 제거하려 한다. 하지만 알바니 부인은 아기를 살려둔 것으로 보인다. 이 사실을 모르는 라스타는 자신의 계획이 모두 성공했다고 생각하는 듯하다. 그런데 아기가 살아 있다면 이야기는 완전히 달라진다.</p><p>라스타의 과거와 현재를 연결하는 중요한 인물이 될 수도 있고, 황실의 후계 구도에 영향을 미칠 가능성도 있다. 물론 아기가 살아 있다는 사실만으로 시즌2가 확정됐다고 볼 수는 없다. 다만 결말에서 굳이 아기의 생사를 명확하게 정리하지 않은 점은 후속 이야기를 기대하게 만드는 부분이다.</p><p>홍염의 반지, 홍염석과 관련된 이야기도 깔끔하게 마무리되지 않았다. 시녀가 잃어버렸다는 식으로 정리됐지만, 사실 나비에가 가지고 있는 것으로 보인다. 이 부분 역시 후속 시즌에서 다시 등장할 수 있는 소재다. 나비에와 하인리의 새로운 삶이 시작된 만큼, 홍염석이 어떤 역할을 하게 될지 궁금해진다.</p><p>이렇게 라스타의 아기와 홍염석까지 남겨둔 것을 보면 시즌2를 기대하게 만드는 결말이라는 생각이 든다. 4. 라스타 결말, 왜 이렇게 허무하게 끝났을까? 솔직히 이번 결말에서 가장 아쉬웠던 인물은 라스타였다. 황후가 된 뒤 기고만장해지는 모습은 충분히 보여줬는데, 정작 그 이후의 이야기는 제대로 나오지 않았다.</p><p>특히 아기를 살려둔 사실이 밝혀지면서 라스타의 결말이 더욱 궁금해졌다. 라스타가 자신의 행동에 대한 대가를 치르게 될지, 아니면 또 다른 선택을 하게 될지. 이야기가 끝날 때까지 명확하게 보여주지 않으니 뭔가 반쪽짜리 결말을 본 것 같은 기분이었다.</p><p>물론 시즌2가 제작된다면 라스타의 이야기가 이어질 수 있겠지만, 아직 공식적으로 확인된 내용은 아니다. 그렇기에 이번 결말은 아쉬우면서도 후속 시즌에 대한 기대를 남기는 마무리라고 볼 수 있겠다. 5. 재혼황후 시즌2에서 보고 싶은 이야기 개인적으로 시즌2가 나온다면 가장 먼저 보고 싶은 것은 라스타의 아기 이야기다.</p><p>알바니 부인이 아이를 살려둔 이유와 그 아이가 앞으로 어떤 삶을 살아가게 될지 궁금하다. 그리고 나비에와 하인리의 서왕국 생활도 보고 싶다. 두 사람이 재혼에 성공한 만큼 이제는 새로운 왕국에서 어떤 모습을 보여줄지 기대된다.</p><p>특히 원작을 알고 있는 분들이라면 나비에와 하인리의 이후 이야기를 기다리는 마음이 더 클 것 같다. 또 홍염석의 행방과 관련된 이야기도 궁금하다. 다만 이런 내용들은 어디까지나 결말을 바탕으로 한 개인적인 예상이다.</p><p>시즌2 제작 여부나 구체적인 스토리는 공식 발표가 확인되어야 알 수 있다. 6. 쿠키 영상은 아니지만 마지막 장면까지 꼭 보세요 &lt;재혼황후&gt;는 쿠키 영상이 따로 있는 것은 아니지만, 마지막에 맥켄나와 하인리의 짧은 만담이 등장한다.</p><p>황후에게 자신들이 새 종족이라는 사실을 말했냐고 묻는 맥켄나. 하인리가 아직 말하지 않았다고 하자 오두방정을 떠는 모습이 정말 웃겼다. 특히 최대훈 배우의 능청스러운 연기가 마지막까지 웃음을 줬다. &quot;아니, 빨가벗고 무릎 꿇을 거야?&quot; 마지막까지 명대사를 날리는 맥켄나.</p><p>진지한 분위기로 끝날 것 같았는데 이렇게 웃음을 주고 마무리하니 더 기억에 남았다. 이 장면까지 보고 나와야 제대로 끝난 느낌이 들 것 같다. 재혼황후 결말 총평, 시즌2를 기대하게 만드는 마무리 나비에와 하인리의 재혼으로 행복하게 끝난 &lt;재혼황후&gt;.</p><p>하지만 라스타의 아기와 홍염석의 행방, 그리고 아직 풀리지 않은 여러 이야기 때문에 마냥 완결이라고 생각하기는 어려웠다. 특히 라스타의 아기가 살아 있다는 점은 후속 이야기를 기대하게 만드는 부분이었다. 물론 시즌2가 확정됐다고 볼 수는 없지만, 개인적으로는 이번 결말이 시즌2를 염두에 둔 듯한 마무리로 느껴졌다.</p><p>신민아 배우의 나비에 연기도 정말 인상적이었고, 마지막까지 맥켄나의 활약도 웃음을 줬다. 무엇보다 소비에슈가 나비에를 잃고 뒤늦게 후회하는 모습을 보면서 역시 있을 때 잘해야 한다는 생각이 들었다. 여러분은 어떻게 보셨나요?</p><p>&lt;재혼황후&gt; 시즌2, 정말 나올 것 같나요? 저는 라스타의 아기 이야기가 꼭 이어졌으면 좋겠다. 재혼황후2에서 다시 만날 수 있기를 기대해 본다. 함께보면 좋은 정보</p></div>
+    <div class="body"><h2>이렇게 끝난다고? 재혼황후 시즌2, 진짜 나오는 걸까?</h2><p class="lead">와, 마지막까지 보고 나니 아쉬움이 너무 크다. 나비에와 하인리는 드디어 재혼에 성공했는데, 정작 궁금했던 라스타의 결말은 제대로 보여주지도 않고 끝나버렸다. 아기 이야기는 아직 남아 있고, 홍염석의 행방도 묘하게 마무리됐다.</p><p>이 정도면 시즌2를 예고한 것 아닌가 싶을 정도다. 특히 디즈니플러스에서 공개된 &lt;재혼황후&gt;가 큰 화제를 모으면서 후속 시즌에 대한 기대감도 높아지고 있는데. 오늘은 방영 종료된 드라마 &lt;재혼황후&gt;의 마지막 9화를 중심으로 이혼과 재혼 승인 장면부터 결말 해석, 시즌2 가능성까지 정리해 보려고 한다.</p><p>※ 아래에는 드라마 결말과 주요 반전이 포함되어 있습니다.</p><h2>재혼황후 이혼과 재혼 승인은 몇 화?</h2><p>가장 궁금했던 장면부터 살펴보자. 나비에와 소비에슈의 이혼, 그리고 하인리와의 재혼 승인이 나오는 회차는 바로 마지막 9화다. 소비에슈는 이혼을 선포하며 랑트를 변호사로 선임하고 철저하게 준비한다.</p><p>그런데 나비에는 달랐다. 변호사를 선임하는 대신, 단 한마디를 꺼낸다. &quot;다만 재혼 승인을 요청합니다.&quot;</p><p>이 장면에서 정말 감탄했다. 이혼을 당하는 입장이 아니라, 이미 다음 삶을 준비해 둔 사람의 여유가 느껴졌기 때문이다. 자신을 버린 황제 앞에서 무너지기는커녕 오히려 재혼을 요청하는 나비에.</p></div>
     <div class="keywords" aria-label="키워드"><span>재혼황후</span><span>재혼황후결말</span><span>재혼황후시즌2</span><span>재혼황후2</span><span>재혼황후이혼</span><span>재혼황후재혼승인</span><span>재혼황후몇화</span><span>재혼황후아기</span></div>
     <div class="src">
-      <p>이 기사는 공개된 원출처의 정보를 요약해 정리했습니다. 전체 내용과 세부 조건은 아래 원문에서 확인하세요.</p>
-      <a class="cta" href="https://blog.naver.com/nj9415/224492840194" target="_blank" rel="sponsored nofollow noopener">원문 전체 내용 보기 →</a>
+      <p><strong>자세한 사진·상세 후기·최저가 확인은 네이버 블로그 원문에서 이어집니다.</strong></p>
+      <a class="cta" href="https://blog.naver.com/nj9415/224492840194" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
+      <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
     </div>
-    <nav class="pn" aria-label="이전·다음 기사"><a class="prev" href="/p/nj9415-1.html">← 12월 올리브영 세일, 언제부터인지 모르면 놓친다?</a><a class="next" href="/p/nj9415-224492807368.html">디즈니 신작 &#x27;헥스 마녀왕국&#x27; 쿠키 영상 반전 결과! 리센느 OST부터 극장별 특전까지 총정리 →</a></nav>
+  </article>
+  </div>
+  <aside class="art-side" aria-label="제휴 할인 배너">
+    <p class="bn-head">쇼핑·리빙 특가 혜택</p><div class="bn-list"><a class="bn bn-main" href="https://hotdeal-today.github.io/hotdeal/" target="_blank" rel="sponsored nofollow noopener"><span class="bn-tag">오늘의 특가</span><span class="bn-title">오늘의 최저가 모음</span><span class="bn-desc">매일 새로 올라오는 핫딜·최저가를 한눈에</span><span class="bn-btn">최저가 보기 →</span></a><a class="bn bn-tone-coupang" href="https://link.coupang.com/re/AFFSDP?lptag=AF7540170" target="_blank" rel="sponsored nofollow noopener"><span class="bn-tag">로켓배송</span><span class="bn-title">쿠팡 오늘의 특가·로켓배송</span><span class="bn-desc">로켓배송 상품 오늘의 특가</span><span class="bn-btn">특가 확인하기 →</span></a><a class="bn bn-tone-gmarket" href="https://link.gmarket.co.kr/gate/curator/AMlU9ST" target="_blank" rel="sponsored nofollow noopener"><span class="bn-tag">G마켓</span><span class="bn-title">G마켓 오늘의 인기 특가</span><span class="bn-desc">오늘 인기 상품과 할인 특가</span><span class="bn-btn">특가 보기 →</span></a><a class="bn bn-tone-oliveyoung" href="https://oy.run/w50TQKDnqJhVaz" target="_blank" rel="sponsored nofollow noopener"><span class="bn-tag">올리브영</span><span class="bn-title">올리브영 올영세일·인기 베스트</span><span class="bn-desc">올영세일 인기 상품과 베스트 모음</span><span class="bn-btn">인기 상품 보기 →</span></a></div><p class="bn-note">이 포스팅은 쿠팡 파트너스 및 제휴 프로그램 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </aside>
+  <div class="art-rest art">
+    <nav class="pn" aria-label="이전·다음 기사"><a class="prev" href="/p/nj9415-1.html">← 12월 올리브영 세일, 언제부터인지 모르면 놓친다?</a><a class="next" href="/p/rkwhr83-224492768421.html">케이뱅크 돈나무 카뱅 AI 이모지 퀴즈 정답 11월 26일 정리 →</a></nav>
     <section class="related">
       <h2>같은 리빙 기사 더 보기</h2>
-      <div class="grid"><a class="card" href="/p/rkwhr83-224502640703.html" aria-label="따수미 침대 난방 방한 텐트 싱글 설치방법 세탁 보온효과 외풍차단 보일러 난방비 10만원 아꼈어요"><span class="card-img"><img src="/assets/img/rkwhr83-224502640703.jpg" alt="따수미 침대 난방 방한 텐트 싱글 설치방법 세탁 보온효과 외풍차단 보일러 난방비 10만원 아꼈어요" width="515" height="290" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-12-03">2026년 12월 3일</time></span><span class="card-title">따수미 침대 난방 방한 텐트 싱글 설치방법 세탁 보온효과 외풍차단 보일러 난방비 10만원 아꼈어요</span><span class="card-excerpt">겨울만 되면 밤에 침대에 누웠을 때 이불 속은 따뜻한데 얼굴이나 어깨 쪽으로 찬 공기가 느껴져서 은근히 불편했어요. 보일러를 계속 틀어놓기도 부담스럽고 전기장판만으로는…</span></a><a class="card" href="/p/nj9415-224492807368.html" aria-label="디즈니 신작 &#x27;헥스 마녀왕국&#x27; 쿠키 영상 반전 결과! 리센느 OST부터 극장별 특전까지 총정리"><span class="card-img"><img src="/assets/img/nj9415-224492807368.jpg" alt="디즈니 신작 &#x27;헥스 마녀왕국&#x27; 쿠키 영상 반전 결과! 리센느 OST부터 극장별 특전까지 총정리" width="743" height="418" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-11-26">2026년 11월 26일</time></span><span class="card-title">디즈니 신작 &#x27;헥스 마녀왕국&#x27; 쿠키 영상 반전 결과! 리센느 OST부터 극장별 특전까지 총정리</span><span class="card-excerpt">**꿈을 이루고 싶은 사람이라면, 이 영화의 마지막 장면까지 놓치지 마세요.** 디즈니가 새로운 마법의 세계로 관객을 초대합니다. 11월 25일 극장 개봉한 애니메이션…</span></a><a class="card" href="/p/nj9415-16.html" aria-label="2026 수험생 수험표 할인 어디까지? 놓치면 아까운 혜택 모음(식당 미용실 영화 놀이공원 등)"><span class="card-img"><img src="/assets/img/nj9415-16.jpg" alt="2026 수험생 수험표 할인 어디까지? 놓치면 아까운 혜택 모음(식당 미용실 영화 놀이공원 등)" width="743" height="418" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-11-20">2026년 11월 20일</time></span><span class="card-title">수험표 할인, 놓치면 아까운 혜택은?</span><span class="card-excerpt">수능 끝나고 가방에 수험표를 그대로 넣어두고 오신 분들 많으시죠. 그 종이 한 장이 오늘부터 연말까지 몇만 원씩 아껴주는 할인권이거든요. 에버랜드 종일권은 정가가 5만…</span></a><a class="card" href="/p/nj9415-224483487145.html" aria-label="채령 오참두비 레시피｜오이 참치 두부 5분 완성 다이어트 식단"><span class="card-img"><img src="/assets/img/nj9415-224483487145.jpg" alt="채령 오참두비 레시피｜오이 참치 두부 5분 완성 다이어트 식단" width="743" height="418" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-11-19">2026년 11월 19일</time></span><span class="card-title">채령 오참두비 레시피｜오이 참치 두부 5분 완성 다이어트 식단</span><span class="card-excerpt">밤늦게 출출하거나 급하게 식단 관리를 해야 할 때 불 앞에 오래 서서 요리하기 솔직히 너무 귀찮잖아요. 그런데 불도 안 켜고 딱 5분 이면 뚝딱 만들어 먹을 수 있는 유명…</span></a></div>
+      <div class="grid"><a class="card" href="/p/rkwhr83-224498674792.html" aria-label="군자역 미용실 추천 위든헤어 군자점! 자연스러운 볼륨과 컬 살린 볼륨매직세팅 c컬 후기"><span class="card-img"><img src="/assets/img/rkwhr83-224498674792.jpg" alt="군자역 미용실 추천 위든헤어 군자점! 자연스러운 볼륨과 컬 살린 볼륨매직세팅 c컬 후기" width="743" height="418" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-11-30">2026년 11월 30일</time></span><span class="card-title">군자역 미용실 추천 위든헤어 군자점! 자연스러운 볼륨과 컬 살린 볼륨매직세팅 c컬 후기</span></a><a class="card" href="/p/nj9415-1.html" aria-label="12월 올리브영 세일 언제? 올영세일 기간·할인 혜택 제품 추천 총정리"><span class="card-img"><img src="/assets/img/nj9415-1.jpg" alt="12월 올리브영 세일 언제? 올영세일 기간·할인 혜택 제품 추천 총정리" width="489" height="275" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-11-26">2026년 11월 26일</time></span><span class="card-title">12월 올리브영 세일, 언제부터인지 모르면 놓친다?</span></a><a class="card" href="/p/nj9415-224492807368.html" aria-label="디즈니 신작 &#x27;헥스 마녀왕국&#x27; 쿠키 영상 반전 결과! 리센느 OST부터 극장별 특전까지 총정리"><span class="card-img"><img src="/assets/img/nj9415-224492807368.jpg" alt="디즈니 신작 &#x27;헥스 마녀왕국&#x27; 쿠키 영상 반전 결과! 리센느 OST부터 극장별 특전까지 총정리" width="743" height="418" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-11-26">2026년 11월 26일</time></span><span class="card-title">디즈니 신작 &#x27;헥스 마녀왕국&#x27; 쿠키 영상 반전 결과! 리센느 OST부터 극장별 특전까지 총정리</span></a><a class="card" href="/p/rkwhr83-224490248796.html" aria-label="올스텐 미니 계란찜기 1단 에그 쿠커 반숙 달걀삶는 기계 사용 후기(레시피, 연마제 세척)"><span class="card-img"><img src="/assets/img/rkwhr83-224490248796.jpg" alt="올스텐 미니 계란찜기 1단 에그 쿠커 반숙 달걀삶는 기계 사용 후기(레시피, 연마제 세척)" width="564" height="317" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-11-24">2026년 11월 24일</time></span><span class="card-title">올스텐 미니 계란찜기 1단 에그 쿠커 반숙 달걀삶는 기계 사용 후기(레시피, 연마제 세척)</span></a></div>
     </section>
     <a class="back" href="/c/living.html">← 리빙 기사 목록으로</a>
-  </article>
+  </div>
 </main>
 <footer class="foot">
   <div class="foot-in">

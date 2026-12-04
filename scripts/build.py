@@ -39,6 +39,7 @@ IMG_DIR = ROOT / "assets" / "img"
 P_DIR = ROOT / "p"
 C_DIR = ROOT / "c"
 CACHE_DIR = ROOT / "scripts" / "cache"
+MANUAL_DIR = ROOT / "scripts" / "manual"
 
 KST = timezone(timedelta(hours=9))
 UA = (
@@ -152,7 +153,10 @@ def group_lines(lines: list[str], target: int = 170) -> list[str]:
     return out
 
 
-BODY_DROP = re.compile(r"^(#|함께 보면 좋은 정보|이웃추가|서로이웃|블로그 구독|카테고리 이동|TOP$)")
+BODY_DROP = re.compile(
+    r"^(#|함께\s*보면\s*좋은\s*정보|이웃추가|서로이웃|블로그\s*구독|카테고리\s*이동|TOP$|"
+    r"목차|오늘의\s*(여행지|정보|리뷰|이슈|소식)|본문\s*기타\s*구성\s*요소)"
+)
 EMOJI_RE = re.compile(
     "[\U0001F000-\U0001FAFF\U00002600-\U000027BF\U0000FE00-\U0000FE0F\U0000200D\U00002B00-\U00002BFF\U0001F1E6-\U0001F1FF]"
 )
@@ -165,8 +169,207 @@ def clean_body_line(line: str) -> str:
     return line.strip()
 
 
+# ── 본문 정제: 네이버 블로그 위젯·쿠폰/예약 비교 UI 찌꺼기 ──
+# 여행 글 중간·하단에 붙는 "할인 가격 보시고 갈께요"·"최저가 예약하기"·사이트 가격표 같은
+# 쿠폰/광고 블록은 기사 본문에 절대 섞이지 않게 통째로 걷어낸다.
+WIDGET_LINE = re.compile(
+    r"(예약하기|예약\s*바로가기|예약하세요|최저가|할인\s*쿠폰|쿠폰|>>\s*할인|"
+    r"자세히\s*보기|특가\s*보기|가격\s*비교|사이트를?\s*비교|사진\s*설명을\s*입력하세요|"
+    r"이미지\s*썸네일|링크\s*복사|블로그\s*위젯|여기어때|마이리얼트립|아고다|트립닷컴|"
+    r"클룩|부킹닷컴|야놀자|인터파크|하나투어|모두투어)",
+    re.I,
+)
+PROMO_SITE = re.compile(r"^(여기어때|마이리얼트립|아고다|트립닷컴|클룩|부킹닷컴|야놀자|에어비앤비|호텔스닷컴)$")
+PRICE_LINE = re.compile(r"^[→~\-–>]?\s*\d[\d,]{2,}\s*(원|엔|달러|엔화)?\s*(부터|~)?$")
+PERCENT_LINE = re.compile(r"^(최대\s*)?\d{1,2}\s*%\s*(할인|적립)?$|^.{1,14}할인$")
+PROMO_MARK = re.compile(r"^[🔗🔻👇👉⬇⬆🔜]")
+H2_MARK = re.compile(r"^(?:\d{1,2}[.)]\s*|[①-⑳]\s*|[▶■◆●▪◼◾▸]\s*)")
+SENT_END = re.compile(
+    r"(?:[.!?…][\"'”’)\]]?\s*$)|"
+    r"(?:(?:요|까|죠|네|네요|니다|합니다|입니다|습니다|거든요|더라고요|랍니다)[.!?…~]*\s*$)"
+)
+STOP_HEADING = re.compile(r"(결론|총평|마무리|정리하며|마지막|최종|솔직\s*후기|총정리|비용\s*정리|가격\s*정리|예약\s*방법)")
+
+
+def is_heading(line: str, nxt: str | None = None, prev: str | None = None, first: bool = False) -> bool:
+    """'1. 제목', '① …', '▶ …' 같은 번호·기호 소제목과 짧은 독립 소제목 줄을 판별한다."""
+    if not line or len(line) > 46:
+        return False
+    m = H2_MARK.match(line)
+    if m:
+        body = line[m.end():].strip(" .·-—")
+        if not body or len(body) > 40:
+            return False
+        if re.search(r"(합니다|입니다|습니다|해요|어요|아요|네요|까요|죠|니다)[.!?…]?$", body):
+            return False
+        return True
+    if 5 <= len(line) <= 30:
+        # 물음말로 끝나는 짧은 줄은 앞 문단이 끝난 뒤에 나오면 소제목이다.
+        if (line.endswith("?") or re.search(r"(까|냐)\s*$", line)) and (prev is None or SENT_END.search(prev)):
+            return True
+    if 5 <= len(line) <= 30 and not SENT_END.search(line):
+        if nxt is not None and re.match(r"^[✔•·\-–]", nxt):
+            return True
+        if re.search(r"(숙소|호텔|료칸|여관|총평|코스|마켓|가는\s*법|일정|가격|예약|비교|추천|정보|팁|후기)$", line):
+            return True
+    # 글 첫머리의 짧은 부제목(본문과 붙어 버리는 줄)
+    if first and 5 <= len(line) <= 25 and not SENT_END.search(line) and not re.match(r"^(저는|제가|요즘|오늘|그런데|그래서|하지만)", line):
+        return True
+    return False
+
+
+def strip_widgets(lines: list[str]) -> list[str]:
+    """쿠폰·예약 위젯 블록(사이트명·가격표·버튼 문구)을 주변 줄까지 함께 제거한다."""
+    n = len(lines)
+    drop = [False] * n
+
+    def widgetish(i: int) -> bool:
+        l = lines[i]
+        if WIDGET_LINE.search(l) or PROMO_SITE.match(l):
+            return True
+        if PRICE_LINE.match(l) or PERCENT_LINE.match(l) or PROMO_MARK.match(l):
+            return True
+        if re.match(r"^[><]{2}", l):
+            return True
+        return False
+
+    for i in range(n):
+        if widgetish(i):
+            drop[i] = True
+
+    # 목차 블록: '목차' 뒤의 번호 목록은 소제목이 아니라 목차이므로 통째로 버린다.
+    for i in range(n):
+        if re.match(r"^목\s*차", lines[i]):
+            drop[i] = True
+            j = i + 1
+            while j < n and j < i + 22 and re.match(r"^\d{1,2}\.\s*\S{2,}", lines[j]):
+                drop[j] = True
+                j += 1
+
+    def expandable(j: int) -> bool:
+        l = lines[j]
+        if is_heading(l, lines[j + 1] if j + 1 < n else None):
+            return False
+        if re.search(r"[.!?]$", l) or SENT_END.search(l):
+            return False
+        if len(l) <= 16 or l.endswith("원") or "%" in l or l.startswith("→"):
+            return True
+        return widgetish(j)
+
+    for i in range(n):
+        if not drop[i]:
+            continue
+        j = i - 1
+        steps = 0
+        while j >= 0 and steps < 8 and not drop[j] and expandable(j):
+            drop[j] = True
+            j -= 1
+            steps += 1
+        j = i + 1
+        steps = 0
+        while j < n and steps < 8 and not drop[j] and expandable(j):
+            drop[j] = True
+            j += 1
+            steps += 1
+
+    return [l for i, l in enumerate(lines) if not drop[i]]
+
+
+def drop_table_runs(lines: list[str]) -> list[str]:
+    """표(셀)가 줄단위로 쪼개져 들어온 짧은 파편 묶음(4줄 이상)을 걷어낸다."""
+    out: list[str] = []
+    n = len(lines)
+    i = 0
+    while i < n:
+        j = i
+        while (
+            j < n
+            and len(lines[j]) <= 12
+            and not SENT_END.search(lines[j])
+            and not is_heading(lines[j], lines[j + 1] if j + 1 < n else None)
+        ):
+            j += 1
+        if j - i >= 4:
+            i = j
+            continue
+        out.extend(lines[i:j] if j > i else [lines[i]])
+        i = j if j > i else i + 1
+    return out
+
+
+def build_article_blocks(lines: list[str]) -> list[tuple[str, str]]:
+    """정제된 줄들을 (소제목 h2 / 문단 p) 블록으로 묶는다."""
+    blocks: list[tuple[str, str]] = []
+    buf: list[str] = []
+
+    def flush() -> None:
+        nonlocal buf
+        if buf:
+            text = re.sub(r"\s+", " ", " ".join(buf)).strip()
+            if text:
+                blocks.append(("p", text))
+            buf = []
+
+    n = len(lines)
+    for i, line in enumerate(lines):
+        nxt = lines[i + 1] if i + 1 < n else None
+        prev = lines[i - 1] if i > 0 else None
+        if is_heading(line, nxt, prev, first=(i == 0)):
+            flush()
+            blocks.append(("h2", H2_MARK.sub("", line).strip(" .·-—")))
+            continue
+        buf.append(line)
+        joined = " ".join(buf)
+        if SENT_END.search(line) and (len(joined) >= 90 or len(buf) >= 3):
+            flush()
+        elif len(joined) >= 260:
+            flush()
+    flush()
+    return blocks
+
+
+def split_to_fit(text: str, budget: int) -> str:
+    """긴 문단을 문장 단위로 예산 안에서 잘라 준다."""
+    parts = re.split(r"(?<=[.!?…])\s+", text)
+    out = ""
+    for p in parts:
+        if out and len(out) + 1 + len(p) > budget:
+            break
+        out = (out + " " + p).strip() if out else p
+    return out
+
+
+def select_blocks(
+    blocks: list[tuple[str, str]], min_chars: int = 460, max_chars: int = 630
+) -> tuple[list[tuple[str, str]], int]:
+    """핵심 도입~본문 550~750자만 남기고 결정적 대목(결론·가격 정리 등) 직전에서 끊는다."""
+    out: list[tuple[str, str]] = []
+    total = 0
+    for kind, text in blocks:
+        if kind == "h2":
+            if total >= max_chars:
+                break
+            if total >= min_chars and STOP_HEADING.search(text):
+                break
+            out.append((kind, text))
+            continue
+        if total + len(text) > max_chars:
+            if total < min_chars:
+                take = split_to_fit(text, max_chars - total)
+                if len(take) >= 80:
+                    out.append(("p", take))
+                    total += len(take)
+            break
+        out.append((kind, text))
+        total += len(text)
+    while out and out[-1][0] == "h2":
+        out.pop()
+    return out, total
+
+
 def load_body(post: dict) -> list[str]:
-    path = CACHE_DIR / f"{post['id']}.txt"
+    manual = MANUAL_DIR / f"{post['id']}.txt"
+    path = manual if manual.exists() else CACHE_DIR / f"{post['id']}.txt"
     if path.exists():
         lines = []
         for ln in path.read_text(encoding="utf-8").split("\n"):
@@ -176,6 +379,7 @@ def load_body(post: dict) -> list[str]:
             if not re.search(r"[0-9A-Za-z가-힣]", ln):
                 continue
             lines.append(ln)
+        lines = drop_table_runs(strip_widgets(lines))
         if len(" ".join(lines)) >= 120:
             return lines
     return []
@@ -306,6 +510,56 @@ def fetch_rss(blog_id: str) -> list[dict]:
     return items
 
 
+def fetch_post_list(blog_id: str, pages: int = 2) -> list[dict]:
+    """네이버 블로그 모바일 목록 API로 RSS(최신 50건) 밖의 최근 글까지 모은다."""
+    out: list[dict] = []
+    for page in range(1, max(1, pages) + 1):
+        url = (
+            f"https://m.blog.naver.com/api/blogs/{blog_id}/post-list"
+            f"?categoryNo=0&itemCount=24&page={page}"
+        )
+        try:
+            raw = http_get(url, timeout=25, retries=2)
+            data = json.loads(raw.decode("utf-8", errors="replace"))
+        except Exception as exc:  # noqa: BLE001
+            log(f"  ! 목록 수집 실패 {blog_id} p{page}: {exc}")
+            break
+        items = (data.get("result") or {}).get("items") or []
+        if not items:
+            break
+        for it in items:
+            log_no = str(it.get("logNo") or "").strip()
+            title = clean_text(it.get("titleWithInspectMessage") or "")
+            if not log_no or not title:
+                continue
+            ts_ms = int(it.get("addDate") or 0)
+            if ts_ms > 10**11:
+                dt = datetime.fromtimestamp(ts_ms / 1000, KST)
+            elif ts_ms:
+                dt = datetime.fromtimestamp(ts_ms, KST)
+            else:
+                dt = datetime.now(KST)
+            thumb = html.unescape(it.get("thumbnailUrl") or "")
+            if thumb.startswith("http://"):
+                thumb = "https://" + thumb[len("http://"):]
+            out.append(
+                {
+                    "blog": blog_id,
+                    "title": title,
+                    "url": f"https://blog.naver.com/{blog_id}/{log_no}",
+                    "date": dt.strftime("%Y-%m-%d"),
+                    "ts": int(dt.timestamp()),
+                    "excerpt": clean_text(it.get("briefContents") or ""),
+                    "imgRemote": thumb if thumb.startswith("https://") else "",
+                    "tags": [],
+                }
+            )
+        if len(items) < 24:
+            break
+        time.sleep(0.25)
+    return out
+
+
 # ────────────────────────────── 본문 수집 ──────────────────────────────
 NOISE_LINE = re.compile(r"^(공감|구독|이웃추가|블로그 주소|URL 복사|신고하기|댓글|답글|더보기|top)$", re.I)
 
@@ -337,31 +591,54 @@ def fetch_body(blog: str, url: str, title: str) -> list[str]:
 
 
 # ────────────────────────────── 분류 ──────────────────────────────
-def classify(cfg: dict, blog: str, title: str) -> str:
-    """제목 키워드 점수 + 블로그 성격(기본 카테고리)으로 분류한다.
+def kw_hit(kw: str, low: str) -> bool:
+    """키워드 매칭. 한글 키워드는 단어 앞 경계를 본다('포토스팟' 속 '토스' 같은 우연 일치 방지)."""
+    k = str(kw).lower().strip()
+    if not k:
+        return False
+    if re.search(r"[가-힣]", k):
+        return re.search(r"(?<![가-힣])" + re.escape(k), low) is not None
+    return k in low
 
-    - 키워드 하나당 3점, 블로그 기본 카테고리에 2점을 준다.
-    - 여행 키워드는 여행 블로그(rkwhr83)에서만, 경제 키워드는 경제 블로그에서
-      강하게 작동하도록 교차 블로그의 약한 키워드는 무시한다.
+
+def classify(cfg: dict, blog: str, title: str) -> str:
+    """제목 키워드 점수 + 블로그 성격 + 우선 규칙으로 분류한다.
+
+    - 데일리 앱테크(토스·퀴즈·운세·환율·금시세) 글은 블로그와 상관없이 항상 앱테크.
+    - 제품 추천·리뷰·내돈내산 글(브랜드/제품명 + 리뷰 신호)은 여행·경제·리빙에 두지 않고 쇼핑.
+    - 그 외에는 키워드 점수(중요 키워드 3점, '추천·후기·가격' 같은 약한 키워드 1점)
+      + 블로그 기본 카테고리(2점)로 정한다.
     """
     rules = cfg["category_rules"]
     blogs = cfg["blogs"]
     default_cat = blogs[blog]["default_cat"]
     low = title.lower()
 
+    for ov in cfg.get("category_overrides", []):
+        if any(kw_hit(k, low) for k in ov.get("any", [])):
+            return ov["cat"]
+
+    if any(kw_hit(b, low) for b in cfg.get("product_brands", [])):
+        return "쇼핑"
+    items = cfg.get("product_items", [])
+    signals = cfg.get("product_signals", [])
+    if any(kw_hit(i, low) for i in items) and any(kw_hit(s, low) for s in signals):
+        return "쇼핑"
+
     strong_travel = ("여행", "호텔", "숙소", "료칸", "온천", "항공", "공항", "숙박", "풀빌라", "자쿠지", "버스투어", "객실", "1박", "2박")
     travel_blog = blog == "rkwhr83"
+    weak = {str(k).lower() for k in cfg.get("shopping_weak_keywords", [])}
 
     scores = {c: 0 for c in rules}
     for cat, keywords in rules.items():
         for kw in keywords:
-            if kw.lower() not in low:
+            if not kw_hit(kw, low):
                 continue
             if cat == "여행" and not travel_blog and kw not in strong_travel:
                 continue
             if cat == "경제" and travel_blog and kw not in ("금시세", "주식", "증시", "코스피", "연말정산", "대출", "금리", "세금"):
                 continue
-            scores[cat] += 3
+            scores[cat] += 1 if kw.lower() in weak else 3
     scores[default_cat] = scores.get(default_cat, 0) + 2
     best = max(scores, key=lambda c: (scores[c], c == default_cat))
     return best
@@ -370,11 +647,13 @@ def classify(cfg: dict, blog: str, title: str) -> str:
 # 같은 날 세 블로그가 같은 주제(일일 퀴즈·운세·환율 등)를 함께 올리는 경우,
 # 목록 첫 화면에서는 가장 최근 글 하나만 보여 주고 나머지는 '중복 주제'로 표시한다.
 SERIES_RULES = (
+    ("토스박스", ("박스 쌓기", "박스쌓기")),
     ("토스퀴즈", ("토스", "두근두근")),
     ("리워드퀴즈", ("케이뱅크", "모니모", "카카오뱅크", "카뱅", "카카오페이", "오퀴즈")),
     ("운세", ("운세", "띠별", "별자리")),
-    ("환율", ("환율", "엔화", "환테크")),
-    ("금시세", ("금시세", "은시세")),
+    ("환율", ("환율", "엔화", "환테크", "달러")),
+    ("금시세", ("금시세", "은시세", "순금")),
+    ("포인트", ("포인트", "출석", "적립")),
 )
 
 
@@ -457,6 +736,93 @@ def normalize_image(raw: bytes, dest: Path, aspect: float = 16 / 9) -> tuple[int
         return None
 
 
+BODY_IMG_RE = re.compile(
+    r'<img[^>]+?(?:data-lazy-src|data-src|src)="(https://[^"\'<>\\]*pstatic\.net[^"\'<>\\]*)"',
+    re.I,
+)
+
+
+def body_image_urls(blog: str, url: str) -> list[str]:
+    """네이버 블로그 모바일 본문에 들어간 사진 URL을 순서대로 뽑는다."""
+    log_no = url_log_no(url)
+    if not log_no:
+        return []
+    page = http_get(f"https://m.blog.naver.com/{blog}/{log_no}", timeout=25, retries=2)
+    text = page.decode("utf-8", errors="replace")
+    urls: list[str] = []
+    for m in BODY_IMG_RE.finditer(text):
+        u = html.unescape(m.group(1)).split("?")[0]
+        if "postfiles.pstatic.net" not in u and "blogfiles.pstatic.net" not in u:
+            continue
+        if u.lower().endswith(".gif") or u in urls:
+            continue
+        urls.append(u)
+    return urls
+
+
+def probe_image(raw: bytes):
+    try:
+        from PIL import Image  # type: ignore
+
+        with Image.open(io.BytesIO(raw)) as im:
+            im.load()
+            return im.size
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def upgrade_travel_image(post: dict, allow_network: bool = True) -> bool:
+    """여행 글 썸네일을 대표 이미지(글자 박힌 카드) 대신 본문 2번째 이후 사진으로 교체한다.
+
+    본문에 사진이 1장뿐인 글은 엑박을 만들지 않도록 기존 썸네일을 그대로 둔다.
+    """
+    if post.get("imgFrom") == "body":
+        return False
+    pid = post["id"]
+    cache = CACHE_DIR / f"{pid}.imgs.txt"
+    urls: list[str] = []
+    if cache.exists():
+        urls = [u for u in cache.read_text(encoding="utf-8").split() if u]
+    if len(urls) < 2 and allow_network and url_log_no(post.get("url") or ""):
+        try:
+            fetched = body_image_urls(post["blog"], post["url"])
+            if fetched:
+                CACHE_DIR.mkdir(parents=True, exist_ok=True)
+                write_text(cache, "\n".join(fetched) + "\n")
+                urls = fetched
+        except Exception as exc:  # noqa: BLE001
+            log(f"  ! 본문 이미지 수집 실패 {pid}: {exc}")
+    if len(urls) < 2:
+        return False
+
+    dest = IMG_DIR / f"{pid}.jpg"
+    attempts: list[tuple[str, bool]] = []
+    for u in urls[1:6]:
+        for q in ("?type=w966", ""):
+            attempts.append((u + q, True))
+    attempts.append((urls[1], False))
+    for url, strict in attempts:
+        try:
+            raw = http_get(url, timeout=25, retries=1)
+            if len(raw) < 5000:
+                raise ValueError(f"이미지가 너무 작음 ({len(raw)} bytes)")
+            size = probe_image(raw)
+            if strict and size and (size[0] < 500 or size[0] < size[1] * 1.05):
+                raise ValueError(f"가로 사진 아님 ({size[0]}x{size[1]})")
+            new_size = normalize_image(raw, dest)
+            if not dest.exists() or dest.stat().st_size < 2000:
+                raise ValueError("저장된 이미지가 비어 있음")
+            post["img"] = f"/assets/img/{pid}.jpg"
+            if new_size:
+                post["imgW"], post["imgH"] = new_size
+            post["imgFrom"] = "body"
+            post["imgTries"] = 0
+            return True
+        except Exception:  # noqa: BLE001
+            continue
+    return False
+
+
 def ensure_image(post: dict, allow_network: bool = True) -> None:
     local = post.get("img") or ""
     if local:
@@ -484,6 +850,10 @@ def ensure_image(post: dict, allow_network: bool = True) -> None:
         big = re.sub(r"type=[^&]+", "type=w2", remote)
         if big != remote:
             candidates.insert(0, big)
+    elif "type=" not in remote:
+        # 네이버 썸네일은 크기 지정 파라미터가 없으면 404 를 리턴한다.
+        candidates.insert(0, remote + "?type=w966")
+        candidates.append(remote + "?type=w2")
 
     dest = IMG_DIR / f"{post['id']}.jpg"
     last_error = None
@@ -525,9 +895,13 @@ def normalize_post(post: dict, cfg: dict) -> dict:
             post["ts"] = 0
     if post.get("blog") not in cfg["blogs"]:
         post["blog"] = "all-withyou"
-    # 처음부터 사람이 정해 둔 기존 65개 글의 카테고리는 유지하고,
-    # 이후 자동 수집분은 최신 분류 규칙으로 다시 계산한다.
-    if not post.get("catLocked") or post.get("cat") not in [c["name"] for c in cfg["categories"]]:
+    # 사용자가 직접 지정한 카테고리(고정) → 그 외에는 최신 분류 규칙으로 계산
+    locks = cfg.get("category_locks", {})
+    valid = [c["name"] for c in cfg["categories"]]
+    if post["id"] in locks:
+        post["cat"] = locks[post["id"]]
+        post["catLocked"] = True
+    elif not post.get("catLocked") or post.get("cat") not in valid:
         post["cat"] = classify(cfg, post["blog"], post["title"])
     return post
 
@@ -628,6 +1002,59 @@ def chip(cat: str, cfg: dict) -> str:
     return f'<span class="chip {esc(slug)}">{esc(cat)}</span>'
 
 
+# ────────────────────────────── 제휴 배너 ──────────────────────────────
+def banner_group(cfg: dict, cat: str) -> tuple[dict, list[dict]]:
+    """카테고리 이름 → (배너 그룹 설정, 실제로 그릴 배너 목록).
+
+    scripts/config.json 의 banners.categories 로 카테고리와 그룹을 잇고,
+    그룹 items 에 {title, url, desc, cta, tag, slot, tone} 를 한 줄 추가하면
+    그 카테고리 기사 사이드바와 카테고리 페이지에 바로 노출된다.
+    제휴 링크가 아직 없는 항목(url 비어 있음)은 임의로 만들지 않고 건너뛴다.
+    """
+    bconf = cfg.get("banners") or {}
+    gname = (bconf.get("categories") or {}).get(cat) or ""
+    group = (bconf.get("groups") or {}).get(gname) or {}
+    items: list[dict] = []
+    for it in group.get("items") or []:
+        if not str(it.get("url") or "").strip():
+            continue
+        if it.get("enabled") is False:
+            continue
+        items.append(it)
+    return group, items
+
+
+def banners_inner(cfg: dict, cat: str) -> str:
+    """여행·쇼핑·리빙 페이지 사이드바에 들어갈 제휴 배너 묶음(없으면 빈 문자열)."""
+    group, items = banner_group(cfg, cat)
+    if not items:
+        return ""
+
+    cards: list[str] = []
+    for it in items:
+        main = str(it.get("slot") or "") == "main"
+        tone = re.sub(r"[^a-z0-9-]", "", str(it.get("tone") or "").lower())
+        cls = "bn bn-main" if main else "bn"
+        if tone:
+            cls += f" bn-tone-{tone}"
+        desc = str(it.get("desc") or "").strip()
+        cards.append(
+            f'<a class="{cls}" href="{esc(it["url"].strip())}" target="_blank" rel="sponsored nofollow noopener">'
+            f'<span class="bn-tag">{esc(it.get("tag") or "제휴")}</span>'
+            f'<span class="bn-title">{esc(it.get("title") or "")}</span>'
+            + (f'<span class="bn-desc">{esc(desc)}</span>' if desc else "")
+            + f'<span class="bn-btn">{esc(it.get("cta") or "자세히 보기")} →</span>'
+            + "</a>"
+        )
+
+    note = str(group.get("disclosure") or "").strip()
+    return (
+        f'<p class="bn-head">{esc(group.get("label") or "할인 혜택")}</p>'
+        f'<div class="bn-list">{"".join(cards)}</div>'
+        + (f'<p class="bn-note">{esc(note)}</p>' if note else "")
+    )
+
+
 def img_tag(post: dict, cls: str = "", eager: bool = False) -> str:
     src = post.get("img") or "/assets/img/fallback.svg"
     alt = esc(post["title"])
@@ -642,15 +1069,14 @@ def img_tag(post: dict, cls: str = "", eager: bool = False) -> str:
 
 
 def card_html(post: dict, cfg: dict, eager: bool = False, extra: bool = False) -> str:
+    """목록 카드: 썸네일 + 카테고리 뱃지 + 굵은 제목 + 날짜만. 요약(excerpt)은 화면에 노출하지 않는다."""
     title = short_title(post, cfg)
-    excerpt = meta_description(post.get("excerpt") or "", 96)
     classes = "card" + (" extra" if extra else "")
     return (
         f'<a class="{classes}" href="/p/{esc(post["id"])}.html" aria-label="{esc(post["title"])}">'
         f'<span class="card-img">{img_tag(post, eager=eager)}</span>'
         f'<span class="card-meta">{chip(post["cat"], cfg)}<time datetime="{esc(post["date"])}">{esc(fmt_date_ko(post["date"]))}</time></span>'
         f'<span class="card-title">{esc(title)}</span>'
-        + (f'<span class="card-excerpt">{esc(excerpt)}</span>' if excerpt else "")
         + "</a>"
     )
 
@@ -663,7 +1089,7 @@ def head_common(cfg: dict) -> str:
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7295173736023787" crossorigin="anonymous"></script>
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/logo.png">
-<meta name="theme-color" content="#0b6b3a">"""
+<meta name="theme-color" content="#F6F3EC">"""
 
 
 def jsonld(obj) -> str:
@@ -689,10 +1115,11 @@ def publisher_ld(cfg: dict) -> dict:
 CSS = """
 *,*::before,*::after{box-sizing:border-box}
 :root{
---ink:#11161b;--muted:#5d6773;--line:#e4e7eb;--bg:#fff;--soft:#f6f7f8;
---accent:#0b6b3a;--accent-soft:#e7f2eb;
+--ink:#18181B;--muted:#6B675E;--line:#E6E0D4;--bg:#F6F3EC;--surface:#FFFFFF;--soft:#F2EDE3;
+--accent:#037A3B;--accent-soft:#E6F2EA;
 --travel:#0f766e;--economy:#b45309;--living:#1d4ed8;--shopping:#be2350;--apptech:#4d7c0f;
 --radius:14px;--max:1120px;
+--shadow:0 1px 2px rgba(24,24,27,.04),0 12px 26px -14px rgba(24,24,27,.20);
 }
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -701,8 +1128,8 @@ img{max-width:100%}
 button{font:inherit}
 .skip{position:absolute;left:-9999px;top:0}
 .skip:focus{left:8px;top:8px;background:#fff;padding:10px 14px;z-index:99;border:1px solid var(--line);border-radius:8px}
-.site-head{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
-@supports (backdrop-filter:blur(8px)){.site-head{background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(8px)}}
+.site-head{position:sticky;top:0;z-index:30;background:#FFFDF9;border-bottom:1px solid var(--line)}
+@supports (backdrop-filter:blur(8px)){.site-head{background:rgba(255,253,249,.92);backdrop-filter:saturate(1.3) blur(10px)}}
 .head-in{max-width:var(--max);margin:0 auto;padding:12px 20px 8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .brand{display:inline-flex;align-items:center;gap:9px}
 .mark{width:30px;height:30px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:900;font-size:.95rem;letter-spacing:-.03em}
@@ -722,7 +1149,6 @@ button{font:inherit}
 .lead:hover .lead-img img{transform:scale(1.02)}
 .kicker{display:inline-block;font-size:.78rem;font-weight:800;color:var(--accent);margin:14px 0 6px}
 .lead h2{font-size:1.82rem;line-height:1.33;font-weight:900;letter-spacing:-.03em;margin:0 0 10px}
-.lead p{color:var(--muted);font-size:1rem;line-height:1.65;margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lead time{color:var(--muted);font-size:.82rem}
 .side{min-width:0}
 .side h2{font-size:.95rem;font-weight:800;margin:2px 0 2px;padding-bottom:8px;border-bottom:1px solid var(--line)}
@@ -739,8 +1165,9 @@ button{font:inherit}
 .search input{width:250px;max-width:100%;padding:10px 15px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-size:.92rem;color:var(--ink)}
 .search input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 20px}
-.card{display:flex;flex-direction:column;gap:9px;min-width:0}
-.card-img{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--soft);display:block}
+.card{display:flex;flex-direction:column;gap:9px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 10px 15px;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(24,24,27,.05),0 18px 34px -16px rgba(24,24,27,.28)}
+.card-img{aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:var(--soft);display:block}
 .card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
 .card:hover .card-img img{transform:scale(1.03)}
 .card-meta{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);font-weight:600}
@@ -751,9 +1178,8 @@ button{font:inherit}
 .chip.shopping{color:var(--shopping);background:#fce8ee}
 .chip.apptech{color:var(--apptech);background:#eef4e2}
 .card-title{font-size:1.03rem;font-weight:800;line-height:1.42;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card-excerpt{margin:0;color:var(--muted);font-size:.85rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .more-wrap{text-align:center;margin:32px 0 6px}
-.more{border:1px solid var(--line);background:#fff;padding:13px 34px;border-radius:999px;font-weight:800;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.more{border:1px solid var(--line);background:var(--surface);padding:13px 34px;border-radius:999px;font-weight:800;font-size:.95rem;cursor:pointer;color:var(--ink)}
 .more:hover{border-color:var(--accent);color:var(--accent)}
 .result{margin:0 0 16px;color:var(--muted);font-size:.9rem}
 .empty{padding:64px 0;text-align:center;color:var(--muted)}
@@ -764,13 +1190,15 @@ button{font:inherit}
 .byline{color:var(--muted);font-size:.85rem;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .hero-img{margin:22px 0;border-radius:var(--radius);overflow:hidden;background:var(--soft)}
 .hero-img img{width:100%;display:block}
-.body{font-size:1.06rem;line-height:1.9;color:#1b2229}
+.body{font-size:1.06rem;line-height:1.9;color:var(--ink)}
 .body p{margin:0 0 18px}
+.body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
 .body .lead{font-size:1.15rem;line-height:1.85;font-weight:600;color:var(--ink)}
-.src{margin:30px 0 6px;padding:18px 18px 20px;background:var(--soft);border:1px solid var(--line);border-radius:12px}
-.src p{margin:0 0 14px;font-size:.87rem;color:var(--muted);line-height:1.65}
+.src{margin:30px 0 6px;padding:20px 18px 22px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
+.src p{margin:0 0 14px;font-size:.9rem;color:var(--ink);line-height:1.65}
+.src p.fine{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}
 .cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:13px 22px;border-radius:10px;font-size:.95rem}
-.cta:hover{background:#095a31}
+.cta:hover{background:#025E2E}
 .keywords{margin:24px 0;display:flex;gap:6px;flex-wrap:wrap}
 .keywords span{font-size:.77rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 .pn{display:flex;gap:16px;justify-content:space-between;margin:28px 0;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
@@ -781,6 +1209,38 @@ button{font:inherit}
 .related .grid{grid-template-columns:repeat(2,1fr)}
 .back{display:inline-block;margin-top:32px;font-weight:800;color:var(--accent)}
 .notice{margin:18px 0 0;padding:14px 16px;border-left:3px solid var(--accent);background:var(--soft);color:var(--muted);font-size:.86rem;line-height:1.6}
+/* ── 제휴 할인 배너 (여행·쇼핑·리빙) ── */
+.art-wrap{max-width:var(--max);margin:0 auto;padding:22px 20px 72px;display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"main side" "rest side";gap:0 36px;align-items:start}
+.art-wrap .art{padding:0;max-width:none;margin:0}
+.art-main{grid-area:main;min-width:0}
+.art-rest{grid-area:rest;min-width:0}
+.art-side{grid-area:side;align-self:start;position:sticky;top:96px;min-width:0}
+.cat-wrap{max-width:var(--max);margin:0 auto;padding:6px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 36px;align-items:start}
+.cat-main{min-width:0}
+.cat-side{align-self:start;position:sticky;top:96px;min-width:0}
+.bn-head{font-size:.8rem;font-weight:900;letter-spacing:.01em;color:var(--muted);margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.bn-list{display:grid;gap:12px}
+.bn{--bn:var(--accent);display:flex;flex-direction:column;gap:5px;position:relative;overflow:hidden;padding:15px 16px 14px 19px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+.bn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--bn)}
+.bn:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(24,24,27,.05),0 18px 34px -16px rgba(24,24,27,.28)}
+.bn-tag{font-size:.67rem;font-weight:900;letter-spacing:.06em;color:var(--bn)}
+.bn-title{font-size:.97rem;font-weight:800;line-height:1.4;letter-spacing:-.01em;color:var(--ink)}
+.bn-desc{font-size:.78rem;line-height:1.55;color:var(--muted)}
+.bn-btn{margin-top:5px;align-self:flex-start;font-size:.76rem;font-weight:900;color:var(--bn)}
+.bn-main{--bn:#037A3B;padding:20px 18px 18px;border:0;background:linear-gradient(140deg,#083f27 0%,#0a6b41 58%,#118a52 100%);box-shadow:0 16px 32px -20px rgba(8,63,39,.8)}
+.bn-main::before{display:none}
+.bn-main .bn-tag{color:#b9e3c8}
+.bn-main .bn-title{color:#fff;font-size:1.1rem;line-height:1.38}
+.bn-main .bn-desc{color:rgba(255,255,255,.84)}
+.bn-main .bn-btn{align-self:stretch;text-align:center;margin-top:9px;padding:9px 10px;border-radius:9px;background:rgba(255,255,255,.16);color:#fff}
+.bn-tone-mrt{--bn:#0f768f;background:linear-gradient(180deg,#f0f9fb,#fff)}
+.bn-tone-agoda{--bn:#2f5fb3;background:linear-gradient(180deg,#f1f5fc,#fff)}
+.bn-tone-yeogi{--bn:#c2185b;background:linear-gradient(180deg,#fdf1f5,#fff)}
+.bn-tone-hotdeal{--bn:#b85c00;background:linear-gradient(180deg,#fdf6ec,#fff)}
+.bn-tone-coupang{--bn:#1f5fa8;background:linear-gradient(180deg,#f1f6fc,#fff)}
+.bn-tone-gmarket{--bn:#0d7a54;background:linear-gradient(180deg,#eff9f4,#fff)}
+.bn-tone-oliveyoung{--bn:#6d8f1f;background:linear-gradient(180deg,#f6faee,#fff)}
+.bn-note{margin:12px 2px 0;font-size:.7rem;line-height:1.6;color:var(--muted)}
 .foot{border-top:1px solid var(--line);background:var(--soft);margin-top:48px}
 .foot-in{max-width:var(--max);margin:0 auto;padding:30px 20px 40px;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:26px;font-size:.85rem;color:var(--muted);line-height:1.7}
 .foot b{color:var(--ink);display:block;margin-bottom:8px;font-size:.9rem}
@@ -794,6 +1254,17 @@ button{font:inherit}
 .art h1{font-size:1.65rem}
 .foot-in{grid-template-columns:1fr 1fr}
 }
+@media (max-width:940px){
+.art-wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"main" "side" "rest";gap:0}
+.art-side,.cat-side{position:static;top:auto}
+.art-side{margin:20px 0 8px}
+.cat-wrap{grid-template-columns:minmax(0,1fr)}
+.cat-side{margin:24px 0 8px}
+}
+@media (min-width:601px) and (max-width:940px){
+.bn-list{grid-template-columns:repeat(2,1fr)}
+.bn-main{grid-column:1/-1}
+}
 @media (max-width:600px){
 .grid{grid-template-columns:1fr}
 .wrap{padding:6px 16px 48px}
@@ -805,6 +1276,8 @@ button{font:inherit}
 .art h1{font-size:1.5rem}
 .search{margin-left:0;width:100%}
 .search input{width:100%}
+.art-wrap{padding:18px 16px 60px}
+.cat-wrap{padding:6px 16px 48px}
 .related .grid{grid-template-columns:1fr 1fr;gap:16px 12px}
 .foot-in{grid-template-columns:1fr;gap:18px}
 }
@@ -901,7 +1374,6 @@ def render_index(cfg: dict, posts: list[dict], data: dict) -> str:
         <span class="lead-img">{img_tag(lead, eager=True)}</span>
         <span class="kicker">{esc(lead['cat'])}</span>
         <h2>{esc(short_title(lead, cfg))}</h2>
-        <p>{esc(meta_description(lead.get('excerpt') or '', 110))}</p>
         <time datetime="{esc(lead['date'])}">{esc(fmt_date_ko(lead['date']))}</time>
       </a>
       {f'<div class="side"><h2>최신 주요 기사</h2><ol>{side_html}</ol></div>' if side else ''}
@@ -979,11 +1451,10 @@ def render_index(cfg: dict, posts: list[dict], data: dict) -> str:
     var chip='<span class="chip '+esc(p.catSlug||'')+'">'+esc(p.cat)+'</span>';
     var img=p.img?'<img src="'+esc(p.img)+'" alt="'+esc(p.title)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\\'/assets/img/fallback.svg\\'">'
                  :'<img src="/assets/img/fallback.svg" alt="'+esc(p.title)+'" loading="lazy" decoding="async">';
-    var ex=p.excerpt?('<span class="card-excerpt">'+esc(p.excerpt.length>96?p.excerpt.slice(0,96)+'…':p.excerpt)+'</span>'):'';
     return '<a class="card" href="/p/'+esc(p.id)+'.html" aria-label="'+esc(p.title)+'">'
       +'<span class="card-img">'+img+'</span>'
       +'<span class="card-meta">'+chip+'<time datetime="'+esc(p.date)+'">'+dfmt(p.date)+'</time></span>'
-      +'<span class="card-title">'+esc(p.homeTitle||p.title)+'</span>'+ex+'</a>';
+      +'<span class="card-title">'+esc(p.homeTitle||p.title)+'</span></a>';
   }}
   function load(){{
     if(!loading){{
@@ -1006,7 +1477,7 @@ def render_index(cfg: dict, posts: list[dict], data: dict) -> str:
     if(!all) return;
     if(q){{
       var needle=q.toLowerCase();
-      var list=all.filter(function(p){{return (p.title+' '+p.excerpt).toLowerCase().indexOf(needle)>=0;}});
+      var list=all.filter(function(p){{return !p.dup && (p.title+' '+p.excerpt).toLowerCase().indexOf(needle)>=0;}});
       if(hero) hero.hidden=true;
       feed.innerHTML=list.length?list.map(card).join(''):'<p class="empty">검색 결과가 없습니다. 다른 단어로 찾아보세요.</p>';
       result.hidden=false; result.textContent='검색 결과 '+list.length.toLocaleString()+'건';
@@ -1041,10 +1512,12 @@ def render_category(cfg: dict, cat: str, posts: list[dict]) -> str:
     slug = cat_slug(cfg, cat)
     url = f"{base}/c/{slug}.html"
     cat_posts = [p for p in posts if p["cat"] == cat]
-    latest = cat_posts[0]["date"] if cat_posts else (posts[0]["date"] if posts else "")
+    # 같은 날 같은 주제(퀴즈·운세·환율·금시세 등) 중복 글은 목록에서 빼고 대표 1건만 보여 준다.
+    visible = [p for p in cat_posts if not p.get("dup")]
+    latest = visible[0]["date"] if visible else (posts[0]["date"] if posts else "")
     title = f"{cat} 뉴스 - {site['name']}"
-    desc = CATEGORY_INTRO.get(cat, "") + f" {len(cat_posts):,}개 기사를 모았습니다."
-    cards = "".join(card_html(p, cfg, eager=i < 3, extra=i >= CATEGORY_BATCH) for i, p in enumerate(cat_posts))
+    desc = CATEGORY_INTRO.get(cat, "") + f" {len(visible):,}개 기사를 모았습니다."
+    cards = "".join(card_html(p, cfg, eager=i < 3, extra=i >= CATEGORY_BATCH) for i, p in enumerate(visible))
 
     ld = jsonld(
         {
@@ -1082,18 +1555,33 @@ def render_category(cfg: dict, cat: str, posts: list[dict]) -> str:
 <meta name="twitter:card" content="summary_large_image">
 {ld}"""
 
-    body = f"""{site_header(cfg, cat, False, latest or posts[0]['date'] if posts else '', len(posts))}
-<main class="wrap" id="main">
-  <nav class="crumb" aria-label="위치"><a href="/">홈</a><span>›</span><span>{esc(cat)}</span></nav>
+    aside = banners_inner(cfg, cat)
+    cat_main = f"""<nav class="crumb" aria-label="위치"><a href="/">홈</a><span>›</span><span>{esc(cat)}</span></nav>
   <div class="feed-head">
     <h2>{esc(cat)} 기사</h2>
-    <span class="count">{len(cat_posts):,}개</span>
+    <span class="count">{len(visible):,}개</span>
     <div class="search"><a class="more" href="/" style="text-decoration:none;display:inline-block">전체 기사 보기</a></div>
   </div>
   <p class="tagline" style="margin:0 0 20px">{esc(CATEGORY_INTRO.get(cat, ''))}</p>
   <section class="grid" id="feed">{cards or '<p class="empty">아직 등록된 기사가 없습니다.</p>'}</section>
-  <div class="more-wrap"><button type="button" class="more" id="more"{" hidden" if len(cat_posts) <= CATEGORY_BATCH else ""}>기사 더 보기</button></div>
-</main>
+  <div class="more-wrap"><button type="button" class="more" id="more"{" hidden" if len(visible) <= CATEGORY_BATCH else ""}>기사 더 보기</button></div>"""
+
+    if aside:
+        main_html = f"""<main class="cat-wrap" id="main">
+  <div class="cat-main">
+  {cat_main}
+  </div>
+  <aside class="cat-side" aria-label="제휴 할인 배너">
+    {aside}
+  </aside>
+</main>"""
+    else:
+        main_html = f"""<main class="wrap" id="main">
+  {cat_main}
+</main>"""
+
+    body = f"""{site_header(cfg, cat, False, latest or posts[0]['date'] if posts else '', len(posts))}
+{main_html}
 {site_footer(cfg)}
 <script>
 (function(){{
@@ -1122,18 +1610,26 @@ def render_article(cfg: dict, post: dict, posts: list[dict]) -> str:
     title = f"{post['title']} | {site['name']}"
     desc = meta_description(post.get("excerpt") or "", 150) or f"{post['title']} - {site['name']}"
     image_url = base + (post.get("img") or "/assets/img/logo.png")
-    paras = paragraphs(post.get("excerpt") or "")
+    body_html = ""
     body_lines = load_body(post)
     if body_lines:
-        paras = group_lines(body_lines)
-    body_html = ""
-    for i, text in enumerate(paras):
-        cls = ' class="lead"' if i == 0 else ""
-        body_html += f"<p{cls}>{esc(text)}</p>"
+        blocks, _chars = select_blocks(build_article_blocks(body_lines))
+        first_p = True
+        for kind, text in blocks:
+            if kind == "h2":
+                body_html += f"<h2>{esc(text)}</h2>"
+            else:
+                cls = ' class="lead"' if first_p else ""
+                body_html += f"<p{cls}>{esc(text)}</p>"
+                first_p = False
+    if not body_html:
+        for i, text in enumerate(paragraphs(post.get("excerpt") or "")):
+            cls = ' class="lead"' if i == 0 else ""
+            body_html += f"<p{cls}>{esc(text)}</p>"
     if not body_html:
         body_html = f'<p class="lead">{esc(post["title"])}에 대한 자세한 내용은 원문에서 확인할 수 있습니다.</p>'
 
-    same = [p for p in posts if p["cat"] == cat and p["id"] != post["id"]][:4]
+    same = [p for p in posts if p["cat"] == cat and p["id"] != post["id"] and not p.get("dup")][:4]
     idx = next((i for i, p in enumerate(posts) if p["id"] == post["id"]), None)
     newer = posts[idx - 1] if idx not in (None, 0) else None
     older = posts[idx + 1] if idx is not None and idx + 1 < len(posts) else None
@@ -1154,7 +1650,7 @@ def render_article(cfg: dict, post: dict, posts: list[dict]) -> str:
     # 원문 글 주소를 확인할 수 없는 예전 글은 블로그 자체로 안내한다(깨진 링크 방지).
     has_source = bool(url_log_no(post.get("url") or ""))
     source_href = post["url"] if has_source else cfg["blogs"].get(post.get("blog", ""), {}).get("url", post["url"])
-    source_label = "원문 전체 내용 보기 →" if has_source else "원출처 블로그에서 확인 →"
+    source_label = "네이버 블로그 원문 전체보기 ›" if has_source else "원출처 블로그에서 확인 ›"
 
     ld_article = jsonld(
         {
@@ -1203,10 +1699,13 @@ def render_article(cfg: dict, post: dict, posts: list[dict]) -> str:
 {ld_article}
 {ld_crumb}"""
 
-    body = f"""{site_header(cfg, cat, False, posts[0]['date'] if posts else post['date'], len(posts))}
-<main class="art" id="main">
-  <nav class="crumb" aria-label="위치"><a href="/">홈</a><span>›</span><a href="{category_url(cfg, cat)}">{esc(cat)}</a><span>›</span><span>{esc(short_title(post, cfg))}</span></nav>
-  <article>
+    aside = banners_inner(cfg, cat)
+    crumb = (
+        f'<nav class="crumb" aria-label="위치"><a href="/">홈</a><span>›</span>'
+        f'<a href="{category_url(cfg, cat)}">{esc(cat)}</a><span>›</span>'
+        f'<span>{esc(short_title(post, cfg))}</span></nav>'
+    )
+    article_head = f"""<article>
     <div>{chip(cat, cfg)}</div>
     <h1>{esc(post['title'])}</h1>
     <div class="byline">
@@ -1217,17 +1716,41 @@ def render_article(cfg: dict, post: dict, posts: list[dict]) -> str:
     <div class="body">{body_html}</div>
     {tag_html}
     <div class="src">
-      <p>이 기사는 공개된 원출처의 정보를 요약해 정리했습니다. 전체 내용과 세부 조건은 아래 원문에서 확인하세요.</p>
-      <a class="cta" href="{esc(source_href)}" target="_blank" rel="sponsored nofollow noopener">{source_label}</a>
+      <p><strong>자세한 사진·상세 후기·최저가 확인은 네이버 블로그 원문에서 이어집니다.</strong></p>
+      <a class="cta" href="{esc(source_href)}" target="_blank" rel="sponsored nofollow noopener">{esc(source_label)}</a>
+      <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
     </div>
-    {pn}
+  </article>"""
+    article_tail = f"""{pn}
     <section class="related">
       <h2>같은 {esc(cat)} 기사 더 보기</h2>
       <div class="grid">{''.join(card_html(p, cfg) for p in same)}</div>
     </section>
-    <a class="back" href="{category_url(cfg, cat)}">← {esc(cat)} 기사 목록으로</a>
-  </article>
-</main>
+    <a class="back" href="{category_url(cfg, cat)}">← {esc(cat)} 기사 목록으로</a>"""
+
+    if aside:
+        # 여행·쇼핑·리빙: 본문 우측 사이드바(데스크톱) / 본문 CTA 아래(모바일)에 제휴 배너
+        main_html = f"""<main class="art-wrap" id="main">
+  <div class="art-main art">
+    {crumb}
+    {article_head}
+  </div>
+  <aside class="art-side" aria-label="제휴 할인 배너">
+    {aside}
+  </aside>
+  <div class="art-rest art">
+    {article_tail}
+  </div>
+</main>"""
+    else:
+        main_html = f"""<main class="art" id="main">
+  {crumb}
+  {article_head}
+  {article_tail}
+</main>"""
+
+    body = f"""{site_header(cfg, cat, False, posts[0]['date'] if posts else post['date'], len(posts))}
+{main_html}
 {site_footer(cfg)}"""
 
     return html_shell(cfg, head, body)
@@ -1402,6 +1925,10 @@ def main() -> int:
     ap.add_argument("--no-images", action="store_true", help="이미지 내려받기 생략")
     ap.add_argument("--no-content", action="store_true", help="본문 수집 생략")
     ap.add_argument("--max-content", type=int, default=0, help="이번 실행에서 새로 받을 본문 수 상한(0=제한 없음)")
+    ap.add_argument("--list-pages", type=int, default=2, help="블로그 목록 API 탐색 페이지 수(기본 2, 초기 보강은 5 이상)")
+    ap.add_argument("--max-images", type=int, default=0, help="이번 실행에서 새로 받을 썸네일 수 상한(0=제한 없음)")
+    ap.add_argument("--no-travel-img", action="store_true", help="여행 썸네일 교체를 건너뜀")
+    ap.add_argument("--max-travel", type=int, default=0, help="이번 실행에서 교체할 여행 썸네일 수 상한(0=제한 없음)")
     args = ap.parse_args()
 
     cfg = read_json(CONFIG_PATH)
@@ -1429,6 +1956,11 @@ def main() -> int:
                 incoming.extend(items)
             except Exception as exc:  # noqa: BLE001
                 log(f"  ! RSS {blog_id} 수집 실패: {exc}")
+        # RSS는 블로그당 최신 50건까지만 주므로, 목록 API로 그 밖의 최근 글을 보충한다.
+        for blog_id in cfg["blogs"]:
+            extra = fetch_post_list(blog_id, pages=args.list_pages)
+            log(f"  · 목록 {blog_id}: {len(extra)}건 (최근 {args.list_pages}페이지)")
+            incoming.extend(extra)
         if not incoming and not posts:
             raise SystemExit("수집된 기사가 없고 기존 데이터도 없습니다.")
         posts, added = merge_posts(posts, incoming, cfg)
@@ -1456,14 +1988,48 @@ def main() -> int:
         if not args.no_content:
             log(f"· 본문 확보: {fetched}건 새로 저장 (캐시 {len(list(CACHE_DIR.glob('*.txt')))}건)")
 
+    # 사용자 지정 제외 글(비공개·삭제 등)은 데이터·목록·사이트맵에서 빼고 개별 페이지도 지운다.
+    excluded = set(cfg.get("exclude_ids", []))
+    if excluded:
+        removed = [p["id"] for p in posts if p["id"] in excluded]
+        posts = [p for p in posts if p["id"] not in excluded]
+        for pid in removed:
+            stale = P_DIR / f"{pid}.html"
+            if stale.exists():
+                stale.unlink()
+        if removed:
+            log(f"· 제외 글 {len(removed)}건 삭제: {', '.join(removed)}")
+
+    # 사용자가 직접 지정한 카테고리 고정값 적용(새로 수집된 글 포함)
+    locks = cfg.get("category_locks", {})
+    for p in posts:
+        if p["id"] in locks:
+            p["cat"] = locks[p["id"]]
+            p["catLocked"] = True
+
     if not args.no_images:
         downloaded = 0
         for p in posts:
+            if args.max_images and downloaded >= args.max_images:
+                break
             before = p.get("img") or ""
             ensure_image(p, allow_network=not args.offline)
             if not before and p.get("img"):
                 downloaded += 1
         log(f"· 썸네일 확보: {downloaded}건 새로 저장 (전체 {sum(1 for p in posts if p.get('img'))}건)")
+
+        # 여행 글은 글자 박힌 대표 카드 대신 본문 2번째 이후 순수 사진을 썸네일로 쓴다.
+        upgraded = 0
+        if not args.no_travel_img:
+            for p in posts:
+                if p["cat"] != "여행":
+                    continue
+                if args.max_travel and upgraded >= args.max_travel:
+                    break
+                if upgrade_travel_image(p, allow_network=not args.offline):
+                    upgraded += 1
+        if upgraded:
+            log(f"· 여행 썸네일 교체: {upgraded}건 (본문 2번째 이후 사진)")
 
     dup_count = mark_duplicates(posts)
     if dup_count:
@@ -1502,6 +2068,7 @@ def main() -> int:
                 "tags": p.get("tags") or [],
                 "imgRemote": p.get("imgRemote") or "",
                 "imgTries": int(p.get("imgTries") or 0),
+                "imgFrom": p.get("imgFrom") or "",
                 "blog": p.get("blog") or "",
                 "dup": bool(p.get("dup")),
             }

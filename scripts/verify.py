@@ -128,6 +128,58 @@ def main() -> int:
     if noimg:
         warnings.append(f"썸네일 없는 기사 {len(noimg)}건(대체 이미지 사용): {noimg[:5]}")
 
+    cfg = json.loads(read(ROOT / "scripts" / "config.json"))
+
+    # 8) 디자인·목록 카드 (웜 아이보리 배경 #F6F3EC, 카드 2줄 요약 제거)
+    need("--bg:#F6F3EC" in index, "메인 배경색(--bg:#F6F3EC)이 적용되지 않았습니다")
+    need("card-excerpt" not in index, "메인 목록 카드에 2줄 요약(excerpt)이 남아 있습니다")
+    for path in (ROOT / "c").glob("*.html"):
+        need("card-excerpt" not in read(path), f"{path.name}: 목록 카드에 2줄 요약(excerpt)이 남아 있습니다")
+
+    # 9) 기사 본문: 적정 분량·원문 CTA·위젯/쿠폰 짜꺼기
+    junk_tokens = ("예약하기", "여기어때", "마이리얼트립", ">>할인쿠폰", "🔗", "최저가 예약하기")
+    short_bodies: list[str] = []
+    body_problems: list[str] = []
+    for p in posts:
+        page = read(ROOT / "p" / f"{p['id']}.html")
+        m = re.search(r'<div class="body">(.*?)</div>', page, re.S)
+        if not m:
+            body_problems.append(f"{p['id']}: 본문 영역 없음")
+            continue
+        text = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+", " ", m.group(1)))).strip()
+        if len(text) > 1150:
+            body_problems.append(f"{p['id']}: 본문 {len(text)}자(분량 초과)")
+        if len(text) < 300:
+            short_bodies.append(p["id"])
+        if not re.search(r"네이버 블로그 원문 전체보기|원출처 블로그에서 확인", page):
+            body_problems.append(f"{p['id']}: 원문 전체보기 CTA 누락")
+        for token in junk_tokens:
+            if token in text:
+                body_problems.append(f"{p['id']}: 본문에 위젯 짜꺼기 '{token}'")
+    need(not body_problems, "기사 본문 점검 실패: " + "; ".join(body_problems[:8]))
+    if short_bodies:
+        warnings.append(f"본문 300자 미만 기사 {len(short_bodies)}건: {short_bodies[:5]}")
+
+    # 10) 같은 날 같은 주제 중복 글은 카테고리 목록에 노출하지 않는다
+    for c in cfg["categories"]:
+        page = read(ROOT / "c" / f"{c['slug']}.html")
+        for p in posts:
+            if p["cat"] == c["name"] and p.get("dup"):
+                need(
+                    f'/p/{p["id"]}.html"' not in page,
+                    f"{c['slug']}.html: 중복 글 {p['id']} 가 목록에 노출됨",
+                )
+
+    # 11) 제외·고정 카테고리
+    known = {p["id"] for p in posts}
+    for pid in cfg.get("exclude_ids", []):
+        need(pid not in known, f"제외 대상 {pid} 가 데이터에 남아 있습니다")
+        need(not (ROOT / "p" / f"{pid}.html").exists(), f"제외 대상 {pid} 페이지가 남아 있습니다")
+    for pid, cat in cfg.get("category_locks", {}).items():
+        found = next((p for p in posts if p["id"] == pid), None)
+        if found:
+            need(found["cat"] == cat, f"{pid}: 카테고리 {found['cat']} (지정값 {cat} 아님)")
+
     print(f"· 검사 기사 {len(posts)}건 / sitemap URL {len(locs)}건 / index {size:,} bytes")
     for w in warnings:
         print("  경고:", w)

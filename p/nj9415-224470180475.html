@@ -8,7 +8,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7295173736023787" crossorigin="anonymous"></script>
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/logo.png">
-<meta name="theme-color" content="#0b6b3a">
+<meta name="theme-color" content="#F6F3EC">
 <title>몸이 무거울 때 끓여 먹는 이 수프! 디톡스 채소스프 레시피, 다이어트 식단 끝판왕 | 인포투데이 뉴스</title>
 <meta name="description" content="요즘 유난히 몸이 무겁고 식단까지 신경 쓰인다면 따뜻한 채소수프 한 그릇 어떠세요? 다이어트를 시작하면 샐러드나 생채소부터 찾게 되지만, 매번 차갑게 먹다 보면 금방 질리기도 하죠. 이럴 때 생각나는 메뉴가 바로 푹 끓여 먹는 채소수프입니다.">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -28,10 +28,11 @@
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
---ink:#11161b;--muted:#5d6773;--line:#e4e7eb;--bg:#fff;--soft:#f6f7f8;
---accent:#0b6b3a;--accent-soft:#e7f2eb;
+--ink:#18181B;--muted:#6B675E;--line:#E6E0D4;--bg:#F6F3EC;--surface:#FFFFFF;--soft:#F2EDE3;
+--accent:#037A3B;--accent-soft:#E6F2EA;
 --travel:#0f766e;--economy:#b45309;--living:#1d4ed8;--shopping:#be2350;--apptech:#4d7c0f;
 --radius:14px;--max:1120px;
+--shadow:0 1px 2px rgba(24,24,27,.04),0 12px 26px -14px rgba(24,24,27,.20);
 }
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -40,8 +41,8 @@ img{max-width:100%}
 button{font:inherit}
 .skip{position:absolute;left:-9999px;top:0}
 .skip:focus{left:8px;top:8px;background:#fff;padding:10px 14px;z-index:99;border:1px solid var(--line);border-radius:8px}
-.site-head{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
-@supports (backdrop-filter:blur(8px)){.site-head{background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(8px)}}
+.site-head{position:sticky;top:0;z-index:30;background:#FFFDF9;border-bottom:1px solid var(--line)}
+@supports (backdrop-filter:blur(8px)){.site-head{background:rgba(255,253,249,.92);backdrop-filter:saturate(1.3) blur(10px)}}
 .head-in{max-width:var(--max);margin:0 auto;padding:12px 20px 8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .brand{display:inline-flex;align-items:center;gap:9px}
 .mark{width:30px;height:30px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:900;font-size:.95rem;letter-spacing:-.03em}
@@ -61,7 +62,6 @@ button{font:inherit}
 .lead:hover .lead-img img{transform:scale(1.02)}
 .kicker{display:inline-block;font-size:.78rem;font-weight:800;color:var(--accent);margin:14px 0 6px}
 .lead h2{font-size:1.82rem;line-height:1.33;font-weight:900;letter-spacing:-.03em;margin:0 0 10px}
-.lead p{color:var(--muted);font-size:1rem;line-height:1.65;margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lead time{color:var(--muted);font-size:.82rem}
 .side{min-width:0}
 .side h2{font-size:.95rem;font-weight:800;margin:2px 0 2px;padding-bottom:8px;border-bottom:1px solid var(--line)}
@@ -78,8 +78,9 @@ button{font:inherit}
 .search input{width:250px;max-width:100%;padding:10px 15px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-size:.92rem;color:var(--ink)}
 .search input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 20px}
-.card{display:flex;flex-direction:column;gap:9px;min-width:0}
-.card-img{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--soft);display:block}
+.card{display:flex;flex-direction:column;gap:9px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 10px 15px;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(24,24,27,.05),0 18px 34px -16px rgba(24,24,27,.28)}
+.card-img{aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:var(--soft);display:block}
 .card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
 .card:hover .card-img img{transform:scale(1.03)}
 .card-meta{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);font-weight:600}
@@ -90,9 +91,8 @@ button{font:inherit}
 .chip.shopping{color:var(--shopping);background:#fce8ee}
 .chip.apptech{color:var(--apptech);background:#eef4e2}
 .card-title{font-size:1.03rem;font-weight:800;line-height:1.42;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card-excerpt{margin:0;color:var(--muted);font-size:.85rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .more-wrap{text-align:center;margin:32px 0 6px}
-.more{border:1px solid var(--line);background:#fff;padding:13px 34px;border-radius:999px;font-weight:800;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.more{border:1px solid var(--line);background:var(--surface);padding:13px 34px;border-radius:999px;font-weight:800;font-size:.95rem;cursor:pointer;color:var(--ink)}
 .more:hover{border-color:var(--accent);color:var(--accent)}
 .result{margin:0 0 16px;color:var(--muted);font-size:.9rem}
 .empty{padding:64px 0;text-align:center;color:var(--muted)}
@@ -103,13 +103,15 @@ button{font:inherit}
 .byline{color:var(--muted);font-size:.85rem;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .hero-img{margin:22px 0;border-radius:var(--radius);overflow:hidden;background:var(--soft)}
 .hero-img img{width:100%;display:block}
-.body{font-size:1.06rem;line-height:1.9;color:#1b2229}
+.body{font-size:1.06rem;line-height:1.9;color:var(--ink)}
 .body p{margin:0 0 18px}
+.body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
 .body .lead{font-size:1.15rem;line-height:1.85;font-weight:600;color:var(--ink)}
-.src{margin:30px 0 6px;padding:18px 18px 20px;background:var(--soft);border:1px solid var(--line);border-radius:12px}
-.src p{margin:0 0 14px;font-size:.87rem;color:var(--muted);line-height:1.65}
+.src{margin:30px 0 6px;padding:20px 18px 22px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
+.src p{margin:0 0 14px;font-size:.9rem;color:var(--ink);line-height:1.65}
+.src p.fine{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}
 .cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:13px 22px;border-radius:10px;font-size:.95rem}
-.cta:hover{background:#095a31}
+.cta:hover{background:#025E2E}
 .keywords{margin:24px 0;display:flex;gap:6px;flex-wrap:wrap}
 .keywords span{font-size:.77rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 .pn{display:flex;gap:16px;justify-content:space-between;margin:28px 0;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
@@ -120,6 +122,38 @@ button{font:inherit}
 .related .grid{grid-template-columns:repeat(2,1fr)}
 .back{display:inline-block;margin-top:32px;font-weight:800;color:var(--accent)}
 .notice{margin:18px 0 0;padding:14px 16px;border-left:3px solid var(--accent);background:var(--soft);color:var(--muted);font-size:.86rem;line-height:1.6}
+/* ── 제휴 할인 배너 (여행·쇼핑·리빙) ── */
+.art-wrap{max-width:var(--max);margin:0 auto;padding:22px 20px 72px;display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"main side" "rest side";gap:0 36px;align-items:start}
+.art-wrap .art{padding:0;max-width:none;margin:0}
+.art-main{grid-area:main;min-width:0}
+.art-rest{grid-area:rest;min-width:0}
+.art-side{grid-area:side;align-self:start;position:sticky;top:96px;min-width:0}
+.cat-wrap{max-width:var(--max);margin:0 auto;padding:6px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 36px;align-items:start}
+.cat-main{min-width:0}
+.cat-side{align-self:start;position:sticky;top:96px;min-width:0}
+.bn-head{font-size:.8rem;font-weight:900;letter-spacing:.01em;color:var(--muted);margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.bn-list{display:grid;gap:12px}
+.bn{--bn:var(--accent);display:flex;flex-direction:column;gap:5px;position:relative;overflow:hidden;padding:15px 16px 14px 19px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+.bn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--bn)}
+.bn:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(24,24,27,.05),0 18px 34px -16px rgba(24,24,27,.28)}
+.bn-tag{font-size:.67rem;font-weight:900;letter-spacing:.06em;color:var(--bn)}
+.bn-title{font-size:.97rem;font-weight:800;line-height:1.4;letter-spacing:-.01em;color:var(--ink)}
+.bn-desc{font-size:.78rem;line-height:1.55;color:var(--muted)}
+.bn-btn{margin-top:5px;align-self:flex-start;font-size:.76rem;font-weight:900;color:var(--bn)}
+.bn-main{--bn:#037A3B;padding:20px 18px 18px;border:0;background:linear-gradient(140deg,#083f27 0%,#0a6b41 58%,#118a52 100%);box-shadow:0 16px 32px -20px rgba(8,63,39,.8)}
+.bn-main::before{display:none}
+.bn-main .bn-tag{color:#b9e3c8}
+.bn-main .bn-title{color:#fff;font-size:1.1rem;line-height:1.38}
+.bn-main .bn-desc{color:rgba(255,255,255,.84)}
+.bn-main .bn-btn{align-self:stretch;text-align:center;margin-top:9px;padding:9px 10px;border-radius:9px;background:rgba(255,255,255,.16);color:#fff}
+.bn-tone-mrt{--bn:#0f768f;background:linear-gradient(180deg,#f0f9fb,#fff)}
+.bn-tone-agoda{--bn:#2f5fb3;background:linear-gradient(180deg,#f1f5fc,#fff)}
+.bn-tone-yeogi{--bn:#c2185b;background:linear-gradient(180deg,#fdf1f5,#fff)}
+.bn-tone-hotdeal{--bn:#b85c00;background:linear-gradient(180deg,#fdf6ec,#fff)}
+.bn-tone-coupang{--bn:#1f5fa8;background:linear-gradient(180deg,#f1f6fc,#fff)}
+.bn-tone-gmarket{--bn:#0d7a54;background:linear-gradient(180deg,#eff9f4,#fff)}
+.bn-tone-oliveyoung{--bn:#6d8f1f;background:linear-gradient(180deg,#f6faee,#fff)}
+.bn-note{margin:12px 2px 0;font-size:.7rem;line-height:1.6;color:var(--muted)}
 .foot{border-top:1px solid var(--line);background:var(--soft);margin-top:48px}
 .foot-in{max-width:var(--max);margin:0 auto;padding:30px 20px 40px;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:26px;font-size:.85rem;color:var(--muted);line-height:1.7}
 .foot b{color:var(--ink);display:block;margin-bottom:8px;font-size:.9rem}
@@ -133,6 +167,17 @@ button{font:inherit}
 .art h1{font-size:1.65rem}
 .foot-in{grid-template-columns:1fr 1fr}
 }
+@media (max-width:940px){
+.art-wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"main" "side" "rest";gap:0}
+.art-side,.cat-side{position:static;top:auto}
+.art-side{margin:20px 0 8px}
+.cat-wrap{grid-template-columns:minmax(0,1fr)}
+.cat-side{margin:24px 0 8px}
+}
+@media (min-width:601px) and (max-width:940px){
+.bn-list{grid-template-columns:repeat(2,1fr)}
+.bn-main{grid-column:1/-1}
+}
 @media (max-width:600px){
 .grid{grid-template-columns:1fr}
 .wrap{padding:6px 16px 48px}
@@ -144,6 +189,8 @@ button{font:inherit}
 .art h1{font-size:1.5rem}
 .search{margin-left:0;width:100%}
 .search input{width:100%}
+.art-wrap{padding:18px 16px 60px}
+.cat-wrap{padding:6px 16px 48px}
 .related .grid{grid-template-columns:1fr 1fr;gap:16px 12px}
 .foot-in{grid-template-columns:1fr;gap:18px}
 }
@@ -158,13 +205,14 @@ button{font:inherit}
     <a class="brand" href="/" aria-label="인포투데이 뉴스 홈">
       <span class="mark" aria-hidden="true">인</span><span class="brand-name">인포투데이 뉴스</span>
     </a>
-    <div class="head-date" id="siteDate">2026년 12월 4일 금요일 기준 · 전체 154개 기사</div>
+    <div class="head-date" id="siteDate">2026년 12월 4일 금요일 기준 · 전체 361개 기사</div>
   </div>
   <nav class="cat-nav" aria-label="카테고리"><a href="/">전체</a><a href="/c/travel.html">여행</a><a href="/c/economy.html">경제</a><a href="/c/living.html" aria-current="page">리빙</a><a href="/c/shopping.html">쇼핑</a><a href="/c/apptech.html">앱테크</a></nav>
 </header>
-<main class="art" id="main">
-  <nav class="crumb" aria-label="위치"><a href="/">홈</a><span>›</span><a href="/c/living.html">리빙</a><span>›</span><span>몸이 무거울 때 끓여 먹는 이 수프! 디톡스 채소스프 레시피, 다이어트 식단 끝판왕</span></nav>
-  <article>
+<main class="art-wrap" id="main">
+  <div class="art-main art">
+    <nav class="crumb" aria-label="위치"><a href="/">홈</a><span>›</span><a href="/c/living.html">리빙</a><span>›</span><span>몸이 무거울 때 끓여 먹는 이 수프! 디톡스 채소스프 레시피, 다이어트 식단 끝판왕</span></nav>
+    <article>
     <div><span class="chip living">리빙</span></div>
     <h1>몸이 무거울 때 끓여 먹는 이 수프! 디톡스 채소스프 레시피, 다이어트 식단 끝판왕</h1>
     <div class="byline">
@@ -172,19 +220,26 @@ button{font:inherit}
       <span>·</span><span>인포투데이 뉴스</span>
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/nj9415-224470180475.jpg" alt="몸이 무거울 때 끓여 먹는 이 수프! 디톡스 채소스프 레시피, 다이어트 식단 끝판왕" width="743" height="418" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
-    <div class="body"><p class="lead">요즘 유난히 몸이 무겁고 식단까지 신경 쓰인다면 따뜻한 채소수프 한 그릇 어떠세요? 다이어트를 시작하면 샐러드나 생채소부터 찾게 되지만, 매번 차갑게 먹다 보면 금방 질리기도 하죠. 이럴 때 생각나는 메뉴가 바로 푹 끓여 먹는 채소수프입니다.</p><p>오늘 소개할 레시피는 김소형 한의사가 소개한 디톡스 채소수프를 참고한 요리인데요. 양배추와 당근, 토마토, 샐러리 등 여러 가지 채소에 렌틸콩까지 넣어 만드는 것이 특징입니다. 특히 렌틸콩을 넣으면 채소만으로 만든 수프보다 단백질과 식이섬유를 더할 수 있어 한 끼 식사로도 활용하기 좋습니다.</p><p>재료를 한꺼번에 손질해 냄비에 넣고 끓이면 되기 때문에 생각보다 어렵지 않아요. 한 번 넉넉하게 만들어 소분해 두면 바쁜 아침이나 가벼운 저녁 메뉴로도 활용할 수 있답니다. 오늘은 재료 준비부터 볶는 순서, 끓이는 시간까지 차근차근 소개해 볼게요.</p><p>김소형 디톡스 채소수프 재료 준비 조리시간: 약 45~50분 난이도: 쉬움 주재료: 양배추, 당근, 샐러리, 토마토, 렌틸콩 재료 양파 1/2개 당근 1개 샐러리 2대 양배추 1/4개 감자 1개 토마토 2개 렌틸콩 1컵 다진 마늘 1큰술 월계수잎 2장 물 약 1.5~2L 올리브유 적당량 소금 적당량 후추 약간 파슬리가루 약간 밥숟가락 기준이며, 컵은 종이컵 180ml를 사용했습니다. 1. 채소는 먹기 좋은 크기로 썰어주세요 먼저 양파와 당근, 샐러리, 양배추, 감자, 토마토를 깨끗하게 씻어줍니다.</p><p>수프를 숟가락으로 떠먹기 편하도록 모든 채소를 비슷한 크기로 썰어주세요. 렌틸콩 1컵도 흐르는 물에 깨끗하게 씻어 물기를 빼줍니다. 렌틸콩은 일반적인 건조 제품이라면 병아리콩처럼 미리 오랜 시간 불리지 않고 바로 조리할 수 있어요.</p><p>다만 제품 종류에 따라 조리 시간이 달라질 수 있으니 포장지 안내도 확인해 주세요. 2. 마늘과 채소를 먼저 볶아주세요 냄비에 올리브유를 적당히 두르고 다진 마늘 1큰술과 양파를 먼저 볶아줍니다. 마늘 향이 올라오고 양파가 살짝 투명해지기 시작하면 당근과 샐러리, 양배추, 감자, 토마토를 차례로 넣어주세요.</p><p>소금과 후추를 조금 넣고 채소의 숨이 살짝 죽을 때까지 골고루 볶아줍니다. 여기서 작은 조리 팁! 채소를 처음부터 물에 넣고 끓이는 것보다 올리브유에 먼저 볶아주면 재료의 풍미와 단맛을 살리는 데 도움이 됩니다. 3.</p><p>렌틸콩과 물을 넣고 푹 끓이기 채소가 어느 정도 볶아졌다면 깨끗하게 씻어둔 렌틸콩 1컵을 넣어주세요. 여기에 물 약 2L를 붓고 월계수잎 2장을 넣어줍니다. 처음에는 센 불로 끓이다가 국물이 끓어오르면 중불로 줄여주세요.</p><p>이제 약 30분 정도 뭉근하게 끓여주면 됩니다. 끓이는 동안 렌틸콩이 부드러워지고 채소에서도 자연스러운 단맛이 우러나와요. 다만 렌틸콩 종류와 채소 크기에 따라 익는 시간이 달라질 수 있으니 콩과 감자가 충분히 부드러워졌는지 확인해 주세요.</p><p>국물이 너무 졸아들었다면 물을 조금 더 추가하면 됩니다. 4. 마지막으로 간을 맞추면 완성! 채소가 푹 익고 렌틸콩까지 부드러워졌다면 월계수잎을 건져냅니다. 국물 맛을 본 뒤 소금과 후추로 간을 맞춰주세요. 처음부터 소금을 많이 넣기보다는 조금씩 추가하면서 입맛에 맞추는 것이 좋습니다.</p><p>그릇에 따뜻하게 담고 파슬리가루를 살짝 뿌려주면 채소수프 완성! 토마토의 산뜻한 맛과 양배추의 달큰함, 렌틸콩의 고소함이 어우러져 담백하게 즐길 수 있어요. 디톡스 채소수프, 다이어트 식단에 활용하기 좋은 이유 그렇다면 여러 가지 채소와 렌틸콩을 함께 넣은 수프는 어떤 점이 좋을까요?</p><p>① 다양한 채소를 한 번에 먹을 수 있어요. 양배추와 당근, 토마토, 샐러리 등 여러 채소를 한 그릇에 담을 수 있어 비타민과 무기질, 식이섬유를 골고루 섭취하는 데 도움이 됩니다. 특히 당근에는 베타카로틴이, 토마토에는 라이코펜이 들어 있습니다.</p><p>토마토는 익히고 소량의 기름과 함께 조리하면 라이코펜의 체내 이용률을 높이는 데 도움이 될 수 있어요. ② 렌틸콩을 넣어 더 든든하게! 이번 레시피의 핵심 재료는 바로 렌틸콩입니다. 렌틸콩에는 식물성 단백질과 식이섬유가 들어 있어 채소만 넣은 수프보다 영양을 더 보충할 수 있습니다.</p><p>포만감 있는 식사를 구성하고 싶을 때 활용하기 좋은 재료죠. ③ 따뜻하고 부드러워 먹기 편해요. 생채소를 먹는 것이 부담스러운 날에는 푹 익힌 채소를 활용해 보세요. 부드러운 식감으로 즐길 수 있고, 따뜻한 국물까지 함께 먹을 수 있어 쌀쌀한 날에도 잘 어울립니다.</p><p>다만 디톡스나 해독이라는 이름이 붙었다고 해서 몸속 독소를 직접 제거하거나 체중을 감량해 주는 것은 아닙니다. 다양한 채소를 활용한 균형 잡힌 식사 메뉴로 생각하면 좋습니다. 한 번 만들어 두면 편한 채소수프 밀프랩 이 수프는 넉넉하게 만들어 한 끼씩 나눠 보관하면 더욱 편리합니다.</p><p>한 끼 분량씩 밀폐용기에 담아 냉장 보관하고 3~4일 이내에 먹는 것을 권장합니다. 더 오래 보관할 분량은 냉동해 두었다가 먹기 전에 충분히 가열해 주세요. 아침에는 따뜻하게 데워 간편하게 먹고, 저녁에는 달걀이나 닭가슴살 등 단백질 식품을 곁들이면 더욱 균형 잡힌 한 끼가 됩니다.</p><p>채소수프만으로 식사를 지나치게 제한하기보다는 평소 식사량과 영양 균형을 고려해 활용하는 것이 좋아요. 김소형 디톡스 채소수프 후기 주재료: 양배추, 당근, 샐러리, 감자, 토마토, 양파, 렌틸콩 맛의 비법: 마늘과 채소를 올리브유에 먼저 볶기 포만감 포인트: 렌틸콩 1컵 추가하기 끓이는 시간: 물 약 2L를 넣고 중불에서 약 30분 간 맞추기: 소금과 후추로 입맛에 맞게 조절 활용 방법: 한 끼씩 소분해 아침이나 저녁 식단으로 즐기기 몸이 무겁게 느껴지거나 식단을 조금 바꿔보고 싶은 날, 특별한 재료 없이 집에 있는 채소로 만들어 볼 수 있는 메뉴입니다. 양배추와 당근, 토마토에 렌틸콩까지 넣어 든든하게 끓인 채소수프!</p><p>한 번 만들어 두면 바쁜 날에도 간편하게 챙겨 먹을 수 있으니 건강한 식단을 시작하고 싶다면 한 번 만들어 보세요. 따뜻한 수프 한 그릇으로 식탁에 작은 변화를 줘보는 것도 좋겠습니다. 여기서 잠깐!!! 재료 준비하고 만들고 은근 할일이 많죠??</p><p>이럴땐 우리에게 밀키트가 있죠 ㅎㅎㅎㅎ 이미 다이어트 디톡스 하는 분들에게는 유명한 제품이죠 귀차니즘 많은 분들에게는 추천이요 사실 저도 이거 자주 먹어요 ㅎㅎㅎㅎ 함께보면 좋은 정보</p></div>
+    <div class="body"><p class="lead">요즘 유난히 몸이 무겁고 식단까지 신경 쓰인다면 따뜻한 채소수프 한 그릇 어떠세요? 다이어트를 시작하면 샐러드나 생채소부터 찾게 되지만, 매번 차갑게 먹다 보면 금방 질리기도 하죠.</p><p>이럴 때 생각나는 메뉴가 바로 푹 끓여 먹는 채소수프입니다. 오늘 소개할 레시피는 김소형 한의사가 소개한 디톡스 채소수프를 참고한 요리인데요. 양배추와 당근, 토마토, 샐러리 등 여러 가지 채소에 렌틸콩까지 넣어 만드는 것이 특징입니다.</p><p>특히 렌틸콩을 넣으면 채소만으로 만든 수프보다 단백질과 식이섬유를 더할 수 있어 한 끼 식사로도 활용하기 좋습니다. 재료를 한꺼번에 손질해 냄비에 넣고 끓이면 되기 때문에 생각보다 어렵지 않아요.</p><p>한 번 넉넉하게 만들어 소분해 두면 바쁜 아침이나 가벼운 저녁 메뉴로도 활용할 수 있답니다. 오늘은 재료 준비부터 볶는 순서, 끓이는 시간까지 차근차근 소개해 볼게요.</p><p>김소형 디톡스 채소수프 재료 준비 조리시간: 약 45~50분 난이도: 쉬움 주재료: 양배추, 당근, 샐러리, 토마토, 렌틸콩 밥숟가락 기준이며, 컵은 종이컵 180ml를 사용했습니다.</p></div>
     <div class="keywords" aria-label="키워드"><span>김소형디톡스채소수프</span><span>김소형채소수프</span><span>디톡스채소수프</span><span>해독수프레시피</span><span>채소수프</span><span>야채수프만들기</span><span>렌틸콩수프</span><span>다이어트수프</span></div>
     <div class="src">
-      <p>이 기사는 공개된 원출처의 정보를 요약해 정리했습니다. 전체 내용과 세부 조건은 아래 원문에서 확인하세요.</p>
-      <a class="cta" href="https://blog.naver.com/nj9415/224470180475" target="_blank" rel="sponsored nofollow noopener">원문 전체 내용 보기 →</a>
+      <p><strong>자세한 사진·상세 후기·최저가 확인은 네이버 블로그 원문에서 이어집니다.</strong></p>
+      <a class="cta" href="https://blog.naver.com/nj9415/224470180475" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
+      <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
     </div>
-    <nav class="pn" aria-label="이전·다음 기사"><a class="prev" href="/p/nj9415-224478627038.html">← [2026년 11월 16일 오늘의 운세] 띠별·별자리별 애정·금전·시험운 | 월요일 귀인 만나는 띠는 따로 있어요</a></nav>
+  </article>
+  </div>
+  <aside class="art-side" aria-label="제휴 할인 배너">
+    <p class="bn-head">쇼핑·리빙 특가 혜택</p><div class="bn-list"><a class="bn bn-main" href="https://hotdeal-today.github.io/hotdeal/" target="_blank" rel="sponsored nofollow noopener"><span class="bn-tag">오늘의 특가</span><span class="bn-title">오늘의 최저가 모음</span><span class="bn-desc">매일 새로 올라오는 핫딜·최저가를 한눈에</span><span class="bn-btn">최저가 보기 →</span></a><a class="bn bn-tone-coupang" href="https://link.coupang.com/re/AFFSDP?lptag=AF7540170" target="_blank" rel="sponsored nofollow noopener"><span class="bn-tag">로켓배송</span><span class="bn-title">쿠팡 오늘의 특가·로켓배송</span><span class="bn-desc">로켓배송 상품 오늘의 특가</span><span class="bn-btn">특가 확인하기 →</span></a><a class="bn bn-tone-gmarket" href="https://link.gmarket.co.kr/gate/curator/AMlU9ST" target="_blank" rel="sponsored nofollow noopener"><span class="bn-tag">G마켓</span><span class="bn-title">G마켓 오늘의 인기 특가</span><span class="bn-desc">오늘 인기 상품과 할인 특가</span><span class="bn-btn">특가 보기 →</span></a><a class="bn bn-tone-oliveyoung" href="https://oy.run/w50TQKDnqJhVaz" target="_blank" rel="sponsored nofollow noopener"><span class="bn-tag">올리브영</span><span class="bn-title">올리브영 올영세일·인기 베스트</span><span class="bn-desc">올영세일 인기 상품과 베스트 모음</span><span class="bn-btn">인기 상품 보기 →</span></a></div><p class="bn-note">이 포스팅은 쿠팡 파트너스 및 제휴 프로그램 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </aside>
+  <div class="art-rest art">
+    <nav class="pn" aria-label="이전·다음 기사"><a class="prev" href="/p/nj9415-224478627038.html">← [2026년 11월 16일 오늘의 운세] 띠별·별자리별 애정·금전·시험운 | 월요일 귀인 만나는 띠는 따로 있어요</a><a class="next" href="/p/nj9415-224469994374.html">&quot;전기담요 그냥 세탁기에 넣었다간 큰일 납니다!&quot; 망가짐 없이 세탁하는 5가지 방법 →</a></nav>
     <section class="related">
       <h2>같은 리빙 기사 더 보기</h2>
-      <div class="grid"><a class="card" href="/p/rkwhr83-224502640703.html" aria-label="따수미 침대 난방 방한 텐트 싱글 설치방법 세탁 보온효과 외풍차단 보일러 난방비 10만원 아꼈어요"><span class="card-img"><img src="/assets/img/rkwhr83-224502640703.jpg" alt="따수미 침대 난방 방한 텐트 싱글 설치방법 세탁 보온효과 외풍차단 보일러 난방비 10만원 아꼈어요" width="515" height="290" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-12-03">2026년 12월 3일</time></span><span class="card-title">따수미 침대 난방 방한 텐트 싱글 설치방법 세탁 보온효과 외풍차단 보일러 난방비 10만원 아꼈어요</span><span class="card-excerpt">겨울만 되면 밤에 침대에 누웠을 때 이불 속은 따뜻한데 얼굴이나 어깨 쪽으로 찬 공기가 느껴져서 은근히 불편했어요. 보일러를 계속 틀어놓기도 부담스럽고 전기장판만으로는…</span></a><a class="card" href="/p/nj9415-224492840194.html" aria-label="재혼황후 시즌2 나오나? 나비에 재혼부터 라스타 아기까지, 결말이 남긴 소름 돋는 복선"><span class="card-img"><img src="/assets/img/nj9415-224492840194.jpg" alt="재혼황후 시즌2 나오나? 나비에 재혼부터 라스타 아기까지, 결말이 남긴 소름 돋는 복선" width="399" height="208" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-11-26">2026년 11월 26일</time></span><span class="card-title">재혼황후 시즌2 나오나? 나비에 재혼부터 라스타 아기까지, 결말이 남긴 소름 돋는 복선</span><span class="card-excerpt">**이렇게 끝난다고? 재혼황후 시즌2, 진짜 나오는 걸까?** 와, 마지막까지 보고 나니 아쉬움이 너무 크다. 나비에와 하인리는 드디어 재혼에 성공했는데, 정작 궁금했던…</span></a><a class="card" href="/p/nj9415-224492807368.html" aria-label="디즈니 신작 &#x27;헥스 마녀왕국&#x27; 쿠키 영상 반전 결과! 리센느 OST부터 극장별 특전까지 총정리"><span class="card-img"><img src="/assets/img/nj9415-224492807368.jpg" alt="디즈니 신작 &#x27;헥스 마녀왕국&#x27; 쿠키 영상 반전 결과! 리센느 OST부터 극장별 특전까지 총정리" width="743" height="418" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-11-26">2026년 11월 26일</time></span><span class="card-title">디즈니 신작 &#x27;헥스 마녀왕국&#x27; 쿠키 영상 반전 결과! 리센느 OST부터 극장별 특전까지 총정리</span><span class="card-excerpt">**꿈을 이루고 싶은 사람이라면, 이 영화의 마지막 장면까지 놓치지 마세요.** 디즈니가 새로운 마법의 세계로 관객을 초대합니다. 11월 25일 극장 개봉한 애니메이션…</span></a><a class="card" href="/p/nj9415-16.html" aria-label="2026 수험생 수험표 할인 어디까지? 놓치면 아까운 혜택 모음(식당 미용실 영화 놀이공원 등)"><span class="card-img"><img src="/assets/img/nj9415-16.jpg" alt="2026 수험생 수험표 할인 어디까지? 놓치면 아까운 혜택 모음(식당 미용실 영화 놀이공원 등)" width="743" height="418" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-11-20">2026년 11월 20일</time></span><span class="card-title">수험표 할인, 놓치면 아까운 혜택은?</span><span class="card-excerpt">수능 끝나고 가방에 수험표를 그대로 넣어두고 오신 분들 많으시죠. 그 종이 한 장이 오늘부터 연말까지 몇만 원씩 아껴주는 할인권이거든요. 에버랜드 종일권은 정가가 5만…</span></a></div>
+      <div class="grid"><a class="card" href="/p/rkwhr83-224498674792.html" aria-label="군자역 미용실 추천 위든헤어 군자점! 자연스러운 볼륨과 컬 살린 볼륨매직세팅 c컬 후기"><span class="card-img"><img src="/assets/img/rkwhr83-224498674792.jpg" alt="군자역 미용실 추천 위든헤어 군자점! 자연스러운 볼륨과 컬 살린 볼륨매직세팅 c컬 후기" width="743" height="418" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-11-30">2026년 11월 30일</time></span><span class="card-title">군자역 미용실 추천 위든헤어 군자점! 자연스러운 볼륨과 컬 살린 볼륨매직세팅 c컬 후기</span></a><a class="card" href="/p/nj9415-1.html" aria-label="12월 올리브영 세일 언제? 올영세일 기간·할인 혜택 제품 추천 총정리"><span class="card-img"><img src="/assets/img/nj9415-1.jpg" alt="12월 올리브영 세일 언제? 올영세일 기간·할인 혜택 제품 추천 총정리" width="489" height="275" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-11-26">2026년 11월 26일</time></span><span class="card-title">12월 올리브영 세일, 언제부터인지 모르면 놓친다?</span></a><a class="card" href="/p/nj9415-224492840194.html" aria-label="재혼황후 시즌2 나오나? 나비에 재혼부터 라스타 아기까지, 결말이 남긴 소름 돋는 복선"><span class="card-img"><img src="/assets/img/nj9415-224492840194.jpg" alt="재혼황후 시즌2 나오나? 나비에 재혼부터 라스타 아기까지, 결말이 남긴 소름 돋는 복선" width="399" height="208" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-11-26">2026년 11월 26일</time></span><span class="card-title">재혼황후 시즌2 나오나? 나비에 재혼부터 라스타 아기까지, 결말이 남긴 소름 돋는 복선</span></a><a class="card" href="/p/nj9415-224492807368.html" aria-label="디즈니 신작 &#x27;헥스 마녀왕국&#x27; 쿠키 영상 반전 결과! 리센느 OST부터 극장별 특전까지 총정리"><span class="card-img"><img src="/assets/img/nj9415-224492807368.jpg" alt="디즈니 신작 &#x27;헥스 마녀왕국&#x27; 쿠키 영상 반전 결과! 리센느 OST부터 극장별 특전까지 총정리" width="743" height="418" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-11-26">2026년 11월 26일</time></span><span class="card-title">디즈니 신작 &#x27;헥스 마녀왕국&#x27; 쿠키 영상 반전 결과! 리센느 OST부터 극장별 특전까지 총정리</span></a></div>
     </section>
     <a class="back" href="/c/living.html">← 리빙 기사 목록으로</a>
-  </article>
+  </div>
 </main>
 <footer class="foot">
   <div class="foot-in">

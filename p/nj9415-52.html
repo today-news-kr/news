@@ -8,7 +8,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7295173736023787" crossorigin="anonymous"></script>
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/logo.png">
-<meta name="theme-color" content="#0b6b3a">
+<meta name="theme-color" content="#F6F3EC">
 <title>&quot;지운 답이 앞 문제 정답?&quot; 리트 만점자 이진우 검증 1분 전 잠적 | 인포투데이 뉴스</title>
 <meta name="description" content="수능 국어를 그 자리에서 직접 풀어 보이겠다던 사람이 있어요. 금속탐지기와 입 내시경 검사까지 자청했는데, 약속한 19일 아침 8시 40분, 그는 끝내 나타나지 않았어요. 그 전날에는 고발장 두 장이 접수됐고, 경찰은 지금 그를 찾고 있어요.">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -28,10 +28,11 @@
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
---ink:#11161b;--muted:#5d6773;--line:#e4e7eb;--bg:#fff;--soft:#f6f7f8;
---accent:#0b6b3a;--accent-soft:#e7f2eb;
+--ink:#18181B;--muted:#6B675E;--line:#E6E0D4;--bg:#F6F3EC;--surface:#FFFFFF;--soft:#F2EDE3;
+--accent:#037A3B;--accent-soft:#E6F2EA;
 --travel:#0f766e;--economy:#b45309;--living:#1d4ed8;--shopping:#be2350;--apptech:#4d7c0f;
 --radius:14px;--max:1120px;
+--shadow:0 1px 2px rgba(24,24,27,.04),0 12px 26px -14px rgba(24,24,27,.20);
 }
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -40,8 +41,8 @@ img{max-width:100%}
 button{font:inherit}
 .skip{position:absolute;left:-9999px;top:0}
 .skip:focus{left:8px;top:8px;background:#fff;padding:10px 14px;z-index:99;border:1px solid var(--line);border-radius:8px}
-.site-head{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
-@supports (backdrop-filter:blur(8px)){.site-head{background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(8px)}}
+.site-head{position:sticky;top:0;z-index:30;background:#FFFDF9;border-bottom:1px solid var(--line)}
+@supports (backdrop-filter:blur(8px)){.site-head{background:rgba(255,253,249,.92);backdrop-filter:saturate(1.3) blur(10px)}}
 .head-in{max-width:var(--max);margin:0 auto;padding:12px 20px 8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .brand{display:inline-flex;align-items:center;gap:9px}
 .mark{width:30px;height:30px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:900;font-size:.95rem;letter-spacing:-.03em}
@@ -61,7 +62,6 @@ button{font:inherit}
 .lead:hover .lead-img img{transform:scale(1.02)}
 .kicker{display:inline-block;font-size:.78rem;font-weight:800;color:var(--accent);margin:14px 0 6px}
 .lead h2{font-size:1.82rem;line-height:1.33;font-weight:900;letter-spacing:-.03em;margin:0 0 10px}
-.lead p{color:var(--muted);font-size:1rem;line-height:1.65;margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lead time{color:var(--muted);font-size:.82rem}
 .side{min-width:0}
 .side h2{font-size:.95rem;font-weight:800;margin:2px 0 2px;padding-bottom:8px;border-bottom:1px solid var(--line)}
@@ -78,8 +78,9 @@ button{font:inherit}
 .search input{width:250px;max-width:100%;padding:10px 15px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-size:.92rem;color:var(--ink)}
 .search input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 20px}
-.card{display:flex;flex-direction:column;gap:9px;min-width:0}
-.card-img{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--soft);display:block}
+.card{display:flex;flex-direction:column;gap:9px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 10px 15px;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(24,24,27,.05),0 18px 34px -16px rgba(24,24,27,.28)}
+.card-img{aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:var(--soft);display:block}
 .card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
 .card:hover .card-img img{transform:scale(1.03)}
 .card-meta{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);font-weight:600}
@@ -90,9 +91,8 @@ button{font:inherit}
 .chip.shopping{color:var(--shopping);background:#fce8ee}
 .chip.apptech{color:var(--apptech);background:#eef4e2}
 .card-title{font-size:1.03rem;font-weight:800;line-height:1.42;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card-excerpt{margin:0;color:var(--muted);font-size:.85rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .more-wrap{text-align:center;margin:32px 0 6px}
-.more{border:1px solid var(--line);background:#fff;padding:13px 34px;border-radius:999px;font-weight:800;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.more{border:1px solid var(--line);background:var(--surface);padding:13px 34px;border-radius:999px;font-weight:800;font-size:.95rem;cursor:pointer;color:var(--ink)}
 .more:hover{border-color:var(--accent);color:var(--accent)}
 .result{margin:0 0 16px;color:var(--muted);font-size:.9rem}
 .empty{padding:64px 0;text-align:center;color:var(--muted)}
@@ -103,13 +103,15 @@ button{font:inherit}
 .byline{color:var(--muted);font-size:.85rem;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .hero-img{margin:22px 0;border-radius:var(--radius);overflow:hidden;background:var(--soft)}
 .hero-img img{width:100%;display:block}
-.body{font-size:1.06rem;line-height:1.9;color:#1b2229}
+.body{font-size:1.06rem;line-height:1.9;color:var(--ink)}
 .body p{margin:0 0 18px}
+.body h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px;padding-left:11px;border-left:4px solid var(--accent);scroll-margin-top:90px}
 .body .lead{font-size:1.15rem;line-height:1.85;font-weight:600;color:var(--ink)}
-.src{margin:30px 0 6px;padding:18px 18px 20px;background:var(--soft);border:1px solid var(--line);border-radius:12px}
-.src p{margin:0 0 14px;font-size:.87rem;color:var(--muted);line-height:1.65}
+.src{margin:30px 0 6px;padding:20px 18px 22px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
+.src p{margin:0 0 14px;font-size:.9rem;color:var(--ink);line-height:1.65}
+.src p.fine{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}
 .cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:800;padding:13px 22px;border-radius:10px;font-size:.95rem}
-.cta:hover{background:#095a31}
+.cta:hover{background:#025E2E}
 .keywords{margin:24px 0;display:flex;gap:6px;flex-wrap:wrap}
 .keywords span{font-size:.77rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 .pn{display:flex;gap:16px;justify-content:space-between;margin:28px 0;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
@@ -120,6 +122,38 @@ button{font:inherit}
 .related .grid{grid-template-columns:repeat(2,1fr)}
 .back{display:inline-block;margin-top:32px;font-weight:800;color:var(--accent)}
 .notice{margin:18px 0 0;padding:14px 16px;border-left:3px solid var(--accent);background:var(--soft);color:var(--muted);font-size:.86rem;line-height:1.6}
+/* ── 제휴 할인 배너 (여행·쇼핑·리빙) ── */
+.art-wrap{max-width:var(--max);margin:0 auto;padding:22px 20px 72px;display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"main side" "rest side";gap:0 36px;align-items:start}
+.art-wrap .art{padding:0;max-width:none;margin:0}
+.art-main{grid-area:main;min-width:0}
+.art-rest{grid-area:rest;min-width:0}
+.art-side{grid-area:side;align-self:start;position:sticky;top:96px;min-width:0}
+.cat-wrap{max-width:var(--max);margin:0 auto;padding:6px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 36px;align-items:start}
+.cat-main{min-width:0}
+.cat-side{align-self:start;position:sticky;top:96px;min-width:0}
+.bn-head{font-size:.8rem;font-weight:900;letter-spacing:.01em;color:var(--muted);margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.bn-list{display:grid;gap:12px}
+.bn{--bn:var(--accent);display:flex;flex-direction:column;gap:5px;position:relative;overflow:hidden;padding:15px 16px 14px 19px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+.bn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--bn)}
+.bn:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(24,24,27,.05),0 18px 34px -16px rgba(24,24,27,.28)}
+.bn-tag{font-size:.67rem;font-weight:900;letter-spacing:.06em;color:var(--bn)}
+.bn-title{font-size:.97rem;font-weight:800;line-height:1.4;letter-spacing:-.01em;color:var(--ink)}
+.bn-desc{font-size:.78rem;line-height:1.55;color:var(--muted)}
+.bn-btn{margin-top:5px;align-self:flex-start;font-size:.76rem;font-weight:900;color:var(--bn)}
+.bn-main{--bn:#037A3B;padding:20px 18px 18px;border:0;background:linear-gradient(140deg,#083f27 0%,#0a6b41 58%,#118a52 100%);box-shadow:0 16px 32px -20px rgba(8,63,39,.8)}
+.bn-main::before{display:none}
+.bn-main .bn-tag{color:#b9e3c8}
+.bn-main .bn-title{color:#fff;font-size:1.1rem;line-height:1.38}
+.bn-main .bn-desc{color:rgba(255,255,255,.84)}
+.bn-main .bn-btn{align-self:stretch;text-align:center;margin-top:9px;padding:9px 10px;border-radius:9px;background:rgba(255,255,255,.16);color:#fff}
+.bn-tone-mrt{--bn:#0f768f;background:linear-gradient(180deg,#f0f9fb,#fff)}
+.bn-tone-agoda{--bn:#2f5fb3;background:linear-gradient(180deg,#f1f5fc,#fff)}
+.bn-tone-yeogi{--bn:#c2185b;background:linear-gradient(180deg,#fdf1f5,#fff)}
+.bn-tone-hotdeal{--bn:#b85c00;background:linear-gradient(180deg,#fdf6ec,#fff)}
+.bn-tone-coupang{--bn:#1f5fa8;background:linear-gradient(180deg,#f1f6fc,#fff)}
+.bn-tone-gmarket{--bn:#0d7a54;background:linear-gradient(180deg,#eff9f4,#fff)}
+.bn-tone-oliveyoung{--bn:#6d8f1f;background:linear-gradient(180deg,#f6faee,#fff)}
+.bn-note{margin:12px 2px 0;font-size:.7rem;line-height:1.6;color:var(--muted)}
 .foot{border-top:1px solid var(--line);background:var(--soft);margin-top:48px}
 .foot-in{max-width:var(--max);margin:0 auto;padding:30px 20px 40px;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:26px;font-size:.85rem;color:var(--muted);line-height:1.7}
 .foot b{color:var(--ink);display:block;margin-bottom:8px;font-size:.9rem}
@@ -133,6 +167,17 @@ button{font:inherit}
 .art h1{font-size:1.65rem}
 .foot-in{grid-template-columns:1fr 1fr}
 }
+@media (max-width:940px){
+.art-wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"main" "side" "rest";gap:0}
+.art-side,.cat-side{position:static;top:auto}
+.art-side{margin:20px 0 8px}
+.cat-wrap{grid-template-columns:minmax(0,1fr)}
+.cat-side{margin:24px 0 8px}
+}
+@media (min-width:601px) and (max-width:940px){
+.bn-list{grid-template-columns:repeat(2,1fr)}
+.bn-main{grid-column:1/-1}
+}
 @media (max-width:600px){
 .grid{grid-template-columns:1fr}
 .wrap{padding:6px 16px 48px}
@@ -144,6 +189,8 @@ button{font:inherit}
 .art h1{font-size:1.5rem}
 .search{margin-left:0;width:100%}
 .search input{width:100%}
+.art-wrap{padding:18px 16px 60px}
+.cat-wrap{padding:6px 16px 48px}
 .related .grid{grid-template-columns:1fr 1fr;gap:16px 12px}
 .foot-in{grid-template-columns:1fr;gap:18px}
 }
@@ -158,13 +205,14 @@ button{font:inherit}
     <a class="brand" href="/" aria-label="인포투데이 뉴스 홈">
       <span class="mark" aria-hidden="true">인</span><span class="brand-name">인포투데이 뉴스</span>
     </a>
-    <div class="head-date" id="siteDate">2026년 12월 4일 금요일 기준 · 전체 154개 기사</div>
+    <div class="head-date" id="siteDate">2026년 12월 4일 금요일 기준 · 전체 361개 기사</div>
   </div>
   <nav class="cat-nav" aria-label="카테고리"><a href="/">전체</a><a href="/c/travel.html">여행</a><a href="/c/economy.html">경제</a><a href="/c/living.html" aria-current="page">리빙</a><a href="/c/shopping.html">쇼핑</a><a href="/c/apptech.html">앱테크</a></nav>
 </header>
-<main class="art" id="main">
-  <nav class="crumb" aria-label="위치"><a href="/">홈</a><span>›</span><a href="/c/living.html">리빙</a><span>›</span><span>리트 만점자 검증 1분 전 잠적한 이유</span></nav>
-  <article>
+<main class="art-wrap" id="main">
+  <div class="art-main art">
+    <nav class="crumb" aria-label="위치"><a href="/">홈</a><span>›</span><a href="/c/living.html">리빙</a><span>›</span><span>리트 만점자 검증 1분 전 잠적한 이유</span></nav>
+    <article>
     <div><span class="chip living">리빙</span></div>
     <h1>&quot;지운 답이 앞 문제 정답?&quot; 리트 만점자 이진우 검증 1분 전 잠적</h1>
     <div class="byline">
@@ -172,19 +220,26 @@ button{font:inherit}
       <span>·</span><span>인포투데이 뉴스</span>
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/nj9415-52.jpg" alt="&quot;지운 답이 앞 문제 정답?&quot; 리트 만점자 이진우 검증 1분 전 잠적" width="743" height="418" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
-    <div class="body"><p class="lead">수능 국어를 그 자리에서 직접 풀어 보이겠다던 사람이 있어요. 금속탐지기와 입 내시경 검사까지 자청했는데, 약속한 19일 아침 8시 40분, 그는 끝내 나타나지 않았어요. 그 전날에는 고발장 두 장이 접수됐고, 경찰은 지금 그를 찾고 있어요.</p><p>왜 공개검증 날 그는 모습을 감췄을까요. 고발 두 건에 담긴 혐의도 함께 짚어볼게요. [ 목차 한눈에 보기] 1. 공개검증 중단된 8시 39분 2. 고발 두 건과 경찰 배당 절차 3. 의혹의 출발이 된 답안 흔적 4.</p><p>수능 생명과학 과외 제보 논란 5. 실종 신고와 경찰 수색 상황 6. 확인된 사실과 아직 아닌 것 항목 내용 사건 리트 만점자 의혹 공개검증 11월 19일 무산 고발 11월 18일 두 건 수사 서울경찰청 광역수사단 현재 연락 두절 수색 중 공개검증 중단된 8시 39분 어제까지 이씨는 강사와 취재진이 보는 앞에서 수능 국어 문제를 풀고 채점까지 하겠다고 했어요.</p><p>금속탐지기 검사에 귀와 코, 입 내시경까지 받겠다는 조건도 스스로 내걸었거든요. 그 약속이 지켜지지 않은 셈이에요. 검증 장소는 강남의 한 스튜디오였고, 시작 시각은 1교시에 맞춘 오전 8시 40분이었어요. 그런데 그 시각까지 이씨는 나타나지 않았어요.</p><p>주최 측은 1분 전인 8시 39분에 검증 중단을 알렸고, 생중계에는 수십만 명이 몰렸다고 해요. 학원 관계자는 연락을 계속 취하고 있지만 휴대전화가 꺼져 있고 메시지도 확인되지 않는다고 전했어요. 그의 신변을 확인해 달라는 말도 함께 남겼고요.</p><p>고발 두 건과 경찰 배당 절차 고발은 하루 전인 18일에 두 갈래로 들어왔어요. 법무법인 민의 방민우 변호사는 관악경찰서에 공무집행방해와 업무방해, 문서위조 혐의로 고발했어요. 법률사무소 이유의 박은선 변호사는 서울경찰청에 위계에 의한 공무집행방해와 사기 혐의를 더했고요.</p><p>경찰은 두 사건을 몇 시간 만에 서울청 광역수사단으로 넘겼고, 금융범죄수사 3계가 맡았어요. 사안이 무겁다고 보고 신속하고 엄정하게 수사하겠다는 입장도 밝혔어요. 고발장에는 리트뿐 아니라 지난해 수능 이력도 함께 살펴봐 달라는 요청이 담겼고요.</p><p>의혹의 출발이 된 답안 흔적 출발은 지난 7월에 치른 리트였어요. 언어이해와 추리논증 70문항을 모두 맞혔는데, 2008년 시험 도입 이후 처음 나온 만점이었어요. 세무사 시험 수석의 AI 부정행위가 알려진 뒤로는 이 만점에도 의심이 붙었어요.</p><p>이씨가 공개한 시험지에서 처음 표시했다가 지운 답이 바로 앞 문항의 정답과 같다는 지적이 나왔거든요. 계산 문제가 없는데 숫자가 적혀 있다는 점, 성적 증명서의 이름과 개명 시점이 맞지 않는다는 점도 근거로 거론됐어요. 이씨는 후반에 집중력이 떨어져 생긴 실수라며 부정행위는 없었다고 해명했어요.</p><p>수능 생명과학 과외 제보 논란 의혹은 지난해 수능으로도 번졌어요. 이씨는 2018학년도 수능 국어에서 7등급이었는데, 지난해 수능에서는 생명과학Ⅱ 한 문제만 틀렸어요. 수능 사흘 전 생명과학 과외를 구했다는 글이 고려대 커뮤니티에 올라오면서 논란이 커졌어요.</p><p>과외를 해준 사람은 그가 DNA 구조와 염기서열을 거의 모르는 상태였다고 했고요. 그림을 글로 바꿔 달라는 요구도 했다는데, AI에 문제를 넣으려던 준비가 아니냐는 의심이 여기서 커졌어요. 다만 그 사람이 이씨라고 단정할 근거는 아직 확인되지 않았다는 점도 함께 봐야 해요.</p><p>실종 신고와 경찰 수색 상황 이씨와 연락이 끊긴 건 어제 오후부터예요. 오늘 오전에는 신변이 걱정된다는 신고가 들어왔고, 관악경찰서 등에 실종 신고가 접수됐어요. 경찰이 자택을 확인했지만 그는 없었고, 짐을 싸서 집을 나갔다는 이야기도 전해졌어요.</p><p>경찰은 그가 광진구로 이동한 것으로 보고 수색에 들어갔어요. 오전 11시 무렵 보도에는 광진 일대 수색을 마치고 송파 쪽을 쫓고 있다는 속보가 올라왔어요. 지금도 소재는 확인되지 않았어요. 확인된 사실과 아직 아닌 것 지금까지 확인된 건 의혹과 고발, 수사 착수까지예요.</p><p>부정행위가 있었다고 확인된 건 아니고, 이씨는 줄곧 부인해 왔어요. 서울시교육청은 영훈고에 있는 지난해 수능 시험지를 보존하라고 학교에 요청했어요. 입시업체 시대인재는 그와 맺은 계약을 해지했고, 책 구매자를 모아 손해배상 소송을 준비하는 움직임도 나와요.</p><p>결론은 수사가 가릴 문제예요. 오늘 밤까지 새 발표가 나오면 다시 정리해 드릴게요. 수사 결과가 나오면 이 글에도 다시 적어 둘게요. [확인 일자: 2026년 11월 19일 / 출처: 경찰청·서울시교육청 발표(보도) 기준]</p></div>
+    <div class="body"><h2>수능 국어를 그 자리에서 직접</h2><p class="lead">풀어 보이겠다던 사람이 있어요. 금속탐지기와 입 내시경 검사까지 자청했는데, 약속한 19일 아침 8시 40분, 그는 끝내 나타나지 않았어요.</p><p>그 전날에는 고발장 두 장이 접수됐고, 경찰은 지금 그를 찾고 있어요. 왜 공개검증 날 그는 모습을 감췄을까요.</p><p>고발 두 건에 담긴 혐의도 함께 짚어볼게요. [ 목차 한눈에 보기]</p><h2>공개검증 중단된 8시 39분</h2><h2>고발 두 건과 경찰 배당 절차</h2><h2>의혹의 출발이 된 답안 흔적</h2><h2>수능 생명과학 과외 제보 논란</h2><h2>실종 신고와 경찰 수색 상황</h2><h2>확인된 사실과 아직 아닌 것</h2><p>공개검증 중단된 8시 39분 어제까지 이씨는 강사와 취재진이 보는 앞에서 수능 국어 문제를 풀고 채점까지 하겠다고 했어요.</p><p>금속탐지기 검사에 귀와 코, 입 내시경까지 받겠다는 조건도 스스로 내걸었거든요. 그 약속이 지켜지지 않은 셈이에요.</p><p>검증 장소는 강남의 한 스튜디오였고, 시작 시각은 1교시에 맞춘 오전 8시 40분이었어요.</p><p>그런데 그 시각까지 이씨는 나타나지 않았어요. 주최 측은 1분 전인 8시 39분에 검증 중단을 알렸고, 생중계에는 수십만 명이 몰렸다고 해요.</p><p>학원 관계자는 연락을 계속 취하고 있지만 휴대전화가 꺼져 있고 메시지도 확인되지 않는다고 전했어요.</p><p>그의 신변을 확인해 달라는 말도 함께 남겼고요. 고발 두 건과 경찰 배당 절차 고발은 하루 전인 18일에 두 갈래로 들어왔어요.</p><p>법무법인 민의 방민우 변호사는 관악경찰서에 공무집행방해와 업무방해, 문서위조 혐의로 고발했어요.</p></div>
     <div class="keywords" aria-label="키워드"><span>리트만점자</span><span>리트만점자고발</span><span>리트공개검증무산</span><span>이진우</span><span>리트부정행위의혹</span><span>AI부정행위</span><span>수능부정행위</span><span>서울청광역수사단</span></div>
     <div class="src">
-      <p>이 기사는 공개된 원출처의 정보를 요약해 정리했습니다. 전체 내용과 세부 조건은 아래 원문에서 확인하세요.</p>
-      <a class="cta" href="https://blog.naver.com/nj9415/224483235316" target="_blank" rel="sponsored nofollow noopener">원문 전체 내용 보기 →</a>
+      <p><strong>자세한 사진·상세 후기·최저가 확인은 네이버 블로그 원문에서 이어집니다.</strong></p>
+      <a class="cta" href="https://blog.naver.com/nj9415/224483235316" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
+      <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
     </div>
+  </article>
+  </div>
+  <aside class="art-side" aria-label="제휴 할인 배너">
+    <p class="bn-head">쇼핑·리빙 특가 혜택</p><div class="bn-list"><a class="bn bn-main" href="https://hotdeal-today.github.io/hotdeal/" target="_blank" rel="sponsored nofollow noopener"><span class="bn-tag">오늘의 특가</span><span class="bn-title">오늘의 최저가 모음</span><span class="bn-desc">매일 새로 올라오는 핫딜·최저가를 한눈에</span><span class="bn-btn">최저가 보기 →</span></a><a class="bn bn-tone-coupang" href="https://link.coupang.com/re/AFFSDP?lptag=AF7540170" target="_blank" rel="sponsored nofollow noopener"><span class="bn-tag">로켓배송</span><span class="bn-title">쿠팡 오늘의 특가·로켓배송</span><span class="bn-desc">로켓배송 상품 오늘의 특가</span><span class="bn-btn">특가 확인하기 →</span></a><a class="bn bn-tone-gmarket" href="https://link.gmarket.co.kr/gate/curator/AMlU9ST" target="_blank" rel="sponsored nofollow noopener"><span class="bn-tag">G마켓</span><span class="bn-title">G마켓 오늘의 인기 특가</span><span class="bn-desc">오늘 인기 상품과 할인 특가</span><span class="bn-btn">특가 보기 →</span></a><a class="bn bn-tone-oliveyoung" href="https://oy.run/w50TQKDnqJhVaz" target="_blank" rel="sponsored nofollow noopener"><span class="bn-tag">올리브영</span><span class="bn-title">올리브영 올영세일·인기 베스트</span><span class="bn-desc">올영세일 인기 상품과 베스트 모음</span><span class="bn-btn">인기 상품 보기 →</span></a></div><p class="bn-note">이 포스팅은 쿠팡 파트너스 및 제휴 프로그램 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </aside>
+  <div class="art-rest art">
     <nav class="pn" aria-label="이전·다음 기사"><a class="prev" href="/p/nj9415-51.html">← 수능 효력 정지 신청, 오늘 시험은 어떻게 됐을까?</a><a class="next" href="/p/nj9415-55.html">코스트코 생크림 두유, 아침 공복에 마셔본 결과 →</a></nav>
     <section class="related">
       <h2>같은 리빙 기사 더 보기</h2>
-      <div class="grid"><a class="card" href="/p/rkwhr83-224502640703.html" aria-label="따수미 침대 난방 방한 텐트 싱글 설치방법 세탁 보온효과 외풍차단 보일러 난방비 10만원 아꼈어요"><span class="card-img"><img src="/assets/img/rkwhr83-224502640703.jpg" alt="따수미 침대 난방 방한 텐트 싱글 설치방법 세탁 보온효과 외풍차단 보일러 난방비 10만원 아꼈어요" width="515" height="290" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-12-03">2026년 12월 3일</time></span><span class="card-title">따수미 침대 난방 방한 텐트 싱글 설치방법 세탁 보온효과 외풍차단 보일러 난방비 10만원 아꼈어요</span><span class="card-excerpt">겨울만 되면 밤에 침대에 누웠을 때 이불 속은 따뜻한데 얼굴이나 어깨 쪽으로 찬 공기가 느껴져서 은근히 불편했어요. 보일러를 계속 틀어놓기도 부담스럽고 전기장판만으로는…</span></a><a class="card" href="/p/nj9415-224492840194.html" aria-label="재혼황후 시즌2 나오나? 나비에 재혼부터 라스타 아기까지, 결말이 남긴 소름 돋는 복선"><span class="card-img"><img src="/assets/img/nj9415-224492840194.jpg" alt="재혼황후 시즌2 나오나? 나비에 재혼부터 라스타 아기까지, 결말이 남긴 소름 돋는 복선" width="399" height="208" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-11-26">2026년 11월 26일</time></span><span class="card-title">재혼황후 시즌2 나오나? 나비에 재혼부터 라스타 아기까지, 결말이 남긴 소름 돋는 복선</span><span class="card-excerpt">**이렇게 끝난다고? 재혼황후 시즌2, 진짜 나오는 걸까?** 와, 마지막까지 보고 나니 아쉬움이 너무 크다. 나비에와 하인리는 드디어 재혼에 성공했는데, 정작 궁금했던…</span></a><a class="card" href="/p/nj9415-224492807368.html" aria-label="디즈니 신작 &#x27;헥스 마녀왕국&#x27; 쿠키 영상 반전 결과! 리센느 OST부터 극장별 특전까지 총정리"><span class="card-img"><img src="/assets/img/nj9415-224492807368.jpg" alt="디즈니 신작 &#x27;헥스 마녀왕국&#x27; 쿠키 영상 반전 결과! 리센느 OST부터 극장별 특전까지 총정리" width="743" height="418" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-11-26">2026년 11월 26일</time></span><span class="card-title">디즈니 신작 &#x27;헥스 마녀왕국&#x27; 쿠키 영상 반전 결과! 리센느 OST부터 극장별 특전까지 총정리</span><span class="card-excerpt">**꿈을 이루고 싶은 사람이라면, 이 영화의 마지막 장면까지 놓치지 마세요.** 디즈니가 새로운 마법의 세계로 관객을 초대합니다. 11월 25일 극장 개봉한 애니메이션…</span></a><a class="card" href="/p/nj9415-16.html" aria-label="2026 수험생 수험표 할인 어디까지? 놓치면 아까운 혜택 모음(식당 미용실 영화 놀이공원 등)"><span class="card-img"><img src="/assets/img/nj9415-16.jpg" alt="2026 수험생 수험표 할인 어디까지? 놓치면 아까운 혜택 모음(식당 미용실 영화 놀이공원 등)" width="743" height="418" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-11-20">2026년 11월 20일</time></span><span class="card-title">수험표 할인, 놓치면 아까운 혜택은?</span><span class="card-excerpt">수능 끝나고 가방에 수험표를 그대로 넣어두고 오신 분들 많으시죠. 그 종이 한 장이 오늘부터 연말까지 몇만 원씩 아껴주는 할인권이거든요. 에버랜드 종일권은 정가가 5만…</span></a></div>
+      <div class="grid"><a class="card" href="/p/rkwhr83-224498674792.html" aria-label="군자역 미용실 추천 위든헤어 군자점! 자연스러운 볼륨과 컬 살린 볼륨매직세팅 c컬 후기"><span class="card-img"><img src="/assets/img/rkwhr83-224498674792.jpg" alt="군자역 미용실 추천 위든헤어 군자점! 자연스러운 볼륨과 컬 살린 볼륨매직세팅 c컬 후기" width="743" height="418" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-11-30">2026년 11월 30일</time></span><span class="card-title">군자역 미용실 추천 위든헤어 군자점! 자연스러운 볼륨과 컬 살린 볼륨매직세팅 c컬 후기</span></a><a class="card" href="/p/nj9415-1.html" aria-label="12월 올리브영 세일 언제? 올영세일 기간·할인 혜택 제품 추천 총정리"><span class="card-img"><img src="/assets/img/nj9415-1.jpg" alt="12월 올리브영 세일 언제? 올영세일 기간·할인 혜택 제품 추천 총정리" width="489" height="275" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-11-26">2026년 11월 26일</time></span><span class="card-title">12월 올리브영 세일, 언제부터인지 모르면 놓친다?</span></a><a class="card" href="/p/nj9415-224492840194.html" aria-label="재혼황후 시즌2 나오나? 나비에 재혼부터 라스타 아기까지, 결말이 남긴 소름 돋는 복선"><span class="card-img"><img src="/assets/img/nj9415-224492840194.jpg" alt="재혼황후 시즌2 나오나? 나비에 재혼부터 라스타 아기까지, 결말이 남긴 소름 돋는 복선" width="399" height="208" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-11-26">2026년 11월 26일</time></span><span class="card-title">재혼황후 시즌2 나오나? 나비에 재혼부터 라스타 아기까지, 결말이 남긴 소름 돋는 복선</span></a><a class="card" href="/p/nj9415-224492807368.html" aria-label="디즈니 신작 &#x27;헥스 마녀왕국&#x27; 쿠키 영상 반전 결과! 리센느 OST부터 극장별 특전까지 총정리"><span class="card-img"><img src="/assets/img/nj9415-224492807368.jpg" alt="디즈니 신작 &#x27;헥스 마녀왕국&#x27; 쿠키 영상 반전 결과! 리센느 OST부터 극장별 특전까지 총정리" width="743" height="418" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip living">리빙</span><time datetime="2026-11-26">2026년 11월 26일</time></span><span class="card-title">디즈니 신작 &#x27;헥스 마녀왕국&#x27; 쿠키 영상 반전 결과! 리센느 OST부터 극장별 특전까지 총정리</span></a></div>
     </section>
     <a class="back" href="/c/living.html">← 리빙 기사 목록으로</a>
-  </article>
+  </div>
 </main>
 <footer class="foot">
   <div class="foot-in">
