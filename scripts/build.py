@@ -153,6 +153,16 @@ def group_lines(lines: list[str], target: int = 170) -> list[str]:
 
 
 BODY_DROP = re.compile(r"^(#|함께 보면 좋은 정보|이웃추가|서로이웃|블로그 구독|카테고리 이동|TOP$)")
+EMOJI_RE = re.compile(
+    "[\U0001F000-\U0001FAFF\U00002600-\U000027BF\U0000FE00-\U0000FE0F\U0000200D\U00002B00-\U00002BFF\U0001F1E6-\U0001F1FF]"
+)
+
+
+def clean_body_line(line: str) -> str:
+    line = EMOJI_RE.sub(" ", line)
+    line = line.replace("**", "")
+    line = re.sub(r"\s+", " ", line).strip(" ·-—")
+    return line.strip()
 
 
 def load_body(post: dict) -> list[str]:
@@ -160,8 +170,10 @@ def load_body(post: dict) -> list[str]:
     if path.exists():
         lines = []
         for ln in path.read_text(encoding="utf-8").split("\n"):
-            ln = ln.strip()
+            ln = clean_body_line(ln.strip())
             if not ln or BODY_DROP.match(ln):
+                continue
+            if not re.search(r"[0-9A-Za-z가-힣]", ln):
                 continue
             lines.append(ln)
         if len(" ".join(lines)) >= 120:
