@@ -44,6 +44,7 @@ CACHE_DIR = ROOT / "scripts" / "cache"
 MANUAL_DIR = ROOT / "scripts" / "manual"
 
 KST = timezone(timedelta(hours=9))
+GA4_ID = "G-9CWKR9TG7Y"  # Google Analytics 4 측정 ID (news.infotoday.kr)
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/122.0 Safari/537.36"
@@ -1257,6 +1258,13 @@ def head_common(cfg: dict) -> str:
     return f"""<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', '{GA4_ID}');
+</script>
 <meta name="google-adsense-account" content="ca-pub-7295173736023787">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7295173736023787" crossorigin="anonymous"></script>
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
