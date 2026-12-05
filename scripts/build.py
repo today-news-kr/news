@@ -1589,6 +1589,7 @@ def render_index(cfg: dict, posts: list[dict], data: dict) -> str:
 <meta name="google-site-verification" content="QtCvHRPXfFgyxX53BQdsd1VMV3Bu4bo9ydkTQIzLcr0" />
 <meta name="msvalidate.01" content="054EEC145C3F7C52D435449BDCA0F804" />
 <meta name="naver-site-verification" content="151b4576d490e9cd1ada437130e15da47cc1e1a5" />
+<meta name="naver-site-verification" content="e3321626f884fc6e30553931523da8d227be9ba0" />
 <link rel="canonical" href="{base}/">
 <meta property="og:site_name" content="{esc(site['name'])}">
 <meta property="og:type" content="website">
