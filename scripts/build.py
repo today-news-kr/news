@@ -7,6 +7,11 @@
   3. 기사 썸네일을 assets/img/ 로 내려받아 서빙한다(핫링크 차단 · 엑박 방지).
   4. data.json / index.html / p/{id}.html / c/{slug}.html / sitemap.xml / 404.html 을 다시 만든다.
 
+문체
+  이 사이트는 블로그가 아니라 뉴스다. 요약·본문·제목은 단정한 `~입니다 / ~습니다`체로만 쓰고,
+  `~요`체·친근한 구어체·AI 상투어는 쓰지 않는다. 규칙은 scripts/STYLE.md 에 있고,
+  수집·가공 단계에서 scripts/news_style.py 가 자동으로 적용한다(매일 갱신분 포함).
+
 영구 보존 파일(CNAME, ads.txt, robots.txt)은 읽기만 하고 내용이 다르면 빌드를 중단한다.
 
 사용법
