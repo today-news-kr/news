@@ -616,6 +616,15 @@ def finish_sentence(text: str) -> str:
     return t
 
 
+SENT_TAIL = re.compile(r"(?:다|요|까|죠|네|냐|니|함|음)[.!?…]?$|[.?!…]$")
+
+
+def ends_sentence(text: str) -> bool:
+    """문장이 끝난 줄인지(마침표·서술 어미로 끝나는지)."""
+    t = (text or "").strip()
+    return bool(SENT_TAIL.search(t))
+
+
 def rewrite_title(title: str) -> str:
     """기사 제목을 신문 표제 문체로 다듬는다(`!`·`~` 제거, 요체 → `~한다`)."""
     t = (title or "").strip()

@@ -436,8 +436,19 @@ def load_body(post: dict) -> list[str]:
         lines = drop_table_runs(strip_widgets(lines))
         if len(" ".join(lines)) >= 120:
             # 블로그 원문의 ~요체·구어체를 뉴스 기사체로 바꾼 문장만 남긴다.
-            lines = [y for y in (news_style.finish_sentence(news_style.rewrite(ln)) for ln in lines) if y]
-            return lines
+            # 줄 단위로 문체를 바꾸고, 상투어 문장을 걷어낸 자리에 남은 문장 조각도 함께 지운다.
+            out: list[str] = []
+            for ln in lines:
+                conv = news_style.finish_sentence(news_style.rewrite(ln))
+                if not conv:
+                    # 버려진 줄 앞에 문장이 끝나지 않은 조각이 있으면 그 조각도 버린다.
+                    if out and not news_style.ends_sentence(out[-1]):
+                        out.pop()
+                    continue
+                out.append(conv)
+            while out and not news_style.ends_sentence(out[-1]):
+                out.pop()
+            return out
     return []
 
 
