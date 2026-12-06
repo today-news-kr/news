@@ -500,7 +500,11 @@ def merge_fragment_headings(blocks: list[tuple[str, str]]) -> list[tuple[str, st
     while i < len(blocks):
         kind, text = blocks[i]
         if kind == "h2" and i + 1 < len(blocks) and blocks[i + 1][0] == "p":
-            if text.endswith((",", "·", "및")) or (len(text) <= 32 and FRAGMENT_HEAD.search(text)):
+            if (
+                text.endswith((",", "·", "및"))
+                or re.search(r"(이나|또는|,)", text)
+                or (len(text) <= 32 and FRAGMENT_HEAD.search(text))
+            ):
                 out.append(("p", (text.rstrip(",· ") + " " + blocks[i + 1][1]).strip()))
                 i += 2
                 continue
