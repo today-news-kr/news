@@ -15,6 +15,8 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://news.infotoday.kr"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import news_style  # 문체 점검용
 ADS = "ca-pub-7295173736023787"
 
 errors: list[str] = []
@@ -60,7 +62,7 @@ def main() -> int:
         if not path.exists():
             continue
         page = read(path)
-        expected_title = html.escape(f"{p['title']} | 인포투데이 뉴스", quote=True)
+        expected_title = html.escape(f"{news_style.rewrite_title(p['title'])} | 인포투데이 뉴스", quote=True)
         need(f"<title>{expected_title}</title>" in page, f"{path.name}: title 불일치")
         for tag in (
             '<meta name="description" content="',
@@ -123,7 +125,40 @@ def main() -> int:
             except json.JSONDecodeError as exc:
                 errors.append(f"{path.name}: JSON-LD 파싱 실패 ({exc})")
 
-    # 7) 이미지 없이 남은 기사 비율
+    # 7) 문체(뉴스 기사 전용 ~입니다/~습니다체) 점검
+    #    인용문(따옴표 안)은 원문 말투를 그대로 두므로 검사에서 뺀다.
+    QUOTE = re.compile(r"[\"“‘\u2018\u201c](.*?)[\"”’\u2019\u201d]")
+    YO = re.compile(r"(?<![가-힣])([가-힣]{2,10}(?:해요|어요|아요|예요|이에요|드려요|하세요|보세요|세요|죠|네요|군요|거든요|더라고요|잖아요))(?=[.!?…]?\s|$)")
+    BROKEN = re.compile(r"(?:합니니다|됩니니다|습니니다|습니다다|입니다다|[가-힣]엡니다|[가-힣]곱니다|니다다)")
+    NOUN_OK = ("주요", "필요", "전기요", "담요", "마요", "가정요", "수요", "금요", "토요", "월요", "화요", "목요", "일요")
+    yo_hits: list[str] = []
+    broken_hits: list[str] = []
+    for path in (ROOT / "p").glob("*.html"):
+        page = read(path)
+        m = re.search(r'<div class="body">(.*?)</div>\s*<div class="src">', page, re.S)
+        if not m:
+            continue
+        body = html.unescape(re.sub(r"<[^>]+>", " ", m.group(1)))
+        body = QUOTE.sub(" ", body)
+        for hit in YO.finditer(body):
+            word = hit.group(1)
+            if any(word.endswith(n) for n in NOUN_OK):
+                continue
+            yo_hits.append(f"{path.name}: {word}")
+        for hit in BROKEN.finditer(body):
+            broken_hits.append(f"{path.name}: {hit.group(0)}")
+    need(not broken_hits, f"깨진 활용 {len(broken_hits)}건: {broken_hits[:5]}")
+    # 개별 인용·특수 표기가 몇 건 남는 것은 경고로 두고, 문체가 다시 무너지는 수준이면 실패시킨다.
+    if yo_hits:
+        warnings.append(f"본문에 ~요체가 남아 있습니다 {len(yo_hits)}건(인용·고유명사 확인): {yo_hits[:5]}")
+    need(len(yo_hits) <= 5, f"본문에 ~요체가 {len(yo_hits)}건 남아 문체 교정이 무너졌습니다: {yo_hits[:8]}")
+    for path in [ROOT / "index.html", *(ROOT / "c").glob("*.html")]:
+        page = read(path)
+        for bad in ("ㅋㅋ", "ㅎㅎ", "!!", "습니니다", "엡니다"):
+            if bad in page:
+                errors.append(f"{path.name}: 금지 표현 '{bad}'")
+
+    # 8) 이미지 없이 남은 기사 비율
     noimg = [p["id"] for p in posts if not p.get("img")]
     if noimg:
         warnings.append(f"썸네일 없는 기사 {len(noimg)}건(대체 이미지 사용): {noimg[:5]}")

@@ -34,6 +34,9 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import news_style  # 기사 문체 교정(~요체 → ~입니다/~습니다체, AI 상투어 제거)
+
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "scripts" / "config.json"
 DATA_PATH = ROOT / "data.json"
@@ -73,11 +76,11 @@ CATEGORY_INTRO = {
 # 기사 본문 시작 직전에 넣는 카테고리별 뉴스 큐레이션 한 줄.
 # 뉴스 기사에서 1인칭 후기·정보 글로 넘어가는 지점을 부드럽게 잇는다.
 CURATION_LEADS = {
-    "여행": "가장 인기 있는 여행지의 생생한 리얼 후기와 핵심 일정을 정리해 소개합니다.",
-    "쇼핑": "실제 구매·사용 기준에서 꼼꼼히 따져본 인기 제품 핵심 리뷰를 소개합니다.",
-    "경제": "꼭 알아둬야 할 생활 금융·경제 이슈와 실전 포인트를 정리해 소개합니다.",
-    "리빙": "일상에 바로 적용할 수 있는 실용적인 생활 정보와 꿀팁을 소개합니다.",
-    "앱테크": "오늘 바로 참여해 혜택을 챙길 수 있는 핵심 리워드·시세 정보를 소개합니다.",
+    "여행": "인기 여행지의 방문 일정과 숙소·교통·비용 정보를 정리했습니다.",
+    "쇼핑": "실제 구매·사용 기준에서 제품의 가격과 성능을 비교했습니다.",
+    "경제": "생활 금융·경제 이슈와 실전 확인 사항을 정리했습니다.",
+    "리빙": "일상에 적용할 수 있는 생활 정보를 전했습니다.",
+    "앱테크": "당일 참여할 수 있는 리워드·시세 정보를 정리했습니다.",
 }
 
 
@@ -432,6 +435,8 @@ def load_body(post: dict) -> list[str]:
             lines.append(ln)
         lines = drop_table_runs(strip_widgets(lines))
         if len(" ".join(lines)) >= 120:
+            # 블로그 원문의 ~요체·구어체를 뉴스 기사체로 바꾼 문장만 남긴다.
+            lines = [y for y in (news_style.finish_sentence(news_style.rewrite(ln)) for ln in lines) if y]
             return lines
     return []
 
@@ -439,7 +444,12 @@ def load_body(post: dict) -> list[str]:
 def short_title(post: dict, cfg: dict) -> str:
     """목록 카드에 쓰는 제목. 지금까지 만들어 둔 홈판 제목(HOME_TITLES)을 우선 사용한다."""
     mapped = cfg.get("home_titles", {}).get(post["title"])
-    return (mapped or post["title"]).strip()
+    return news_style.rewrite_title((mapped or post["title"]).strip())
+
+
+def display_title(post: dict) -> str:
+    """기사 페이지 h1·메타에 쓰는 제목(홈판 제목이 아니라 원제목을 신문 표제체로)."""
+    return news_style.rewrite_title((post.get("title") or "").strip())
 
 
 def _title_key(text: str) -> str:
@@ -464,6 +474,28 @@ def _strip_title_prefix(text: str, title: str) -> str | None:
     if len(norm) < len(key) or "".join(norm[: len(key)]) != key:
         return None
     return text[pos[len(key) - 1] + 1 :]
+
+
+FRAGMENT_HEAD = re.compile(
+    r"(?:으로|로서|로써|에서|에게|부터|까지|에는|으로는|에서는|이라고|라고|은|는|이|가|을|를|와|과|도|만|처럼|보다|"
+    r"면서|며|고|면|려면|려고|지만|는데|은데|어서|아서|해서|하니|내어|보니|다가|거나|도록|수|줄|지|게|건|걸|데)$"
+)
+
+
+def merge_fragment_headings(blocks: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """줄바꿈 때문에 문장 앞머리가 소제목으로 잘린 경우 다음 문단과 다시 붙인다."""
+    out: list[tuple[str, str]] = []
+    i = 0
+    while i < len(blocks):
+        kind, text = blocks[i]
+        if kind == "h2" and i + 1 < len(blocks) and blocks[i + 1][0] == "p":
+            if text.endswith((",", "·", "및")) or (len(text) <= 32 and FRAGMENT_HEAD.search(text)):
+                out.append(("p", (text.rstrip(",· ") + " " + blocks[i + 1][1]).strip()))
+                i += 2
+                continue
+        out.append((kind, text))
+        i += 1
+    return out
 
 
 def dedupe_first_block(blocks: list[tuple[str, str]], title: str) -> list[tuple[str, str]]:
@@ -1056,7 +1088,8 @@ def ensure_image(post: dict, allow_network: bool = True) -> None:
 def normalize_post(post: dict, cfg: dict) -> dict:
     post = dict(post)
     post["title"] = clean_text(post.get("title") or "")
-    post["excerpt"] = clean_text(post.get("excerpt") or "")
+    # 요약문도 기사 문체로 교정한다(메타 설명·검색 목록에 그대로 노출되는 글).
+    post["excerpt"] = news_style.rewrite(clean_text(post.get("excerpt") or ""))
     post["url"] = canonical_url(post.get("url") or "")
     if not post.get("date"):
         post["date"] = datetime.fromtimestamp(int(post.get("ts") or 0), KST).strftime("%Y-%m-%d")
@@ -1230,7 +1263,7 @@ def banners_inner(cfg: dict, cat: str) -> str:
 
 def img_tag(post: dict, cls: str = "", eager: bool = False) -> str:
     src = post.get("img") or "/assets/img/fallback.svg"
-    alt = esc(post["title"])
+    alt = esc(display_title(post))
     loading = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
     dims = ""
     if post.get("imgW") and post.get("imgH"):
@@ -1246,7 +1279,7 @@ def card_html(post: dict, cfg: dict, eager: bool = False, extra: bool = False) -
     title = short_title(post, cfg)
     classes = "card" + (" extra" if extra else "")
     return (
-        f'<a class="{classes}" href="/p/{esc(post["id"])}.html" aria-label="{esc(post["title"])}">'
+        f'<a class="{classes}" href="/p/{esc(post["id"])}.html" aria-label="{esc(short_title(post, cfg))}">'
         f'<span class="card-img">{img_tag(post, eager=eager)}</span>'
         f'<span class="card-meta">{chip(post["cat"], cfg)}<time datetime="{esc(post["date"])}">{esc(fmt_date_ko(post["date"]))}</time></span>'
         f'<span class="card-title">{esc(title)}</span>'
@@ -1662,7 +1695,7 @@ def render_index(cfg: dict, posts: list[dict], data: dict) -> str:
       var needle=q.toLowerCase();
       var list=all.filter(function(p){{return !p.dup && (p.title+' '+p.excerpt).toLowerCase().indexOf(needle)>=0;}});
       if(hero) hero.hidden=true;
-      feed.innerHTML=list.length?list.map(card).join(''):'<p class="empty">검색 결과가 없습니다. 다른 단어로 찾아보세요.</p>';
+      feed.innerHTML=list.length?list.map(card).join(''):'<p class="empty">검색 결과가 없습니다. 다른 검색어로 시도하시기 바랍니다.</p>';
       result.hidden=false; result.textContent='검색 결과 '+list.length.toLocaleString()+'건';
       moreBtn.hidden=true; return;
     }}
@@ -1790,15 +1823,17 @@ def render_article(cfg: dict, post: dict, posts: list[dict]) -> str:
     base = site["domain"]
     cat = post["cat"]
     url = f"{base}/p/{post['id']}.html"
-    title = f"{post['title']} | {site['name']}"
-    desc = meta_description(post.get("excerpt") or "", 150) or f"{post['title']} - {site['name']}"
+    art_title = display_title(post)
+    title = f"{art_title} | {site['name']}"
+    desc = meta_description(post.get("excerpt") or "", 150) or f"{art_title} - {site['name']}"
     image_url = base + (post.get("img") or "/assets/img/logo.png")
     body_html = ""
     body_lines = load_body(post)
     if body_lines:
         blocks, _chars = select_blocks(collapse_toc_runs(build_article_blocks(body_lines)))
+        blocks = merge_fragment_headings(blocks)
         # 제목 바로 아래에 제목과 똑같은 말이 한 번 더 나오면 지운다(상단 중복 제거).
-        blocks = dedupe_first_block(blocks, post["title"])
+        blocks = dedupe_first_block(blocks, art_title)
         first_p = True
         for kind, text in blocks:
             if kind == "h2":
@@ -1812,7 +1847,7 @@ def render_article(cfg: dict, post: dict, posts: list[dict]) -> str:
             cls = ' class="lead"' if i == 0 else ""
             body_html += f"<p{cls}>{esc(text)}</p>"
     if not body_html:
-        body_html = f'<p class="lead">{esc(post["title"])}에 대한 자세한 내용은 원문에서 확인할 수 있습니다.</p>'
+        body_html = f'<p class="lead">{esc(art_title)}에 대한 자세한 내용은 원문에서 확인할 수 있습니다.</p>'
 
     same = [p for p in posts if p["cat"] == cat and p["id"] != post["id"] and not p.get("dup")][:4]
     idx = next((i for i, p in enumerate(posts) if p["id"] == post["id"]), None)
@@ -1841,7 +1876,7 @@ def render_article(cfg: dict, post: dict, posts: list[dict]) -> str:
         {
             "@context": "https://schema.org",
             "@type": "NewsArticle",
-            "headline": post["title"][:110],
+            "headline": art_title[:110],
             "description": desc,
             "image": [image_url],
             "datePublished": iso_published(int(post["ts"])),
@@ -1874,7 +1909,7 @@ def render_article(cfg: dict, post: dict, posts: list[dict]) -> str:
 <meta property="og:site_name" content="{esc(site['name'])}">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="{esc(post['title'])}">
+<meta property="og:title" content="{esc(art_title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="{esc(image_url)}">
 <meta property="og:url" content="{url}">
@@ -1899,7 +1934,7 @@ def render_article(cfg: dict, post: dict, posts: list[dict]) -> str:
     )
     article_head = f"""<article>
     <div>{chip(cat, cfg)}</div>
-    <h1>{esc(post['title'])}</h1>
+    <h1>{esc(art_title)}</h1>
     <div class="byline">
       <time datetime="{esc(post['date'])}">{esc(fmt_date_ko(post['date']))} {esc(weekday_ko(post['date']))}</time>
       <span>·</span><span>{esc(site['publisher'])}</span>
@@ -1910,7 +1945,7 @@ def render_article(cfg: dict, post: dict, posts: list[dict]) -> str:
     <div class="src">
       <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
       <a class="cta" href="{esc(source_href)}" target="_blank" rel="sponsored nofollow noopener">{esc(source_label)}</a>
-      <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인하세요.</p>
+      <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인할 수 있습니다.</p>
     </div>
     {tag_html}
   </article>"""
@@ -1971,7 +2006,7 @@ def render_feed(cfg: dict, posts: list[dict]) -> str:
     items = []
     for p in posts[:30]:
         items.append(
-            f"<item><title>{esc(p['title'])}</title><link>{esc(base)}/p/{esc(p['id'])}.html</link>"
+            f"<item><title>{esc(short_title(p, cfg))}</title><link>{esc(base)}/p/{esc(p['id'])}.html</link>"
             f"<guid isPermaLink=\"true\">{esc(base)}/p/{esc(p['id'])}.html</guid>"
             f"<pubDate>{datetime.fromtimestamp(int(p['ts']), KST).strftime('%a, %d %b %Y %H:%M:%S +0900')}</pubDate>"
             f"<description>{esc(meta_description(p.get('excerpt') or '', 200))}</description></item>"
