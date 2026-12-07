@@ -1075,6 +1075,59 @@ def clean_photo_candidates(imgs: list[dict]) -> list[tuple[float, int, str]]:
     return out
 
 
+def looks_like_text_card(raw: bytes) -> bool:
+    """글자가 빽빽한 카드(제품 특징표·퀴즈 정답·환율표)를 걸러낸다.
+
+    흰 배경 비율이 높고, 작은 글자 조각(연결 성분)이 많은 이미지를 카드로 본다.
+    사진은 글자 조각이 적고, 간판이 큰 매장 사진은 흰 배경 비율이 낮아 걸리지 않는다.
+    Pillow만으로 동작한다(연결 성분은 직접 라벨링).
+    """
+    try:
+        from PIL import Image  # type: ignore
+
+        im = Image.open(io.BytesIO(raw)).convert("L")
+        w, h = im.size
+        W = 220
+        im = im.resize((W, max(1, round(h * W / w))))
+        px = im.load()
+        W2, H2 = im.size
+        dark = [[px[x, y] < 110 for x in range(W2)] for y in range(H2)]
+        white = sum(1 for y in range(H2) for x in range(W2) if px[x, y] > 243) / (W2 * H2)
+        if white <= 0.5:
+            return False
+        seen = [[False] * W2 for _ in range(H2)]
+        small = 0
+        for y in range(H2):
+            for x in range(W2):
+                if not dark[y][x] or seen[y][x]:
+                    continue
+                stack = [(x, y)]
+                seen[y][x] = True
+                area = 0
+                minx = maxx = x
+                miny = maxy = y
+                while stack:
+                    cx, cy = stack.pop()
+                    area += 1
+                    if cx < minx:
+                        minx = cx
+                    if cx > maxx:
+                        maxx = cx
+                    if cy < miny:
+                        miny = cy
+                    if cy > maxy:
+                        maxy = cy
+                    for nx, ny in ((cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)):
+                        if 0 <= nx < W2 and 0 <= ny < H2 and dark[ny][nx] and not seen[ny][nx]:
+                            seen[ny][nx] = True
+                            stack.append((nx, ny))
+                if 2 <= area <= 45 and (maxy - miny + 1) <= 9 and (maxx - minx + 1) <= 12:
+                    small += 1
+        return small > 40
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def category_image(post: dict) -> str:
     """쓸 만한 실사가 하나도 없을 때 쓰는 카테고리 기본 실사(scripts/manual/category_images.json)."""
     table = read_json(MANUAL_DIR / "category_images.json", {})
@@ -1118,10 +1171,12 @@ def refresh_thumbnail(post: dict, allow_network: bool = True) -> str:
         return ""
 
     imgs = post_image_meta(post["blog"], post.get("url") or "", pid, allow_network=allow_network)
-    for _score, _idx, src in clean_photo_candidates(imgs)[:3]:
+    for _score, _idx, src in clean_photo_candidates(imgs)[:4]:
         raw = _fetch_photo(src)
         if raw is None:
             continue
+        if looks_like_text_card(raw):
+            continue  # 글자가 빽빽한 스펙·정답 카드
         size = normalize_image(raw, dest)
         if not dest.exists() or dest.stat().st_size < 2000:
             continue
