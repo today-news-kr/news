@@ -1,0 +1,40 @@
+{
+ "여행": [
+  "/assets/img/cat/travel-1.jpg",
+  "/assets/img/cat/travel-2.jpg",
+  "/assets/img/cat/travel-3.jpg",
+  "/assets/img/cat/travel-4.jpg",
+  "/assets/img/cat/travel-5.jpg"
+ ],
+ "경제": [
+  "/assets/img/cat/economy-1.jpg",
+  "/assets/img/cat/economy-2.jpg",
+  "/assets/img/cat/economy-3.jpg",
+  "/assets/img/cat/economy-4.jpg",
+  "/assets/img/cat/economy-5.jpg",
+  "/assets/img/cat/economy-6.jpg"
+ ],
+ "리빙": [
+  "/assets/img/cat/living-1.jpg",
+  "/assets/img/cat/living-2.jpg",
+  "/assets/img/cat/living-3.jpg",
+  "/assets/img/cat/living-4.jpg",
+  "/assets/img/cat/living-5.jpg"
+ ],
+ "쇼핑": [
+  "/assets/img/cat/shopping-1.jpg",
+  "/assets/img/cat/shopping-2.jpg",
+  "/assets/img/cat/shopping-3.jpg",
+  "/assets/img/cat/shopping-4.jpg",
+  "/assets/img/cat/shopping-5.jpg",
+  "/assets/img/cat/shopping-6.jpg"
+ ],
+ "앱테크": [
+  "/assets/img/cat/apptech-1.jpg",
+  "/assets/img/cat/apptech-2.jpg",
+  "/assets/img/cat/apptech-3.jpg",
+  "/assets/img/cat/apptech-4.jpg",
+  "/assets/img/cat/apptech-5.jpg",
+  "/assets/img/cat/apptech-6.jpg"
+ ]
+}

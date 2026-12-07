@@ -23,11 +23,13 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import io
 import json
 import os
 import re
+import shutil
 import sys
 import time
 import urllib.error
@@ -957,71 +959,154 @@ def _fetch_photo(url: str) -> bytes | None:
     return None
 
 
-def pick_body_photo(blog: str, url: str, pid: str, allow_network: bool = True) -> bytes | None:
-    """본문 사진 중 카드에 쓸 '순수 사진' 한 장을 고른다.
+# ── 썸네일: 글자 없는 실사만 쓴다 (전 카테고리 공통) ──────────────────
+# 네이버 블로그 글은 1번째 이미지가 제목 카드(글자 박힌 카드)이고, 본문에도
+# 퀴즈 정답 카드·환율표 카드·제휴 쿠폰 배너가 섞여 있다. 카드형 글은 이미지가
+# 전부 카드라서 본문에서 쓸 만한 실사를 찾지 못하면 카테고리 기본 실사로 채운다.
+NOTICE_PATTERNS = (
+    "자세한 정보는", "자세한 내용은", "아래의 링크", "아래 링크", "링크를 확인",
+    "확인해주세요", "확인해 주세요", "포스텔", "쿠폰 받으러", "최저가로",
+    "지금 바로 확인", "예약하러 가기", "할인 쿠폰", "쿠폰팩", "제휴", "배너",
+    "이벤트 참여", "프로모션", "광고입니다", "공지사항",
+)
+# 여러 글에서 같은 크기로 반복되는 제휴·이벤트 카드의 원본 크기
+BANNER_SIZES = {
+    (1288, 1221), (1254, 1254), (503, 301),
+    (1272, 999), (926, 668), (926, 669), (1080, 1350),
+}
+# 파일 이름에 이런 말이 들어가면 카드·배너로 본다
+CARD_URL_HINTS = ("card_", "card1", "card2", "card3", "card4", "/thumb.jpg", "vevent")
 
-    - 첫 이미지(대표 카드)와 쿠폰·스티커·이벤트 안내 이미지는 후보에서 뺀다.
-    - 가로 사진(16:9에 가까울수록 좋음)을 우선하고, 글 중간(2~8번째) 사진을 먼저 본다.
-    """
-    cache = CACHE_DIR / f"{pid}.imgs.txt"
-    urls: list[str] = []
+SE_COMPONENT_RE = re.compile(r'<div class="se-component ([^"]*)"')
+SE_SRC_RE = re.compile(r'"src"\s*:\s*"([^"]+)"', re.S)
+SE_W_RE = re.compile(r'"originalWidth"\s*:\s*"(\d+)"')
+SE_H_RE = re.compile(r'"originalHeight"\s*:\s*"(\d+)"')
+SE_P_RE = re.compile(r'<p[^>]*class="se-text-paragraph[^"]*"[^>]*>(.*?)</p>', re.S)
+
+
+def post_image_meta(blog: str, url: str, pid: str, allow_network: bool = True) -> list[dict]:
+    """글 본문 이미지를 순서대로 [{src, w, h, prev}]로 돌려준다(scripts/cache/{id}.imgs.json 캐시)."""
+    cache = CACHE_DIR / f"{pid}.imgs.json"
     if cache.exists():
-        urls = [u for u in cache.read_text(encoding="utf-8").split() if u]
-    if len(urls) < 2 and allow_network and url_log_no(url or ""):
         try:
-            fetched = body_image_urls(blog, url)
-            if fetched:
-                CACHE_DIR.mkdir(parents=True, exist_ok=True)
-                write_text(cache, "\n".join(fetched) + "\n")
-                urls = fetched
-        except Exception as exc:  # noqa: BLE001
-            log(f"  ! 본문 이미지 수집 실패 {pid}: {exc}")
-    if len(urls) < 2:
-        return None
-
-    cands: list[tuple[int, str]] = []
-    for i, u in enumerate(urls):
-        if i == 0:
+            data = json.loads(cache.read_text(encoding="utf-8"))
+            if isinstance(data, list):
+                return data
+        except Exception:  # noqa: BLE001
+            pass
+    log_no = url_log_no(url or "")
+    if not allow_network or not log_no:
+        return []
+    try:
+        page = http_get(f"https://m.blog.naver.com/{blog}/{log_no}", timeout=25, retries=2)
+    except Exception as exc:  # noqa: BLE001
+        log(f"  ! 본문 이미지 수집 실패 {pid}: {exc}")
+        return []
+    text = page.decode("utf-8", errors="replace")
+    cut = text.find("se-main-container")
+    if cut > 0:
+        text = text[cut:]
+    images: list[dict] = []
+    last_text = ""
+    for part in re.split(r'(?=<div class="se-component )', text)[1:]:
+        m = SE_COMPONENT_RE.match(part)
+        first = (m.group(1).split()[0] if m else "")
+        if "se-image" in first:
+            sm = SE_SRC_RE.search(part)
+            if not sm:
+                continue
+            wm, hm = SE_W_RE.search(part), SE_H_RE.search(part)
+            images.append({
+                "src": html.unescape(sm.group(1)),
+                "w": int(wm.group(1)) if wm else 0,
+                "h": int(hm.group(1)) if hm else 0,
+                "prev": last_text,
+            })
             continue
-        if BANNER_HINTS.search(urllib.parse.unquote(u)):
+        if first in ("se-text", "se-quotation"):
+            pieces = []
+            for para in SE_P_RE.findall(part):
+                line = re.sub(r"<br\s*/?>", " ", para)
+                line = re.sub(r"<[^>]+>", "", line)
+                line = re.sub(r"\s+", " ", html.unescape(line)).strip()
+                if line:
+                    pieces.append(line)
+            joined = " ".join(pieces)
+            if joined:
+                last_text = joined[:160]
+    if images:
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        write_text(cache, json.dumps(images, ensure_ascii=False))
+    return images
+
+
+def clean_photo_candidates(imgs: list[dict]) -> list[tuple[float, int, str]]:
+    """제목 카드·쿠폰 배너·글자 카드를 걸러 낸 '실사' 후보를 점수순으로."""
+    out: list[tuple[float, int, str]] = []
+    for i, im in enumerate(imgs):
+        src = (im.get("src") or "").strip()
+        w, h = int(im.get("w") or 0), int(im.get("h") or 0)
+        if i == 0 or not src or not h:
+            continue  # 1번째는 제목 카드
+        if w < 700:
             continue
-        cands.append((i, u))
-    if not cands:
-        return None
-    order = sorted(cands, key=lambda t: (0 if 2 <= t[0] <= 8 else (1 if t[0] == 1 else 2), t[0]))
-
-    best: tuple[float, bytes] | None = None
-    for i, u in order[:10]:
-        raw = _fetch_photo(u)
-        if raw is None:
+        ar = w / h
+        if ar < 1.25 or ar > 2.4:
+            continue  # 세로(4:5)·정사각(1:1)은 카드다
+        if (w, h) in BANNER_SIZES:
             continue
-        size = probe_image(raw) or (1, 1)
-        ar = size[0] / size[1]
-        score = 3.0 - 2.0 * abs(ar - 1.55) + min(1.2, size[0] / 1000.0) + (0.6 if 2 <= i <= 8 else 0.0)
-        if best is None or score > best[0]:
-            best = (score, raw)
-    return best[1] if best else None
+        low = urllib.parse.unquote(src).lower()
+        if any(k in low for k in CARD_URL_HINTS) or BANNER_HINTS.search(low):
+            continue
+        if any(p in (im.get("prev") or "") for p in NOTICE_PATTERNS):
+            continue
+        score = 0.0
+        if 1.4 <= ar <= 1.85:
+            score += 3.0
+        elif 1.25 <= ar < 1.4 or 1.85 < ar <= 2.1:
+            score += 1.5
+        if w >= 1200:
+            score += 2.0
+        elif w >= 900:
+            score += 1.5
+        score -= min(1.5, (i - 1) * 0.15)
+        out.append((score, i, src))
+    out.sort(key=lambda t: (-t[0], t[1]))
+    return out
 
 
-def upgrade_travel_image(post: dict, allow_network: bool = True) -> bool:
-    """여행 글 썸네일을 대표 이미지(글자 박힌 카드) 대신 본문의 순수 사진으로 교체한다.
+def category_image(post: dict) -> str:
+    """쓸 만한 실사가 하나도 없을 때 쓰는 카테고리 기본 실사(scripts/manual/category_images.json)."""
+    table = read_json(MANUAL_DIR / "category_images.json", {})
+    pool = table.get(post.get("cat") or "") if isinstance(table, dict) else []
+    if not pool:
+        return ""
+    pid = post["id"]
+    pick = pool[int(hashlib.md5(pid.encode("utf-8")).hexdigest(), 16) % len(pool)]
+    src = ROOT / str(pick).lstrip("/")
+    if not src.exists():
+        return ""
+    dest = IMG_DIR / f"{pid}.jpg"
+    shutil.copyfile(src, dest)
+    post["img"] = f"/assets/img/{pid}.jpg"
+    size = probe_image(dest.read_bytes())
+    if size:
+        post["imgW"], post["imgH"] = size
+    post["imgFrom"] = "library"
+    post["imgTries"] = 0
+    return "library"
 
-    - 검수로 확정한 사진(scripts/manual/thumbs.json)이 있으면 그것을 쓴다.
-    - 이미 본문 사진으로 바꾼 글(imgFrom=body/manual)은 다시 건드리지 않는다.
-    - 쓸 만한 가로 사진이 없으면 기존 썸네일을 그대로 둔다(엑박 방지).
-    """
+
+def refresh_thumbnail(post: dict, allow_network: bool = True) -> str:
+    """썸네일을 '글자 없는 실사'로 맞춘다. 바꿨으면 body/manual/library, 그대로면 ''."""
     pid = post["id"]
     dest = IMG_DIR / f"{pid}.jpg"
-    if post.get("imgFrom") in ("body", "manual", "verified"):
-        return False
+    if post.get("imgFrom") in ("body", "manual", "verified", "library"):
+        return ""  # 이미 실사로 확정된 글은 건드리지 않는다
 
     override = thumb_overrides().get(pid)
     if override:
-        raw = _fetch_photo(str(override))
-        if raw is None and not allow_network and dest.exists() and dest.stat().st_size > 3000:
-            post["img"] = f"/assets/img/{pid}.jpg"
-            post["imgFrom"] = "manual"
-            return True
+        raw = _fetch_photo(str(override)) if allow_network else None
         if raw is not None:
             size = normalize_image(raw, dest)
             post["img"] = f"/assets/img/{pid}.jpg"
@@ -1029,22 +1114,26 @@ def upgrade_travel_image(post: dict, allow_network: bool = True) -> bool:
                 post["imgW"], post["imgH"] = size
             post["imgFrom"] = "manual"
             post["imgTries"] = 0
-            return True
+            return "manual"
+        return ""
 
-    if not allow_network:
-        return False
-    raw = pick_body_photo(post["blog"], post.get("url") or "", pid, allow_network=True)
-    if raw is None:
-        return False
-    size = normalize_image(raw, dest)
-    if not dest.exists() or dest.stat().st_size < 2000:
-        return False
-    post["img"] = f"/assets/img/{pid}.jpg"
-    if size:
-        post["imgW"], post["imgH"] = size
-    post["imgFrom"] = "body"
-    post["imgTries"] = 0
-    return True
+    imgs = post_image_meta(post["blog"], post.get("url") or "", pid, allow_network=allow_network)
+    for _score, _idx, src in clean_photo_candidates(imgs)[:3]:
+        raw = _fetch_photo(src)
+        if raw is None:
+            continue
+        size = normalize_image(raw, dest)
+        if not dest.exists() or dest.stat().st_size < 2000:
+            continue
+        post["img"] = f"/assets/img/{pid}.jpg"
+        if size:
+            post["imgW"], post["imgH"] = size
+        post["imgFrom"] = "body"
+        post["imgTries"] = 0
+        return "body"
+
+    # 본문이 전부 카드인 글(일일 퀴즈·환율표 등)은 카테고리 실사로 채운다.
+    return category_image(post)
 
 
 def ensure_image(post: dict, allow_network: bool = True) -> None:
@@ -2266,18 +2355,16 @@ def main() -> int:
                 downloaded += 1
         log(f"· 썸네일 확보: {downloaded}건 새로 저장 (전체 {sum(1 for p in posts if p.get('img'))}건)")
 
-        # 여행·쇼핑 글은 글자 박힌 대표 카드 대신 본문의 순수 사진을 썸네일로 쓴다.
+        # 전 카테고리: 글자 박힌 카드·쿠폰 배너 대신 본문 실사(없으면 카테고리 기본 실사)로 맞춘다.
         upgraded = 0
         if not args.no_travel_img:
             for p in posts:
-                if p["cat"] not in ("여행", "쇼핑"):
-                    continue
                 if args.max_travel and upgraded >= args.max_travel:
                     break
-                if upgrade_travel_image(p, allow_network=not args.offline):
+                if refresh_thumbnail(p, allow_network=not args.offline):
                     upgraded += 1
         if upgraded:
-            log(f"· 여행·쇼핑 썸네일 교체: {upgraded}건 (본문 실사진)")
+            log(f"· 썸네일 실사 교체: {upgraded}건 (본문 실사 / 카테고리 기본 실사)")
 
     dup_count = mark_duplicates(posts)
     if dup_count:
