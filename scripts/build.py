@@ -1531,7 +1531,8 @@ def head_common(cfg: dict, ads: bool = True) -> str:
 {ads_script}
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/logo.png">
-<meta name="theme-color" content="#F6F3EC">"""
+<meta name="theme-color" content="#F6F3EC">
+<link rel="alternate" type="application/rss+xml" title="{html.escape(cfg['site']['name'])}" href="{cfg['site']['domain']}/rss.xml">"""
 
 
 def jsonld(obj) -> str:
@@ -1876,7 +1877,6 @@ def render_index(cfg: dict, posts: list[dict], data: dict) -> str:
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" type="application/rss+xml" title="{esc(site['name'])}" href="{base}/feed.xml">
 {ld}"""
 
     body = f"""{site_header(cfg, '전체', True, latest, total)}
@@ -2372,10 +2372,10 @@ def render_404(cfg: dict, posts: list[dict]) -> str:
     return html_shell(cfg, head, body)
 
 
-def render_feed(cfg: dict, posts: list[dict]) -> str:
+def render_feed(cfg: dict, posts: list[dict], limit: int = 50) -> str:
     base = cfg["site"]["domain"]
     items = []
-    for p in posts[:30]:
+    for p in posts[:limit]:
         items.append(
             f"<item><title>{esc(short_title(p, cfg))}</title><link>{esc(base)}/p/{esc(p['id'])}.html</link>"
             f"<guid isPermaLink=\"true\">{esc(base)}/p/{esc(p['id'])}.html</guid>"
@@ -2688,6 +2688,8 @@ def main() -> int:
         write_text(C_DIR / f"{c['slug']}.html", render_category(cfg, c["name"], posts))
     write_text(ROOT / "sitemap.xml", render_sitemap(cfg, posts))
     write_text(ROOT / "feed.xml", render_feed(cfg, posts))
+    # 네이버 서치어드바이저·RSS 리더 등록용 표준 주소
+    write_text(ROOT / "rss.xml", render_feed(cfg, posts, limit=50))
     write_text(ROOT / "404.html", render_404(cfg, posts))
     write_text(ROOT / "privacy.html", render_policy(cfg, "privacy", posts))
     write_text(ROOT / "terms.html", render_policy(cfg, "terms", posts))
