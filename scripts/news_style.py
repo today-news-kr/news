@@ -335,6 +335,9 @@ def _convert_word(word: str, q: bool) -> str:
     if word.endswith("군요"):
         return _pred(cut(2), q)
     if word.endswith("지요"):
+        # 간접 의문(쌓였는지요·먹을지요)은 명사형 어미를 떼고 서술형으로 옮긴다.
+        if len(word) >= 4 and word[-3:-1] in ("는지", "은지", "던지", "을지"):
+            return _pred(cut(3), q)
         return _pred(cut(2), q)
     if word.endswith("죠"):
         return _pred(cut(1), q)
@@ -601,6 +604,8 @@ def rewrite(text: str, mode: str = "news") -> str:
             out.append(fixed)
     joined = " ".join(out)
     joined = re.sub(r"\s{2,}", " ", joined).strip()
+    # 명사형 어미가 남아 "쌓였는습니다"처럼 깨진 형태가 나오지 않게 한 번 더 바로잡는다.
+    joined = re.sub(r"(?<=[가-힣])는(습니[다까])", r"\1", joined)
     joined = re.sub(r"(?:^|\s)[,·]+\s*", " ", joined)
     return joined.strip()
 

@@ -97,6 +97,21 @@ def main() -> int:
     robots = read(ROOT / "robots.txt")
     need("Sitemap: https://news.infotoday.kr/sitemap.xml" in robots and "Allow: /" in robots, "robots.txt 변경됨")
 
+    # 4-1) 정책 페이지(애드센스 대응) · 카테고리 h1
+    for name, heading in (("privacy.html", "개인정보처리방침"), ("terms.html", "이용약관")):
+        path = ROOT / name
+        need(path.exists(), f"{name} 없음")
+        if path.exists():
+            page = read(path)
+            need(f"<h1>{heading}</h1>" in page, f"{name}: h1 {heading} 누락")
+            need(f'<loc>{BASE}/{name}</loc>' in sitemap, f"{name}: sitemap 누락")
+    for path in (ROOT / "index.html", ROOT / "p" / f"{posts[0]['id']}.html"):
+        page = read(path)
+        need('href="/privacy.html"' in page and 'href="/terms.html"' in page, f"{path.name}: 푸터 정책 링크 누락")
+    for path in (ROOT / "c").glob("*.html"):
+        page = read(path)
+        need(len(re.findall(r"<h1[ >]", page)) == 1, f"{path.name}: h1 이 1개가 아닙니다")
+
     # 5) 내부 링크 · 이미지
     missing_targets = set()
     missing_images = set()
@@ -113,7 +128,7 @@ def main() -> int:
             if target.startswith("/assets/") or target in ("/feed.xml", "/sitemap.xml", "/robots.txt"):
                 if not (ROOT / target.lstrip("/")).exists():
                     missing_targets.add(target)
-            elif target.startswith("/p/") or target.startswith("/c/"):
+            elif target.startswith("/p/") or target.startswith("/c/") or target in ("/privacy.html", "/terms.html"):
                 if not (ROOT / target.lstrip("/")).exists():
                     missing_targets.add(target)
     need(not missing_targets, f"깨진 내부 링크 {len(missing_targets)}건: {sorted(missing_targets)[:5]}")

@@ -1593,8 +1593,19 @@ button{font:inherit}
 .side a::before{counter-increment:rank;content:counter(rank);color:var(--accent);font-weight:900;font-size:1.02rem;min-width:15px;line-height:1.5}
 .side .t{font-weight:700;font-size:.95rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .feed-head{display:flex;align-items:center;gap:14px;margin:26px 0 16px;flex-wrap:wrap}
-.feed-head h2{font-size:1.25rem;font-weight:900;letter-spacing:-.02em;margin:0}
+.feed-head h1,.feed-head h2{font-size:1.25rem;font-weight:900;letter-spacing:-.02em;margin:0}
 .feed-head .count{color:var(--muted);font-size:.84rem;font-weight:600}
+.policy{max-width:760px;margin:0 auto;padding:34px 20px 70px}
+.policy h1{font-size:1.7rem;font-weight:900;letter-spacing:-.03em;margin:0 0 10px}
+.policy .policy-lead{color:var(--muted);font-size:.95rem;line-height:1.7;margin:0 0 8px}
+.policy .policy-date{color:var(--muted);font-size:.84rem;font-weight:600;margin:0 0 26px}
+.policy h2{font-size:1.12rem;font-weight:800;letter-spacing:-.02em;margin:30px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+.policy p{margin:0 0 12px;font-size:.95rem;line-height:1.8}
+.policy ul{margin:0 0 12px;padding-left:20px;font-size:.95rem;line-height:1.8}
+.policy li{margin:3px 0}
+.policy a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.policy .tbl{width:100%;border-collapse:collapse;font-size:.92rem;margin:0 0 14px}
+.policy .tbl th,.policy .tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 .search{margin-left:auto}
 .search input{width:250px;max-width:100%;padding:10px 15px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-size:.92rem;color:var(--ink)}
 .search input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
@@ -1760,6 +1771,8 @@ def site_footer(cfg: dict) -> str:
     </div>
     <div>
       <b>안내</b>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관</a>
       <a href="/sitemap.xml">사이트맵</a>
       <a href="/robots.txt">로봇 정책</a>
       <span style="display:block;padding:2px 0">{base.replace('https://', '')}</span>
@@ -1995,7 +2008,7 @@ def render_category(cfg: dict, cat: str, posts: list[dict]) -> str:
     aside = banners_inner(cfg, cat)
     cat_main = f"""<nav class="crumb" aria-label="위치"><a href="/">홈</a><span>›</span><span>{esc(cat)}</span></nav>
   <div class="feed-head">
-    <h2>{esc(cat)} 기사</h2>
+    <h1>{esc(cat)} 기사</h1>
     <span class="count">{len(visible):,}개</span>
     <div class="search"><a class="more" href="/" style="text-decoration:none;display:inline-block">전체 기사 보기</a></div>
   </div>
@@ -2219,6 +2232,120 @@ def render_article(cfg: dict, post: dict, posts: list[dict]) -> str:
     return html_shell(cfg, head, body)
 
 
+def render_policy(cfg: dict, kind: str, posts: list[dict]) -> str:
+    """개인정보처리방침(/privacy.html)과 이용약관(/terms.html).
+
+    애드센스 정책과 개인정보 보호법이 요구하는 쿠키·제3자 광고·문의처 고지를 담는다.
+    사이트는 회원가입·입력 폼이 없어 직접 수집하는 개인정보가 없다.
+    """
+    site = cfg["site"]
+    base = site["domain"]
+    today = datetime.now(KST)
+    today_txt = f"{today.year}년 {today.month}월 {today.day}일"
+    name = esc(site["name"])
+
+    if kind == "privacy":
+        title = f"개인정보처리방침 | {site['name']}"
+        h1 = "개인정보처리방침"
+        desc = f"{site['name']}(news.infotoday.kr)의 개인정보처리방침입니다. 수집 항목, 쿠키와 제3자 광고(Google AdSense), 제휴 링크, 문의처를 안내합니다."
+        lead = (
+            f'{name}({base.replace("https://", "")}, 이하 “사이트”)는 이용자의 개인정보를 소중히 다루며 '
+            "「개인정보 보호법」 등 관련 법령을 지킵니다. 이 방침은 사이트가 어떤 정보를 다루고, "
+            "어떤 쿠키와 광고가 쓰이는지 알려 드립니다."
+        )
+        body = f"""<h2>1. 수집하는 개인정보</h2>
+<p>사이트는 회원가입이나 로그인 절차가 없고, 이름·전화번호·주소처럼 이용자를 알아볼 수 있는 정보를 입력받지 않습니다. 검색어는 이용자 브라우저 안에서만 쓰이고 서버에 저장하지 않습니다.</p>
+<p>앞으로 댓글이나 문의 창구를 열게 되면 그때 필요한 최소한의 정보만 받고, 받기 전에 이 방침에 먼저 적겠습니다.</p>
+
+<h2>2. 자동으로 수집되는 정보</h2>
+<p>사이트를 열면 아래 정보가 자동으로 남을 수 있습니다. 통계와 광고 게재 목적으로 쓰이며, 특정 개인을 알아보는 데는 쓰지 않습니다.</p>
+<ul>
+<li>접속 기록: IP 주소, 브라우저·기기 종류, 접속 시각</li>
+<li>이용 기록: 방문한 페이지, 머문 시간, 유입 경로</li>
+<li>쿠키와 이와 비슷한 기술로 저장되는 값</li>
+</ul>
+
+<h2>3. 쿠키와 제3자 광고</h2>
+<p>사이트는 방문 통계를 보기 위해 Google Analytics를, 광고 게재를 위해 Google AdSense를 사용합니다. Google을 비롯한 제3자 광고 사업자는 쿠키를 사용해 이용자가 이 사이트나 다른 사이트를 방문한 기록을 바탕으로 광고를 표시할 수 있습니다.</p>
+<ul>
+<li>Google의 광고 쿠키 사용 중지: <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 광고 설정</a></li>
+<li>제3자 광고 사업자 쿠키 일괄 차단: <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a></li>
+<li>Google의 광고 관련 정보 처리: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google 정책 안내</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a></li>
+</ul>
+
+<h2>4. 제휴 링크</h2>
+<p>기사와 사이드 영역의 배너·링크 가운데 일부는 여행·쇼핑 제휴 프로그램을 통해 제공됩니다. 그 링크로 예약이나 구매가 이루어지면 사이트가 일정액의 수수료를 받을 수 있습니다. 링크를 눌러 이동한 사이트에서 이용자가 입력한 정보는 그 사이트의 개인정보처리방침을 따르며, 사이트는 그 내용을 받지 않습니다.</p>
+
+<h2>5. 보유 및 파기</h2>
+<p>사이트가 직접 모아 보관하는 개인정보가 없으므로 따로 파기할 대상도 없습니다. Google Analytics와 AdSense가 처리하는 정보의 보관 기간과 방식은 Google 정책을 따릅니다.</p>
+
+<h2>6. 이용자의 권리</h2>
+<p>브라우저 설정에서 쿠키 저장을 막거나 이미 저장된 쿠키를 지울 수 있고, Google 광고 설정에서 맞춤 광고를 끌 수 있습니다. 쿠키를 막으면 기사 검색이나 ‘더 보기’ 같은 일부 기능이 불편해질 수 있습니다.</p>
+
+<h2>7. 문의처</h2>
+<p>이 방침이나 기사 내용(정정·삭제 요청)에 대해 물으실 것이 있으면 원출처 블로그의 해당 게시글 댓글로 알려 주십시오. 확인한 뒤 처리하겠습니다.</p>
+
+<h2>8. 방침 변경</h2>
+<p>내용이 바뀌면 이 페이지에 바뀐 내용과 시행일을 적어 알립니다. 이용자에게 불리한 변경은 시행일보다 먼저 알립니다.</p>"""
+    else:
+        title = f"이용약관 | {site['name']}"
+        h1 = "이용약관"
+        desc = f"{site['name']}(news.infotoday.kr) 이용약관입니다. 콘텐츠의 성격과 저작권, 제휴 링크, 외부 링크, 책임의 한계를 안내합니다."
+        lead = (
+            f'이 약관은 {name}({base.replace("https://", "")}, 이하 “사이트”)가 제공하는 뉴스 요약·정보 콘텐츠를 '
+            "이용할 때 사이트와 이용자 사이에 적용됩니다."
+        )
+        body = f"""<h2>1. 목적</h2>
+<p>이 약관은 사이트가 제공하는 콘텐츠의 이용 조건과, 사이트와 이용자의 권리·의무를 정하는 것을 목적으로 합니다.</p>
+
+<h2>2. 콘텐츠의 성격</h2>
+<p>사이트는 운영자가 직접 쓴 블로그 글을 뉴스 형식으로 요약·정리해 보여 주는 정보 안내 사이트입니다. 언론사나 공공기관의 공식 사이트가 아니며, 원문을 대신하지 않습니다.</p>
+<p>기사에 적힌 금액·일정·조건은 작성 시점을 기준으로 한 내용이고 이후에 바뀔 수 있습니다. 실제 신청이나 구매 전에 해당 기관·판매처의 공식 안내에서 다시 확인하셔야 합니다.</p>
+
+<h2>3. 저작권</h2>
+<p>기사 요약과 이미지의 저작권은 원출처(운영 블로그와 원저작자)에 있습니다. 사이트의 편집과 구성에 대한 권리는 운영자에게 있습니다.</p>
+<p>출처를 밝히지 않은 전재·복제, 자동 수집과 재배포는 허락하지 않습니다. 인용하실 때에는 출처로 사이트 주소를 밝혀 주십시오.</p>
+
+<h2>4. 제휴 링크</h2>
+<p>일부 링크는 제휴 프로그램을 통해 제공되며, 그 링크를 통한 예약·구매에 대해 사이트가 수수료를 받을 수 있습니다. 이 수수료는 이용자가 내는 금액에 영향을 주지 않으며, 해당 기사와 배너에 제휴 링크임을 표시합니다.</p>
+
+<h2>5. 외부 링크</h2>
+<p>사이트에서 이동한 외부 사이트의 내용, 서비스, 개인정보 처리에 대해서는 그 사이트의 운영자가 책임집니다. 사이트는 외부 사이트의 내용을 보증하지 않습니다.</p>
+
+<h2>6. 책임의 한계</h2>
+<p>사이트는 정확한 정보를 적으려 노력하지만 내용의 완전성과 최신성을 보장하지 않습니다. 사이트의 정보를 믿고 내린 결정으로 생긴 손해에 대해 사이트는 책임지지 않습니다. 다만 운영자의 고의나 중대한 과실이 있는 경우에는 관련 법령에 따릅니다.</p>
+
+<h2>7. 약관 변경</h2>
+<p>약관이 바뀌면 이 페이지에 바뀐 내용과 시행일을 적어 알립니다. 바뀐 뒤에도 사이트를 계속 이용하시면 바뀐 약관에 동의하신 것으로 봅니다.</p>
+
+<h2>8. 준거법</h2>
+<p>이 약관은 대한민국 법률에 따라 해석되며, 분쟁은 관련 법령이 정한 절차에 따릅니다.</p>"""
+
+    url = f"{base}/{kind}.html"
+    head = f"""<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="{url}">
+<meta property="og:site_name" content="{esc(site['name'])}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{base}/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">"""
+
+    article = f"""{site_header(cfg, '', False, posts[0]['date'] if posts else '', len(posts))}
+<main class="policy" id="main">
+  <h1>{esc(h1)}</h1>
+  <p class="policy-lead">{lead}</p>
+  <p class="policy-date">시행일 {today_txt} · {name}</p>
+  {body}
+</main>
+{site_footer(cfg)}"""
+    return html_shell(cfg, head, article)
+
+
 def render_404(cfg: dict, posts: list[dict]) -> str:
     site = cfg["site"]
     latest = posts[:5]
@@ -2263,6 +2390,11 @@ def render_sitemap(cfg: dict, posts: list[dict]) -> str:
     rows = [
         f"<url><loc>{base}/</loc><lastmod>{latest}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>"
     ]
+    for page in ("privacy", "terms"):
+        rows.append(
+            f"<url><loc>{base}/{page}.html</loc><lastmod>{latest}</lastmod>"
+            f"<changefreq>yearly</changefreq><priority>0.3</priority></url>"
+        )
     for c in cfg["categories"]:
         n = sum(1 for p in posts if p["cat"] == c["name"])
         if n:
@@ -2548,6 +2680,8 @@ def main() -> int:
     write_text(ROOT / "sitemap.xml", render_sitemap(cfg, posts))
     write_text(ROOT / "feed.xml", render_feed(cfg, posts))
     write_text(ROOT / "404.html", render_404(cfg, posts))
+    write_text(ROOT / "privacy.html", render_policy(cfg, "privacy", posts))
+    write_text(ROOT / "terms.html", render_policy(cfg, "terms", posts))
     write_text(ROOT / ".nojekyll", "")
 
     write_text(IMG_DIR / "fallback.svg", FALLBACK_SVG)
@@ -2563,6 +2697,7 @@ def main() -> int:
     log(f"  - data.json: {data_size:,} bytes")
     log(f"  - 기사 페이지: {len(posts)}개 (/p/*.html)")
     log(f"  - 카테고리 페이지: {len(cfg['categories'])}개 (/c/*.html)")
+    log("  - 정책 페이지: privacy.html · terms.html")
     log(f"  - 이미지 파일: {len(list(IMG_DIR.glob('*')))}개")
     log(f"  - 최신 기사: {posts[0]['date']} · {posts[0]['title'][:40]}" if posts else "  - 기사 없음")
     log(f"  - 카테고리 분포: {', '.join(f'{k} {v}' for k, v in counts.items())}")
