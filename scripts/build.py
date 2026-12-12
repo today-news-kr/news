@@ -1508,9 +1508,12 @@ def card_html(post: dict, cfg: dict, eager: bool = False, extra: bool = False) -
     )
 
 
+ADS = "ca-pub-7295173736023787"
+
+
 def head_common(cfg: dict, ads: bool = True) -> str:
     ads_script = (
-        '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={0}" crossorigin="anonymous"></script>'.format(ADS)
+        f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADS}" crossorigin="anonymous"></script>'
         if ads
         else ""
     )
