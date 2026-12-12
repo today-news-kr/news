@@ -1508,7 +1508,12 @@ def card_html(post: dict, cfg: dict, eager: bool = False, extra: bool = False) -
     )
 
 
-def head_common(cfg: dict) -> str:
+def head_common(cfg: dict, ads: bool = True) -> str:
+    ads_script = (
+        '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={0}" crossorigin="anonymous"></script>'.format(ADS)
+        if ads
+        else ""
+    )
     return f"""<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -1519,8 +1524,8 @@ def head_common(cfg: dict) -> str:
   gtag('js', new Date());
   gtag('config', '{GA4_ID}');
 </script>
-<meta name="google-adsense-account" content="ca-pub-7295173736023787">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7295173736023787" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="{ADS}">
+{ads_script}
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/logo.png">
 <meta name="theme-color" content="#F6F3EC">"""
@@ -1782,11 +1787,11 @@ def site_footer(cfg: dict) -> str:
 </footer>"""
 
 
-def html_shell(cfg: dict, head: str, body: str, body_class: str = "") -> str:
+def html_shell(cfg: dict, head: str, body: str, body_class: str = "", ads: bool = True) -> str:
     return f"""<!doctype html>
 <html lang="ko">
 <head>
-{head_common(cfg)}
+{head_common(cfg, ads)}
 {head}
 <style>{CSS}</style>
 {FONT_LINK}
@@ -2343,7 +2348,8 @@ def render_policy(cfg: dict, kind: str, posts: list[dict]) -> str:
   {body}
 </main>
 {site_footer(cfg)}"""
-    return html_shell(cfg, head, article)
+    # 정책 페이지에는 광고 스크립트를 넣지 않는다(자동 광고가 약관 본문을 가리지 않게).
+    return html_shell(cfg, head, article, ads=False)
 
 
 def render_404(cfg: dict, posts: list[dict]) -> str:
