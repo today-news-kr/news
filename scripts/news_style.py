@@ -348,6 +348,8 @@ def _convert_word(word: str, q: bool) -> str:
         base = cut(2)  # 아닌데요 → 아닌
         base = base[:-1] + _drop_jong(base[-1])  # 아닌 → 아니
         return _pred(base, q)
+    if word.endswith(" 바랍니다") or word == "바랍니다" or word.endswith("하시기 바랍니다"):
+        return word  # 이미 ~합니다체 권유형(적립하시기 바랍니다) — 다시 돌려도 그대로 둔다
     if word.endswith("답니다") or word.endswith("랍니다"):
         base = cut(3)
         if base and _is_hangul(base[-1]) and _split(base[-1])[2] == "ㄴ":

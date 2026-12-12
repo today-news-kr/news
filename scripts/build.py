@@ -322,6 +322,41 @@ def drop_table_runs(lines: list[str]) -> list[str]:
     return out
 
 
+GUIDE_MARK = "■"
+GUIDE_BULLET = re.compile(r"^[•·▪▫◦‣-]\s*")
+
+
+def manual_guide_blocks(post: dict) -> list[tuple[str, str]]:
+    """손으로 쓴 홈페이지형 가이드(scripts/manual/{id}.txt)를 블록으로 읽는다.
+
+    `■ 소제목` = h2, `• 불릿` = li, 나머지 줄 = p. 가이드 파일은 사람이 확정한
+    원고라서 블로그 찌꺼기 제거·문체 자동 변환·분량 자르기를 거치지 않는다.
+    """
+    path = MANUAL_DIR / f"{post['id']}.txt"
+    if not path.exists():
+        return []
+    raw = path.read_text(encoding="utf-8")
+    if GUIDE_MARK not in raw:
+        return []
+    blocks: list[tuple[str, str]] = []
+    for ln in raw.split("\n"):
+        line = ln.strip()
+        if not line:
+            continue
+        if line.startswith(GUIDE_MARK):
+            head = line.lstrip(GUIDE_MARK).strip(" ·-—")
+            if head:
+                blocks.append(("h2", head))
+            continue
+        if GUIDE_BULLET.match(line) and not re.match(r"^-?\d", line):
+            item = GUIDE_BULLET.sub("", line).strip()
+            if item:
+                blocks.append(("li", item))
+            continue
+        blocks.append(("p", re.sub(r"\s+", " ", line)))
+    return blocks
+
+
 def build_article_blocks(lines: list[str]) -> list[tuple[str, str]]:
     """정제된 줄들을 (소제목 h2 / 문단 p) 블록으로 묶는다."""
     blocks: list[tuple[str, str]] = []
@@ -459,14 +494,36 @@ def load_body(post: dict) -> list[str]:
     return []
 
 
+def guide_title(post: dict, cfg: dict | None = None) -> str:
+    """가이드 변환 글의 확정 제목(scripts/config.json: guide_titles[글번호]).
+
+    네이버 원문 제목과 어순·단어가 겹치지 않게 새로 쓴 제목이라 원제목보다 우선한다.
+    """
+    cfg = cfg if cfg is not None else _cached_config()
+    return str((cfg.get("guide_titles") or {}).get(post.get("id"), "") or "").strip()
+
+
+_CFG_CACHE = None
+
+
+def _cached_config() -> dict:
+    global _CFG_CACHE
+    if _CFG_CACHE is None:
+        _CFG_CACHE = read_json(CONFIG_PATH, {}) or {}
+    return _CFG_CACHE
+
+
 def short_title(post: dict, cfg: dict) -> str:
-    """목록 카드에 쓰는 제목. 지금까지 만들어 둔 홈판 제목(HOME_TITLES)을 우선 사용한다."""
-    mapped = cfg.get("home_titles", {}).get(post["title"])
+    """목록 카드에 쓰는 제목. 가이드 확정 제목 → 홈판 제목(HOME_TITLES) → 원제목 순."""
+    mapped = guide_title(post, cfg) or cfg.get("home_titles", {}).get(post["title"])
     return news_style.rewrite_title((mapped or post["title"]).strip())
 
 
 def display_title(post: dict) -> str:
-    """기사 페이지 h1·메타에 쓰는 제목(홈판 제목이 아니라 원제목을 신문 표제체로)."""
+    """기사 페이지 h1·메타에 쓰는 제목(가이드 확정 제목이 있으면 그것을, 없으면 원제목을 신문 표제체로)."""
+    mapped = guide_title(post)
+    if mapped:
+        return mapped
     return news_style.rewrite_title((post.get("title") or "").strip())
 
 
@@ -1992,20 +2049,34 @@ def render_article(cfg: dict, post: dict, posts: list[dict]) -> str:
     desc = meta_description(post.get("excerpt") or "", 150) or f"{art_title} - {site['name']}"
     image_url = base + (post.get("img") or "/assets/img/logo.png")
     body_html = ""
-    body_lines = load_body(post)
-    if body_lines:
-        blocks, _chars = select_blocks(collapse_toc_runs(build_article_blocks(body_lines)))
-        blocks = merge_fragment_headings(blocks)
-        # 제목 바로 아래에 제목과 똑같은 말이 한 번 더 나오면 지운다(상단 중복 제거).
-        blocks = dedupe_first_block(blocks, art_title)
+    guide_blocks = manual_guide_blocks(post)
+    if guide_blocks:
+        # 홈페이지형 가이드: 확정 원고 그대로(소제목 h2 · 불릿 li · 문단 p) 렌더링한다.
         first_p = True
-        for kind, text in blocks:
+        for kind, text in guide_blocks:
             if kind == "h2":
                 body_html += f"<h2>{esc(text)}</h2>"
+            elif kind == "li":
+                body_html += f'<p style="margin:0 0 8px;padding-left:16px;text-indent:-16px">• {esc(text)}</p>'
             else:
                 cls = ' class="lead"' if first_p else ""
                 body_html += f"<p{cls}>{esc(text)}</p>"
                 first_p = False
+    else:
+        body_lines = load_body(post)
+        if body_lines:
+            blocks, _chars = select_blocks(collapse_toc_runs(build_article_blocks(body_lines)))
+            blocks = merge_fragment_headings(blocks)
+            # 제목 바로 아래에 제목과 똑같은 말이 한 번 더 나오면 지운다(상단 중복 제거).
+            blocks = dedupe_first_block(blocks, art_title)
+            first_p = True
+            for kind, text in blocks:
+                if kind == "h2":
+                    body_html += f"<h2>{esc(text)}</h2>"
+                else:
+                    cls = ' class="lead"' if first_p else ""
+                    body_html += f"<p{cls}>{esc(text)}</p>"
+                    first_p = False
     if not body_html:
         for i, text in enumerate(paragraphs(post.get("excerpt") or "")):
             cls = ' class="lead"' if i == 0 else ""

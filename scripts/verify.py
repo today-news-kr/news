@@ -55,6 +55,8 @@ def main() -> int:
     need("const latest" not in index, "하드코딩된 latest 변수가 남아 있습니다")
 
     # 2) 기사 페이지
+    cfg_early = json.loads(read(ROOT / "scripts" / "config.json"))
+    guide_titles = cfg_early.get("guide_titles") or {}
     sample = posts[:5] + posts[-5:]
     for p in sample:
         path = ROOT / "p" / f"{p['id']}.html"
@@ -62,7 +64,8 @@ def main() -> int:
         if not path.exists():
             continue
         page = read(path)
-        expected_title = html.escape(f"{news_style.rewrite_title(p['title'])} | 인포투데이 뉴스", quote=True)
+        shown = guide_titles.get(p["id"]) or news_style.rewrite_title(p["title"])
+        expected_title = html.escape(f"{shown} | 인포투데이 뉴스", quote=True)
         need(f"<title>{expected_title}</title>" in page, f"{path.name}: title 불일치")
         for tag in (
             '<meta name="description" content="',
