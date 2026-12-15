@@ -7,14 +7,42 @@
   "publisher": "인포투데이 뉴스"
  },
  "counts": {
-  "전체": 581,
+  "전체": 582,
   "여행": 80,
-  "경제": 102,
+  "경제": 103,
   "리빙": 63,
   "쇼핑": 65,
   "앱테크": 271
  },
  "posts": [
+  {
+   "id": "all-withyou-224517471962",
+   "cat": "경제",
+   "title": "\"삼성전자 3,000억 베팅 터졌다\" 리벨리온 몸값 5조, 진짜 수혜주 따로 있다?",
+   "homeTitle": "\"삼성전자 3,000억 베팅 터졌다\" 리벨리온 몸값 5조, 진짜 수혜주 따로 있다?",
+   "url": "https://blog.naver.com/all-withyou/224517471962",
+   "date": "2026-12-16",
+   "ts": 1797373800,
+   "excerpt": "삼성전자 3,000억 베팅으로 리벨리온 몸값 5조원이 거론되고 있어요. 진짜 수혜주가 따로 있는지 관련주와 위험을 차례로 살펴보세요. 이번 소식의 핵심은 금액보다 연결고리예요. 삼성전자가 왜 리벨리온에 돈을 넣는지, 그 돈이 양산과 고객 확보로 이어지는지, 기존 투자 기업에는 어떤 영향이 있는지를 순서대로 확인해야 해요. 아직 확정된 발표로 단정할 수 없으니 거론되는 숫자와 확인된 사실을 나눠서 보세요. 아래에서 기업, 투자 규모, 관련주, 위험까지 체크리스트처럼 하나씩 검수해 볼게요. 리벨리온은 어떤 팹리스 기업인가요? 리벨리온은 AI 반도체를 설계하는 팹리스 기업으로, 아톰과 리벨100이 핵심 제품으로 거론돼요. 삼성",
+   "img": "/assets/img/all-withyou-224517471962.jpg",
+   "imgFrom": "library",
+   "imgW": 800,
+   "imgH": 450,
+   "tags": [
+    "리벨리온",
+    "삼성전자투자",
+    "AI반도체",
+    "팹리스",
+    "리벨100",
+    "리벨리온관련주",
+    "SKT",
+    "KT"
+   ],
+   "imgRemote": "https://blogthumb.pstatic.net/MjAyNjEyMTVfMjk1/MDAxNzk3MzI4NzUzMDI3.XHVI8QXmeL1z7pUfQvlWQVc6lTQH4Ngn4pGwYgcBa68g.h33WL0r4X2H5EDmI4CyB6wR1czal3LizNwVpLfnKDWgg.JPEG/media-generation-rebellion-thumb-v2-0-a09ec03e-177c-41f2-97ba-92c95bf29c94.jpg?type=s3",
+   "imgTries": 0,
+   "blog": "all-withyou",
+   "dup": false
+  },
   {
    "id": "all-withyou-224517393093",
    "cat": "경제",
