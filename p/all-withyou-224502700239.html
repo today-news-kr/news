@@ -38,7 +38,7 @@
 :root{
 --ink:#18181B;--muted:#6B675E;--line:#E6E0D4;--bg:#F6F3EC;--surface:#FFFFFF;--soft:#F2EDE3;
 --accent:#037A3B;--accent-soft:#E6F2EA;
---travel:#0f766e;--economy:#b45309;--living:#1d4ed8;--shopping:#be2350;--apptech:#4d7c0f;
+--travel:#0f766e;--economy:#b45309;--living:#1d4ed8;--shopping:#be2350;
 --radius:14px;--max:1120px;
 --shadow:0 1px 2px rgba(24,24,27,.04),0 12px 26px -14px rgba(24,24,27,.20);
 }
@@ -108,7 +108,6 @@ button{font:inherit}
 .chip.economy{color:var(--economy);background:#fbf0e2}
 .chip.living{color:var(--living);background:#e8eefc}
 .chip.shopping{color:var(--shopping);background:#fce8ee}
-.chip.apptech{color:var(--apptech);background:#eef4e2}
 .card-title{font-size:1.03rem;font-weight:800;line-height:1.42;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .more-wrap{text-align:center;margin:32px 0 6px}
 .more{border:1px solid var(--line);background:var(--surface);padding:13px 34px;border-radius:999px;font-weight:800;font-size:.95rem;cursor:pointer;color:var(--ink)}
@@ -226,9 +225,9 @@ button{font:inherit}
     <a class="brand" href="/" aria-label="인포투데이 뉴스 홈">
       <span class="mark" aria-hidden="true">인</span><span class="brand-name">인포투데이 뉴스</span>
     </a>
-    <div class="head-date" id="siteDate">2026년 12월 18일 금요일 기준 · 전체 633개 기사</div>
+    <div class="head-date" id="siteDate">2026년 12월 18일 금요일 기준 · 전체 333개 기사</div>
   </div>
-  <nav class="cat-nav" aria-label="카테고리"><a href="/">전체</a><a href="/c/travel.html">여행</a><a href="/c/economy.html" aria-current="page">경제</a><a href="/c/living.html">리빙</a><a href="/c/shopping.html">쇼핑</a><a href="/c/apptech.html">앱테크</a></nav>
+  <nav class="cat-nav" aria-label="카테고리"><a href="/">전체</a><a href="/c/travel.html">여행</a><a href="/c/economy.html" aria-current="page">경제</a><a href="/c/living.html">리빙</a><a href="/c/shopping.html">쇼핑</a></nav>
 </header>
 <main class="art" id="main">
   <nav class="crumb" aria-label="위치"><a href="/">홈</a><span>›</span><a href="/c/economy.html">경제</a></nav>
@@ -241,7 +240,7 @@ button{font:inherit}
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/all-withyou-224502700239.jpg" alt="&quot;병원 영수증 없어도&quot; 놓친 실손보험금 3년 치 찾는다" width="800" height="450" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
     <p class="curation-lead"><b>인포투데이 경제 큐레이션</b>생활 금융·경제 이슈와 실전 확인 사항을 정리했습니다.</p>
-    <div class="body"><p class="lead">병원이나 약국을 다녀온 뒤 몇만 원짜리 진료비라서 나중에 청구해야지 미루다가 그대로 잊어버린 적 많으십니다.</p><p>실제로 뒤늦게 청구하려고 보면 어느 병원을 언제 갔는지 영수증이 어디 갔는지 몰라 포기하는 경우가 꽤 됩니다.</p><p>실제로 최근 3년 동안 청구 안 된 실손보험금만 최대 1조 원에 달한다는 추정이 나올 정도인데, 이제 앱에서 한 번에 찾아줍니다.</p><p>내년 1분기 실손24에 추가되는 미청구 보험금 찾기 기능부터 현금 결제 주의점, 5세대 전환 할인 기준까지 정리합니다.</p><h2>실손24 미청구 보험금 3년 치 자동 찾기</h2><p>구분 일일이 입력해야 해서 번거로웠습니다. 그래서 병원 이름이 가물가물하면 청구 자체를 엄두 내기 어려웠는데, 내년 1분기부터는 금융 마이데이터 조회 동의만 한 번 해 두면 앱이 알아서 빠진 건을 찾아줍니다.</p><p>내 카드 결제 내역에서 최근 3년 병의원·약국 결제 기록을 뽑아 신용정보원의 보험금 지급 내역과 자동으로 대조하는 방식입니다.</p><p>같은 병원을 여러 번 다녔다가 일부 날짜만 청구했던 경우까지 빠진 내역을 콕 집어 알려주니 소액이라도 챙기기 훨씬 수월합니다.</p><p>특히 지난 18일 기준 전체 요양기관 10만 5,643곳 가운데 54.2%가 이미 실손24와 연계돼 있어서 연계 병원이라면 바로 청구도 됩니다.</p><p>정부도 연말까지 연계율을 80~90% 수준으로 끌어올릴 계획이라니 앞으로 동네 의원까지 쓰기 더 편해질 가능성이 크겠습니다.</p><h2>앱 조회 안 되는 예외와 3년 소멸시효</h2><p>다만 모든 진료비가 자동으로 조회되는 건 아니라서 주의해야 합니다. 카드 결제 정보를 기반으로 찾다 보니 병원이나 약국에서 현금으로 낸 진료비는 안내 대상에서 빠집니다.</p><p>부모님이 자녀 진료비를 대신 내거나 배우자 카드로 결제한 것처럼 카드 주인과 환자가 다른 경우에도 병원 연계 여부에 따라 정확도가 달라질 수 있으니 확인이 필요합니다.</p><p>또 실손보험을 중간에 다른 회사로 바꾼 적이 있다면 더 꼼꼼히 봐얍니다. 3년 치를 한꺼번에 조회할 때는 가장 최근 가입한 보험사만 떠서 이전 계약 기간은 직접 넣어야 합니다.</p><p>무엇보다 중요한 건 실손보험금 청구권이 진료일로부터 3년이 지나면 그대로 사라진다는 점입니다.</p></div>
+    <div class="body"><p class="lead">병원이나 약국을 다녀온 뒤 몇만 원짜리 진료비라서 나중에 청구해야지 미루다가 그대로 잊어버린 적 많으십니다.</p><p>실제로 뒤늦게 청구하려고 보면 어느 병원을 언제 갔는지 영수증이 어디 갔는지 몰라 포기하는 경우가 꽤 됩니다.</p><p>실제로 최근 3년 동안 청구 안 된 실손보험금만 최대 1조 원에 달한다는 추정이 나올 정도인데 이제 앱에서 한 번에 찾아줍니다.</p><p>내년 1분기 실손24에 추가되는 미청구 보험금 찾기 기능부터 현금 결제 주의점, 5세대 전환 할인 기준까지 정리합니다.</p><h2>실손24 미청구 보험금 3년 치 자동 찾기</h2><p>구분 일일이 입력해야 해서 번거로웠습니다. 그래서 병원 이름이 가물가물하면 청구 자체를 엄두 내기 어려웠는데 내년 1분기부터는 금융 마이데이터 조회 동의만 한 번 해 두면 앱이 알아서 빠진 건을 찾아줍니다.</p><p>내 카드 결제 내역에서 최근 3년 병의원·약국 결제 기록을 뽑아 신용정보원의 보험금 지급 내역과 자동으로 대조하는 방식입니다.</p><p>같은 병원을 여러 번 다녔다가 일부 날짜만 청구했던 경우까지 빠진 내역을 콕 집어 알려주니 소액이라도 챙기기 훨씬 수월합니다.</p><p>특히 지난 18일 기준 전체 요양기관 10만 5,643곳 가운데 54.2%가 이미 실손24와 연계돼 있어서 연계 병원이라면 바로 청구도 됩니다.</p><p>정부도 연말까지 연계율을 80~90% 수준으로 끌어올릴 계획이라니 앞으로 동네 의원까지 쓰기 더 편해질 가능성이 크겠습니다.</p><h2>앱 조회 안 되는 예외와 3년 소멸시효</h2><p>다만 모든 진료비가 자동으로 조회되는 건 아니라서 주의해야 합니다. 카드 결제 정보를 기반으로 찾다 보니 병원이나 약국에서 현금으로 낸 진료비는 안내 대상에서 빠집니다.</p><p>부모님이 자녀 진료비를 대신 내거나 배우자 카드로 결제한 것처럼 카드 주인과 환자가 다른 경우에도 병원 연계 여부에 따라 정확도가 달라질 수 있으니 확인이 필요합니다.</p><p>또 실손보험을 중간에 다른 회사로 바꾼 적이 있다면 더 꼼꼼히 봐얍니다. 3년 치를 한꺼번에 조회할 때는 가장 최근 가입한 보험사만 떠서 이전 계약 기간은 직접 넣어야 합니다.</p><p>무엇보다 중요한 건 실손보험금 청구권이 진료일로부터 3년이 지나면 그대로 사라진다는 점입니다.</p></div>
     <div class="src">
       <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
       <a class="cta" href="https://blog.naver.com/all-withyou/224502700239" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
@@ -260,11 +259,11 @@ button{font:inherit}
   <div class="foot-in">
     <div>
       <b>인포투데이 뉴스</b>
-      <p style="margin:0">여행·경제·리빙·쇼핑·앱테크 핵심 생활 정보를 매일 큐레이션해 전하는 인포투데이 뉴스입니다.</p>
+      <p style="margin:0">여행·경제·리빙·쇼핑 핵심 생활 정보를 매일 큐레이션해 전하는 인포투데이 뉴스입니다.</p>
     </div>
     <div>
       <b>카테고리</b>
-      <a href="/">전체 기사</a><a href="/c/travel.html">여행</a><a href="/c/economy.html">경제</a><a href="/c/living.html">리빙</a><a href="/c/shopping.html">쇼핑</a><a href="/c/apptech.html">앱테크</a>
+      <a href="/">전체 기사</a><a href="/c/travel.html">여행</a><a href="/c/economy.html">경제</a><a href="/c/living.html">리빙</a><a href="/c/shopping.html">쇼핑</a>
     </div>
     <div>
       <b>안내</b>

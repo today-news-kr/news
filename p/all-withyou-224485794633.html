@@ -38,7 +38,7 @@
 :root{
 --ink:#18181B;--muted:#6B675E;--line:#E6E0D4;--bg:#F6F3EC;--surface:#FFFFFF;--soft:#F2EDE3;
 --accent:#037A3B;--accent-soft:#E6F2EA;
---travel:#0f766e;--economy:#b45309;--living:#1d4ed8;--shopping:#be2350;--apptech:#4d7c0f;
+--travel:#0f766e;--economy:#b45309;--living:#1d4ed8;--shopping:#be2350;
 --radius:14px;--max:1120px;
 --shadow:0 1px 2px rgba(24,24,27,.04),0 12px 26px -14px rgba(24,24,27,.20);
 }
@@ -108,7 +108,6 @@ button{font:inherit}
 .chip.economy{color:var(--economy);background:#fbf0e2}
 .chip.living{color:var(--living);background:#e8eefc}
 .chip.shopping{color:var(--shopping);background:#fce8ee}
-.chip.apptech{color:var(--apptech);background:#eef4e2}
 .card-title{font-size:1.03rem;font-weight:800;line-height:1.42;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .more-wrap{text-align:center;margin:32px 0 6px}
 .more{border:1px solid var(--line);background:var(--surface);padding:13px 34px;border-radius:999px;font-weight:800;font-size:.95rem;cursor:pointer;color:var(--ink)}
@@ -226,9 +225,9 @@ button{font:inherit}
     <a class="brand" href="/" aria-label="인포투데이 뉴스 홈">
       <span class="mark" aria-hidden="true">인</span><span class="brand-name">인포투데이 뉴스</span>
     </a>
-    <div class="head-date" id="siteDate">2026년 12월 18일 금요일 기준 · 전체 633개 기사</div>
+    <div class="head-date" id="siteDate">2026년 12월 18일 금요일 기준 · 전체 333개 기사</div>
   </div>
-  <nav class="cat-nav" aria-label="카테고리"><a href="/">전체</a><a href="/c/travel.html">여행</a><a href="/c/economy.html" aria-current="page">경제</a><a href="/c/living.html">리빙</a><a href="/c/shopping.html">쇼핑</a><a href="/c/apptech.html">앱테크</a></nav>
+  <nav class="cat-nav" aria-label="카테고리"><a href="/">전체</a><a href="/c/travel.html">여행</a><a href="/c/economy.html" aria-current="page">경제</a><a href="/c/living.html">리빙</a><a href="/c/shopping.html">쇼핑</a></nav>
 </header>
 <main class="art" id="main">
   <nav class="crumb" aria-label="위치"><a href="/">홈</a><span>›</span><a href="/c/economy.html">경제</a></nav>
@@ -241,7 +240,7 @@ button{font:inherit}
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/all-withyou-224485794633.jpg" alt="2026 연말 배당락일 12월 29일, 배당주 매수 마감일과 종목별 일정 확인" width="800" height="450" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
     <p class="curation-lead"><b>인포투데이 경제 큐레이션</b>생활 금융·경제 이슈와 실전 확인 사항을 정리했습니다.</p>
-    <div class="body"><p class="lead">연말 배당주 막차를 타려다가 날짜를 하루 잘못 계산해서 배당을 놓치는 경우가 매년 반복됩니다. 2026년 12월 결산법인 전통 일정은 12월 29일 배당락이라 최소 28일 장 마감 전까지 매수해야 합니다.</p><p>올해는 배당기준일을 내년 초로 옮긴 종목까지 섞여 있어서 예전처럼 달력만 보고 사면 헛걸음하기 쉽습니다.</p><p>매수 마감일과 바뀐 종목 구분법, 배당락 대응까지 정리합니다.</p><h2>2026 배당락일·매수 마감</h2><p>구분</p><h2>2026년 일정</h2><p>매수 시 연말 배당 제외 폐장·기준일 12월 30~31일 휴장 포함 12월 말 주주명부 확정 국내 증시는 주식을 체결한 날부터 2영업일 뒤에 실제 결제가 끝나는 T+2 결제 방식을 따릅니다.</p><p>따라서 12월 31일 기준 주주명부에 이름을 올리려면 12월 28일 월요일 정규장 마감 전까지 주식을 사서 보유하고 있어야 권리가 생깁니다.</p><p>반대로 12월 29일 배당락일에는 배당 권리가 떨어진 채 거래되므로 이날 매도해도 배당은 받지만, 신규 매수분은 연말 배당이 없습니다.</p><p>연말 휴장일과 겹치며 일정이 다소 헷갈리기 쉬우니 주문 전 달력을 한 번 더 체크하시길 권해 드립니다.</p><p>참고로 야간 시간외 거래가 아니라 정규장 마감 시점까지 체결된 수량만 결제 일정에 안전하게 들어갑니다.</p><h2>배당기준일 바뀐 종목 구분</h2><p>가장 큰 함정은 모든 상장사가 12월 31일을 기준일로 쓰지 않는다는 점입니다.</p><p>배당절차 개선 제도가 퍼지면서 주요 금융지주와 은행, 자동차, 지주사 등 상당수 기업이 배당액을 먼저 정한 뒤 내년 2~4월 중 하루를 배당기준일로 따로 공고합니다.</p><p>이런 종목은 12월 28일에 사도 연말 배당 기준에 걸리지 않고, 내년 봄 정해진 기준일 이틀 전까지 보유해야 배당금을 받을 수 있습니다.</p><p>연말 배당을 노리고 들어갔다가 엉뚱한 시기에 자금이 묶이지 않게 종목별 기준일 확인이 필수입니다.</p><p>같은 업종이라도 정관 개정 여부에 따라 12월 말 배당 기업과 내년 봄 배당 기업이 엇갈릴 수 있습니다.</p><h2>배당락 직후 주가 변동 주의</h2><p>배당락일 장 시작 시점에는 보통 예상 배당수익률만큼 주가가 낮아져 출발하는 경향이 뚜렷합니다.</p></div>
+    <div class="body"><p class="lead">연말 배당주 막차를 타려다가 날짜를 하루 잘못 계산해서 배당을 놓치는 경우가 매년 반복됩니다. 2026년 12월 결산법인 전통 일정은 12월 29일 배당락이라 최소 28일 장 마감 전까지 매수해야 합니다.</p><p>올해는 배당기준일을 내년 초로 옮긴 종목까지 섞여 있어서 예전처럼 달력만 보고 사면 헛걸음하기 쉽습니다.</p><p>매수 마감일과 바뀐 종목 구분법 배당락 대응까지 정리합니다.</p><h2>2026 배당락일·매수 마감</h2><p>구분</p><h2>2026년 일정</h2><p>매수 시 연말 배당 제외 폐장·기준일 12월 30~31일 휴장 포함 12월 말 주주명부 확정 국내 증시는 주식을 체결한 날부터 2영업일 뒤에 실제 결제가 끝나는 T+2 결제 방식을 따릅니다.</p><p>따라서 12월 31일 기준 주주명부에 이름을 올리려면 12월 28일 월요일 정규장 마감 전까지 주식을 사서 보유하고 있어야 권리가 생깁니다.</p><p>반대로 12월 29일 배당락일에는 배당 권리가 떨어진 채 거래되므로 이날 매도해도 배당은 받지만 신규 매수분은 연말 배당이 없습니다.</p><p>연말 휴장일과 겹치며 일정이 다소 헷갈리기 쉬우니 주문 전 달력을 한 번 더 체크하시길 권해 드립니다.</p><p>참고로 야간 시간외 거래가 아니라 정규장 마감 시점까지 체결된 수량만 결제 일정에 안전하게 들어갑니다.</p><h2>배당기준일 바뀐 종목 구분</h2><p>가장 큰 함정은 모든 상장사가 12월 31일을 기준일로 쓰지 않는다는 점입니다.</p><p>배당절차 개선 제도가 퍼지면서 주요 금융지주와 은행, 자동차 지주사 등 상당수 기업이 배당액을 먼저 정한 뒤 내년 2~4월 중 하루를 배당기준일로 따로 공고합니다.</p><p>이런 종목은 12월 28일에 사도 연말 배당 기준에 걸리지 않고 내년 봄 정해진 기준일 이틀 전까지 보유해야 배당금을 받을 수 있습니다.</p><p>연말 배당을 노리고 들어갔다가 엉뚱한 시기에 자금이 묶이지 않게 종목별 기준일 확인이 필수입니다.</p><p>같은 업종이라도 정관 개정 여부에 따라 12월 말 배당 기업과 내년 봄 배당 기업이 엇갈릴 수 있습니다.</p><h2>배당락 직후 주가 변동 주의</h2><p>배당락일 장 시작 시점에는 보통 예상 배당수익률만큼 주가가 낮아져 출발하는 경향이 뚜렷합니다.</p></div>
     <div class="src">
       <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
       <a class="cta" href="https://blog.naver.com/all-withyou/224485794633" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
@@ -249,7 +248,7 @@ button{font:inherit}
     </div>
     
   </article>
-  <nav class="pn" aria-label="이전·다음 기사"><a class="prev" href="/p/all-withyou-224487393230.html">← 에어팟 5세대 한 달 사용 후기, 음질·착용감·노이즈캔슬링 장단점 솔직 리뷰</a><a class="next" href="/p/rkwhr83-224491444865.html">에어메이드 미니 가습기 AMH-4000 4.2L 가습량 소음 세척 단점 내돈내산 한달 사용 후기 →</a></nav>
+  <nav class="pn" aria-label="이전·다음 기사"><a class="prev" href="/p/all-withyou-224487393230.html">← 에어팟 5세대, 음질·착용감·노이즈캔슬링 장단점</a><a class="next" href="/p/rkwhr83-224491444865.html">에어메이드 미니 가습기 AMH-4000, 가습량과 소음·세척 단점 →</a></nav>
     <section class="related">
       <h2>같은 경제 기사 더 보기</h2>
       <div class="grid"><a class="card" href="/p/all-withyou-224520279514.html" aria-label="미국주식 양도소득세 250만원 공제와 12월 연말 절세 가이드"><span class="card-img"><img src="/assets/img/all-withyou-224520279514.jpg" alt="미국주식 양도소득세 250만원 공제와 12월 연말 절세 가이드" width="800" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip economy">경제</span><time datetime="2026-12-17">2026년 12월 17일</time></span><span class="card-title">미국주식 양도소득세 250만원 공제와 12월 연말 절세 가이드</span></a><a class="card" href="/p/all-withyou-224520177437.html" aria-label="월배당 ETF 종류별 현금흐름 포트폴리오 구성 가이드"><span class="card-img"><img src="/assets/img/all-withyou-224520177437.jpg" alt="월배당 ETF 종류별 현금흐름 포트폴리오 구성 가이드" width="800" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip economy">경제</span><time datetime="2026-12-17">2026년 12월 17일</time></span><span class="card-title">월배당 ETF 종류별 현금흐름 포트폴리오 구성 가이드</span></a><a class="card" href="/p/all-withyou-224520176584.html" aria-label="코스피 반등 전망 CNBC 인터뷰 이재명 대통령 경제 가이드"><span class="card-img"><img src="/assets/img/all-withyou-224520176584.jpg" alt="코스피 반등 전망 CNBC 인터뷰 이재명 대통령 경제 가이드" width="800" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip economy">경제</span><time datetime="2026-12-17">2026년 12월 17일</time></span><span class="card-title">코스피 반등 전망 CNBC 인터뷰 이재명 대통령 경제 가이드</span></a><a class="card" href="/p/all-withyou-224520172584.html" aria-label="한미반도체 SK하이닉스 HBM 관련주 외국인 기관 매매동향 가이드"><span class="card-img"><img src="/assets/img/all-withyou-224520172584.jpg" alt="한미반도체 SK하이닉스 HBM 관련주 외국인 기관 매매동향 가이드" width="800" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip economy">경제</span><time datetime="2026-12-17">2026년 12월 17일</time></span><span class="card-title">한미반도체 SK하이닉스 HBM 관련주 외국인 기관 매매동향 가이드</span></a></div>
@@ -260,11 +259,11 @@ button{font:inherit}
   <div class="foot-in">
     <div>
       <b>인포투데이 뉴스</b>
-      <p style="margin:0">여행·경제·리빙·쇼핑·앱테크 핵심 생활 정보를 매일 큐레이션해 전하는 인포투데이 뉴스입니다.</p>
+      <p style="margin:0">여행·경제·리빙·쇼핑 핵심 생활 정보를 매일 큐레이션해 전하는 인포투데이 뉴스입니다.</p>
     </div>
     <div>
       <b>카테고리</b>
-      <a href="/">전체 기사</a><a href="/c/travel.html">여행</a><a href="/c/economy.html">경제</a><a href="/c/living.html">리빙</a><a href="/c/shopping.html">쇼핑</a><a href="/c/apptech.html">앱테크</a>
+      <a href="/">전체 기사</a><a href="/c/travel.html">여행</a><a href="/c/economy.html">경제</a><a href="/c/living.html">리빙</a><a href="/c/shopping.html">쇼핑</a>
     </div>
     <div>
       <b>안내</b>

@@ -227,6 +227,80 @@ DROP_PATTERNS = [
     r"다들", r"여러분",
 ]
 
+# ──────────────────── 블로그 후기 표현 제거 (뉴스는 후기 매체가 아니다) ────────────────────
+# 제목·요약·본문에 남는 '후기·내돈내산·솔직 리뷰·써보니' 같은 개인 체험 표현은
+# 뉴스·정보 가이드에 어울리지 않으므로 지우거나 안내형 표현으로 바꾼다.
+REVIEW_REPLACE = [
+    (r"내돈내산\s*후기", "구매 정보"),
+    (r"솔직\s*후기", "사용 정보"),
+    (r"솔직\s*리뷰", "사용 정보"),
+    (r"실사용\s*후기", "사용 정보"),
+    (r"시식\s*후기", "시식 정보"),
+    (r"섭취\s*후기", "섭취 정보"),
+    (r"이용\s*후기", "이용 정보"),
+    (r"방문\s*후기", "방문 정보"),
+    (r"구매\s*후기", "구매 정보"),
+    (r"주문\s*후기", "구매 정보"),
+    (r"사용\s*후기", "사용 정보"),
+    (r"한\s?달\s*후기", "한 달 사용 정보"),
+    (r"일주일\s*후기", "일주일 사용 정보"),
+    (r"(?:직접\s*)?써\s?보니", "확인한 결과"),
+    (r"(?:직접\s*)?써\s?보면", "확인하면"),
+    (r"(?:직접\s*)?먹어\s?보니", "확인한 결과"),
+    (r"다녀왔(?:습니다|어요|다|고|는데)?", "다녀온 곳입니다"),
+    (r"내돈내산", "직접 구매"),
+    (r"실사용기", "사용 정보"),
+    (r"솔직\s*담백(?:하게|한)?", "담백하게"),
+    (r"솔직(?:하게|히|한|한\s*점|스럽게)?", ""),
+    (r"\s*후기(?:입니다|이에요|를|가|는|도|처럼|들)?", ""),
+    (r"\s*리뷰(?:입니다|이에요|를|가|는|도|처럼|\s?\d[\d,]*\s?개)?", ""),
+]
+
+# 사실 없이 체험담만 늘어놓는 문장은 통째로 버린다.
+REVIEW_DROP = [
+    r"후기\s?보러", r"후기\s?보기", r"후기(?:들|를|을)?\s?(?:읽|보|찾|검색)",
+    r"내돈내산", r"실사용", r"써\s?보(?:니|며|면|면서|고|려고|기로|았|겠)",
+    r"먹어\s?보(?:니|며|면|면서|고|려고|라고|라는|았|겠)", r"다녀왔", r"개봉기",
+    r"사용해\s?보(?:니|면|며|면서|라고|라는|기로|았|겠)", r"썼(?:는데|더니|습니다)",
+    r"(?:한\s?달|일주일|2주|한달)\s?(?:동안|간|쯤)?\s?(?:써|사용|먹어)",
+    r"솔직(?:하게|히|한|담백)", r"리뷰가?\s?\d", r"구매(?:를\s?고민|하러)",
+    r"주문(?:했|한|해서)", r"직접\s?(?:마셔|써|먹어|입어)",
+    r"제가\s?(?:직접|써|사|먹|가)", r"엄마랑\s?(?:둘이|같이)?\s?(?:다녀|가|왔)",
+]
+REVIEW_DROP_RE = re.compile("|".join(f"(?:{p})" for p in REVIEW_DROP))
+
+
+def strip_review(text: str) -> str:
+    """제목·요약·문장에서 후기 표현을 지우거나 안내형으로 바꾼다."""
+    if not text:
+        return ""
+    out = text
+    for pat, rep in REVIEW_REPLACE:
+        out = re.sub(pat, rep, out)
+    out = re.sub(r"\s{2,}", " ", out)
+    out = re.sub(r"\s+([,.!?…])", r"\1", out)
+    out = re.sub(r"([,.!?…])\s*[,.]+", r"\1", out)
+    out = re.sub(r"[·,|｜]\s*$", "", out.strip())
+    return out.strip(" ,·|｜")
+
+
+def drop_review_voice(line: str) -> str:
+    """한 줄에서 체험담·후기 문장만 걷어 낸다(사실 문장은 남긴다)."""
+    if not line:
+        return ""
+    if not REVIEW_DROP_RE.search(line):
+        return line
+    kept = []
+    for sent in SENT_SPLIT.split(line):
+        s = sent.strip()
+        if not s:
+            continue
+        if REVIEW_DROP_RE.search(s) and not re.search(r"\d{2,}", s.replace(" ", "")):
+            continue
+        kept.append(s)
+    return " ".join(kept).strip()
+
+
 DROP_RE = re.compile("|".join(f"(?:{p})" for p in DROP_PATTERNS))
 
 # 문장 안에서 다듬는 표현(버리지 않고 바꾼다).
@@ -290,9 +364,12 @@ def apply_replacements(text: str) -> str:
 
 
 def droppable(sentence: str) -> bool:
-    """정보 없이 상투어·수다로만 된 문장인지."""
+    """정보 없이 상투어·수다·후기 체험담으로만 된 문장인지."""
     s = sentence.strip()
     if not s:
+        return True
+    # 개인 체험담(후기·내돈내산·써보니·다녀왔)은 숫자 사실이 없는 한 버린다.
+    if REVIEW_DROP_RE.search(s) and not re.search(r"\d{2,}", s.replace(" ", "")):
         return True
     if DROP_RE.search(s):
         # 상투 표현이 있어도 사실 정보가 길게 붙은 문장은 살린다.
@@ -607,6 +684,9 @@ def rewrite(text: str, mode: str = "news") -> str:
     # 명사형 어미가 남아 "쌓였는습니다"처럼 깨진 형태가 나오지 않게 한 번 더 바로잡는다.
     joined = re.sub(r"(?<=[가-힣])는(습니[다까])", r"\1", joined)
     joined = re.sub(r"(?:^|\s)[,·]+\s*", " ", joined)
+    # 후기·체험담 표현은 뉴스 문체에 남기지 않는다.
+    if mode == "news":
+        joined = strip_review(joined)
     return joined.strip()
 
 
@@ -647,6 +727,10 @@ def rewrite_title(title: str) -> str:
     t = t.rstrip(" ,")
     t = re.sub(r"\s*~\s*", " ", t).strip()
     t = re.sub(r"\s{2,}", " ", t)
+    # 제목에 남은 후기 표현(후기·내돈내산·솔직 리뷰·써보니)은 지운다.
+    t = strip_review(t)
+    t = re.sub(r"\s*[｜|]\s*(?=$)", "", t)
+    t = re.sub(r"\s{2,}", " ", t).strip()
     tail = t.split(" ")[-1]
     if not _is_hangul(tail[-1]) if tail else True:
         return t

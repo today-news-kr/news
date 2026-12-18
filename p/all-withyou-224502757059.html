@@ -38,7 +38,7 @@
 :root{
 --ink:#18181B;--muted:#6B675E;--line:#E6E0D4;--bg:#F6F3EC;--surface:#FFFFFF;--soft:#F2EDE3;
 --accent:#037A3B;--accent-soft:#E6F2EA;
---travel:#0f766e;--economy:#b45309;--living:#1d4ed8;--shopping:#be2350;--apptech:#4d7c0f;
+--travel:#0f766e;--economy:#b45309;--living:#1d4ed8;--shopping:#be2350;
 --radius:14px;--max:1120px;
 --shadow:0 1px 2px rgba(24,24,27,.04),0 12px 26px -14px rgba(24,24,27,.20);
 }
@@ -108,7 +108,6 @@ button{font:inherit}
 .chip.economy{color:var(--economy);background:#fbf0e2}
 .chip.living{color:var(--living);background:#e8eefc}
 .chip.shopping{color:var(--shopping);background:#fce8ee}
-.chip.apptech{color:var(--apptech);background:#eef4e2}
 .card-title{font-size:1.03rem;font-weight:800;line-height:1.42;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .more-wrap{text-align:center;margin:32px 0 6px}
 .more{border:1px solid var(--line);background:var(--surface);padding:13px 34px;border-radius:999px;font-weight:800;font-size:.95rem;cursor:pointer;color:var(--ink)}
@@ -226,9 +225,9 @@ button{font:inherit}
     <a class="brand" href="/" aria-label="인포투데이 뉴스 홈">
       <span class="mark" aria-hidden="true">인</span><span class="brand-name">인포투데이 뉴스</span>
     </a>
-    <div class="head-date" id="siteDate">2026년 12월 18일 금요일 기준 · 전체 633개 기사</div>
+    <div class="head-date" id="siteDate">2026년 12월 18일 금요일 기준 · 전체 333개 기사</div>
   </div>
-  <nav class="cat-nav" aria-label="카테고리"><a href="/">전체</a><a href="/c/travel.html">여행</a><a href="/c/economy.html" aria-current="page">경제</a><a href="/c/living.html">리빙</a><a href="/c/shopping.html">쇼핑</a><a href="/c/apptech.html">앱테크</a></nav>
+  <nav class="cat-nav" aria-label="카테고리"><a href="/">전체</a><a href="/c/travel.html">여행</a><a href="/c/economy.html" aria-current="page">경제</a><a href="/c/living.html">리빙</a><a href="/c/shopping.html">쇼핑</a></nav>
 </header>
 <main class="art" id="main">
   <nav class="crumb" aria-label="위치"><a href="/">홈</a><span>›</span><a href="/c/economy.html">경제</a></nav>
@@ -241,7 +240,7 @@ button{font:inherit}
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/all-withyou-224502757059.jpg" alt="&quot;달러 지금 샀다가 손해 본다,&quot; 달러 적금 vs 환율 ETF, 위험 차이 따져봤습니다" width="800" height="450" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
     <p class="curation-lead"><b>인포투데이 경제 큐레이션</b>생활 금융·경제 이슈와 실전 확인 사항을 정리했습니다.</p>
-    <div class="body"><p class="lead">요즘 원/달러 환율이 하루가 다르게 출렁이다 보니 달러 자산을 조금씩 모아 두려는 분들이 많아졌습니다.</p><p>12월 FOMC 금리 결정을 앞두고 한미 금리차 확대 우려까지 겹치면서 환율 변동성에 대한 관심도 커졌습니다.</p><p>그런데 실제로 달러 투자를 시작하려고 보면 은행에서 드는 달러 적금과 증권사에서 사는 달러 선물 ETF 중에 무엇을 골라야 할지 헷갈리곤 합니다.</p><p>두 상품의 수익 구조와 세금, 주의할 리스크를 알기 쉽게 비교합니다. 은행 달러 적금·외화예금 특징 은행 달러 적금과 외화 정기예금은 말 그대로 내 통장에 실제 달러를 적립해 두고 이자를 받는 방식입니다.</p><p>가장 큰 장점은 은행 예금자보호법에 따라 원리금 5,000만 원까지 보호 되고, 만기 뒤에 환전해서 해외여행 자금이나 미국 주식 매수용으로 바로 써도 된다는 실용성에 있습니다.</p><p>그리고 원/달러 환율이 올라서 얻은 환차익에 대해서는 비과세 혜택을 받는다는 점도 매력적이죠(이자에 대한 15.4% 세금만 원천징수).</p><p>다만 단점도 분명히 존재합니다. 은행 창구나 앱에서 원화를 달러로 바꾸고 다시 찾을 때 환전 수수료 (스프레드)가 발생합니다.</p><p>80~90% 환율 우대를 받더라도 잦은 매매는 수수료 부담으로 돌아오기 때문에 1년 이상 들고 갈 목돈에 어울립니다.</p><p>증권사 달러 환율 ETF 특징 반면 증권사 계좌에서 주식처럼 사고 파는 달러 선물 ETF(미국달러선물 추종 상품 등)는 단기 환율 변동에 빠르게 대응하고 싶을 때 유리합니다.</p><p>환전 절차를 거칠 필요 없이 원화로 1주 단위 소액 거래가 가능하고, 거래 시간 중 원할 때 즉시 팔아서 현금화할 수 있는 환금성이 뛰어납니다.</p><p>하지만 은행 달러 적금과 다른 세금 구조가 발목을 잡기도 합니다. 국내 상장 달러 선물 ETF는 매매차익 에 15.4% 배당소득세가 부과되고, 금융소득이 연 2,000만 원을 넘으면 종합소득세 합산 대상이 될 수 있습니다.</p><p>게다가 선물 계약을 다음 달로 넘기는 과정에서 미세한 롤오버 비용과 운용 보수가 빠져나가니, 장기 보유할수록 수수료가 누적된다는 점은 꼭 염두에 두셔야 합니다. 만약 절세 계좌인 ISA 안에서 매매하면 세금 부담을 줄일 수 있으니 계좌 선택도 중요합니다.</p></div>
+    <div class="body"><p class="lead">요즘 원/달러 환율이 하루가 다르게 출렁이다 보니 달러 자산을 조금씩 모아 두려는 분들이 많아졌습니다.</p><p>12월 FOMC 금리 결정을 앞두고 한미 금리차 확대 우려까지 겹치면서 환율 변동성에 대한 관심도 커졌습니다.</p><p>그런데 실제로 달러 투자를 시작하려고 보면 은행에서 드는 달러 적금과 증권사에서 사는 달러 선물 ETF 중에 무엇을 골라야 할지 헷갈리곤 합니다.</p><p>두 상품의 수익 구조와 세금, 주의할 리스크를 알기 쉽게 비교합니다. 은행 달러 적금·외화예금 특징 은행 달러 적금과 외화 정기예금은 말 그대로 내 통장에 실제 달러를 적립해 두고 이자를 받는 방식입니다.</p><p>가장 큰 장점은 은행 예금자보호법에 따라 원리금 5,000만 원까지 보호 되고, 만기 뒤에 환전해서 해외여행 자금이나 미국 주식 매수용으로 바로 써도 된다는 실용성에 있습니다.</p><p>그리고 원/달러 환율이 올라서 얻은 환차익에 대해서는 비과세 혜택을 받는다는 점도 매력적이죠(이자에 대한 15.4% 세금만 원천징수).</p><p>다만 단점도 분명히 존재합니다. 은행 창구나 앱에서 원화를 달러로 바꾸고 다시 찾을 때 환전 수수료 (스프레드)가 발생합니다.</p><p>80~90% 환율 우대를 받더라도 잦은 매매는 수수료 부담으로 돌아오기 때문에 1년 이상 들고 갈 목돈에 어울립니다.</p><p>증권사 달러 환율 ETF 특징 반면 증권사 계좌에서 주식처럼 사고 파는 달러 선물 ETF(미국달러선물 추종 상품 등)는 단기 환율 변동에 빠르게 대응하고 싶을 때 유리합니다.</p><p>환전 절차를 거칠 필요 없이 원화로 1주 단위 소액 거래가 가능하고 거래 시간 중 원할 때 즉시 팔아서 현금화할 수 있는 환금성이 뛰어납니다.</p><p>하지만 은행 달러 적금과 다른 세금 구조가 발목을 잡기도 합니다. 국내 상장 달러 선물 ETF는 매매차익 에 15.4% 배당소득세가 부과되고 금융소득이 연 2,000만 원을 넘으면 종합소득세 합산 대상이 될 수 있습니다.</p><p>게다가 선물 계약을 다음 달로 넘기는 과정에서 미세한 롤오버 비용과 운용 보수가 빠져나가니, 장기 보유할수록 수수료가 누적된다는 점은 꼭 염두에 두셔야 합니다. 만약 절세 계좌인 ISA 안에서 매매하면 세금 부담을 줄일 수 있으니 계좌 선택도 중요합니다.</p></div>
     <div class="src">
       <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
       <a class="cta" href="https://blog.naver.com/all-withyou/224502757059" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
@@ -249,7 +248,7 @@ button{font:inherit}
     </div>
     <div class="keywords" aria-label="키워드"><span>달러적금</span><span>환율ETF</span><span>달러투자</span><span>미국달러선물ETF</span><span>환율변동기재테크</span><span>외화예금비과세</span><span>환테크방법</span><span>달러분할매수</span></div>
   </article>
-  <nav class="pn" aria-label="이전·다음 기사"><a class="prev" href="/p/all-withyou-224502700239.html">← &quot;병원 영수증 없어도&quot; 놓친 실손보험금 3년 치 찾는다</a><a class="next" href="/p/all-withyou-224496356053.html">샥즈 오픈닷2 E320 후기, 귀 안 아픈 오픈형 이어폰 색상 이어커프 연결 및 사용 방법 →</a></nav>
+  <nav class="pn" aria-label="이전·다음 기사"><a class="prev" href="/p/all-withyou-224502700239.html">← &quot;병원 영수증 없어도&quot; 놓친 실손보험금 3년 치 찾는다</a><a class="next" href="/p/all-withyou-224496356053.html">샥즈 오픈닷2 E320, 오픈형 이어폰 착용감과 이어커프 연결 →</a></nav>
     <section class="related">
       <h2>같은 경제 기사 더 보기</h2>
       <div class="grid"><a class="card" href="/p/all-withyou-224520279514.html" aria-label="미국주식 양도소득세 250만원 공제와 12월 연말 절세 가이드"><span class="card-img"><img src="/assets/img/all-withyou-224520279514.jpg" alt="미국주식 양도소득세 250만원 공제와 12월 연말 절세 가이드" width="800" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip economy">경제</span><time datetime="2026-12-17">2026년 12월 17일</time></span><span class="card-title">미국주식 양도소득세 250만원 공제와 12월 연말 절세 가이드</span></a><a class="card" href="/p/all-withyou-224520177437.html" aria-label="월배당 ETF 종류별 현금흐름 포트폴리오 구성 가이드"><span class="card-img"><img src="/assets/img/all-withyou-224520177437.jpg" alt="월배당 ETF 종류별 현금흐름 포트폴리오 구성 가이드" width="800" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip economy">경제</span><time datetime="2026-12-17">2026년 12월 17일</time></span><span class="card-title">월배당 ETF 종류별 현금흐름 포트폴리오 구성 가이드</span></a><a class="card" href="/p/all-withyou-224520176584.html" aria-label="코스피 반등 전망 CNBC 인터뷰 이재명 대통령 경제 가이드"><span class="card-img"><img src="/assets/img/all-withyou-224520176584.jpg" alt="코스피 반등 전망 CNBC 인터뷰 이재명 대통령 경제 가이드" width="800" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip economy">경제</span><time datetime="2026-12-17">2026년 12월 17일</time></span><span class="card-title">코스피 반등 전망 CNBC 인터뷰 이재명 대통령 경제 가이드</span></a><a class="card" href="/p/all-withyou-224520172584.html" aria-label="한미반도체 SK하이닉스 HBM 관련주 외국인 기관 매매동향 가이드"><span class="card-img"><img src="/assets/img/all-withyou-224520172584.jpg" alt="한미반도체 SK하이닉스 HBM 관련주 외국인 기관 매매동향 가이드" width="800" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip economy">경제</span><time datetime="2026-12-17">2026년 12월 17일</time></span><span class="card-title">한미반도체 SK하이닉스 HBM 관련주 외국인 기관 매매동향 가이드</span></a></div>
@@ -260,11 +259,11 @@ button{font:inherit}
   <div class="foot-in">
     <div>
       <b>인포투데이 뉴스</b>
-      <p style="margin:0">여행·경제·리빙·쇼핑·앱테크 핵심 생활 정보를 매일 큐레이션해 전하는 인포투데이 뉴스입니다.</p>
+      <p style="margin:0">여행·경제·리빙·쇼핑 핵심 생활 정보를 매일 큐레이션해 전하는 인포투데이 뉴스입니다.</p>
     </div>
     <div>
       <b>카테고리</b>
-      <a href="/">전체 기사</a><a href="/c/travel.html">여행</a><a href="/c/economy.html">경제</a><a href="/c/living.html">리빙</a><a href="/c/shopping.html">쇼핑</a><a href="/c/apptech.html">앱테크</a>
+      <a href="/">전체 기사</a><a href="/c/travel.html">여행</a><a href="/c/economy.html">경제</a><a href="/c/living.html">리빙</a><a href="/c/shopping.html">쇼핑</a>
     </div>
     <div>
       <b>안내</b>

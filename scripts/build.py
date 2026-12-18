@@ -73,21 +73,19 @@ PROTECTED = {
 }
 
 CATEGORY_INTRO = {
-    "여행": "일본 소도시와 국내 근교까지, 직접 다녀온 여행지의 코스와 숙소·교통·비용 정보를 정리합니다.",
+    "여행": "일본 소도시와 국내 근교까지 여행지의 코스와 숙소·교통·비용 정보를 정리합니다.",
     "경제": "연말정산과 대출, 예금·적금 금리, 연금과 투자까지 생활에 바로 닿는 경제 정보를 전합니다.",
     "리빙": "집안 관리부터 건강, 자동차, 계절 생활 수칙까지 매일 쓰는 살림 정보를 모았습니다.",
-    "쇼핑": "코스트코·다이소·올리브영 등 실제로 써 본 제품의 가격과 후기를 솔직하게 비교합니다.",
-    "앱테크": "토스·카카오뱅크·케이뱅크 등 앱 혜택과 퀴즈 정답, 포인트 적립 방법을 한눈에 정리합니다.",
+    "쇼핑": "코스트코·다이소·올리브영 등 생활 제품의 가격과 구매 기준을 비교합니다.",
 }
 
 # 기사 본문 시작 직전에 넣는 카테고리별 뉴스 큐레이션 한 줄.
 # 뉴스 기사에서 1인칭 후기·정보 글로 넘어가는 지점을 부드럽게 잇는다.
 CURATION_LEADS = {
     "여행": "인기 여행지의 방문 일정과 숙소·교통·비용 정보를 정리했습니다.",
-    "쇼핑": "실제 구매·사용 기준에서 제품의 가격과 성능을 비교했습니다.",
+    "쇼핑": "구매 판단에 필요한 제품의 가격과 성능 정보를 비교했습니다.",
     "경제": "생활 금융·경제 이슈와 실전 확인 사항을 정리했습니다.",
     "리빙": "일상에 적용할 수 있는 생활 정보를 전했습니다.",
-    "앱테크": "당일 참여할 수 있는 리워드·시세 정보를 정리했습니다.",
 }
 
 
@@ -146,6 +144,32 @@ def meta_description(text: str, limit: int = 150) -> str:
 def sentences(text: str) -> list[str]:
     parts = re.split(r"(?<=[.!?…])\s+", (text or "").strip())
     return [p.strip() for p in parts if p.strip()]
+
+
+# 메타 설명·RSS에 남기지 않는 블로그 체험담 표지(엄마랑·다녀왔·써보니 등).
+PERSONAL_VOICE = re.compile(
+    r"(엄마랑|아빠랑|부모님이랑|다녀왔|저는|제가|내가|저희|우리\s?(?:집|가족)|써\s?보|먹어\s?보|"
+    r"후기|솔직|내돈내산|리뷰|샀습니다|구매했|주문했|안녕해야)"
+)
+
+
+def description_text(post: dict, limit: int = 150) -> str:
+    """기사 메타 설명. 가이드 본문이 있으면 첫 문단, 없으면 체험담을 걷어 낸 사실 문장으로 만든다.
+
+    뉴스 사이트의 검색 결과·RSS에 "엄마랑 다녀왔어요" 같은 블로그 후기 문장이
+    그대로 노출되지 않게 하는 것이 목적이다.
+    """
+    guide = manual_guide_blocks(post)
+    if guide:
+        for kind, text in guide:
+            if kind == "p" and len(text.strip()) >= 60:
+                return meta_description(news_style.strip_review(text.strip()), limit)
+    excerpt = clean_text(post.get("excerpt") or "")
+    kept = [s for s in sentences(excerpt) if not PERSONAL_VOICE.search(s) and len(s) >= 25]
+    text = " ".join(kept[:3]).strip()
+    if len(text) < 40:
+        text = excerpt
+    return meta_description(news_style.strip_review(text), limit)
 
 
 def paragraphs(text: str, per: int = 2) -> list[str]:
@@ -514,17 +538,22 @@ def _cached_config() -> dict:
 
 
 def short_title(post: dict, cfg: dict) -> str:
-    """목록 카드에 쓰는 제목. 가이드 확정 제목 → 홈판 제목(HOME_TITLES) → 원제목 순."""
-    mapped = guide_title(post, cfg) or cfg.get("home_titles", {}).get(post["title"])
+    """목록 카드·기사 h1에 쓰는 제목.
+
+    가이드 확정 제목 → 글번호별 지정 제목(title_overrides) → 홈판 제목(HOME_TITLES) → 원제목 순.
+    h1과 카드가 같은 제목을 쓰도록 기사 페이지도 이 함수를 쓴다.
+    """
+    mapped = (
+        guide_title(post, cfg)
+        or (cfg.get("title_overrides") or {}).get(post.get("id"))
+        or cfg.get("home_titles", {}).get(post["title"])
+    )
     return news_style.rewrite_title((mapped or post["title"]).strip())
 
 
 def display_title(post: dict) -> str:
-    """기사 페이지 h1·메타에 쓰는 제목(가이드 확정 제목이 있으면 그것을, 없으면 원제목을 신문 표제체로)."""
-    mapped = guide_title(post)
-    if mapped:
-        return mapped
-    return news_style.rewrite_title((post.get("title") or "").strip())
+    """기사 페이지 h1·메타·og:title 제목(카드와 같은 제목)."""
+    return short_title(post, _cached_config())
 
 
 def _title_key(text: str) -> str:
@@ -816,6 +845,17 @@ def kw_hit(kw: str, low: str) -> bool:
     return k in low
 
 
+def blocked_title(cfg: dict, title: str) -> bool:
+    """사이트에서 다루지 않는 글(앱테크·퀴즈·포인트·운세 등)인지 본다.
+
+    예나님 지시(2026-12-18): "각 카테고리별로 그 카테고리에 맞는 내용만 들어가야 되고
+    앱테크나 이런 건 다 빼" — 퀴즈 정답·포인트 적립·운세 같은 앱테크성 글은
+    수집·분류 단계에서 막아 data.json·목록·사이트맵·RSS에 들어오지 않는다.
+    """
+    low = (title or "").lower()
+    return any(kw_hit(k, low) for k in (cfg.get("blocked") or {}).get("title_any", []))
+
+
 def classify(cfg: dict, blog: str, title: str) -> str:
     """제목 키워드 점수 + 블로그 성격 + 우선 규칙으로 분류한다.
 
@@ -826,6 +866,8 @@ def classify(cfg: dict, blog: str, title: str) -> str:
     """
     rules = cfg["category_rules"]
     blogs = cfg["blogs"]
+    if blocked_title(cfg, title):
+        return ""  # 앱테크성 글은 어느 카테고리에도 넣지 않고 버린다
     default_cat = blogs[blog]["default_cat"]
     low = title.lower()
 
@@ -835,9 +877,11 @@ def classify(cfg: dict, blog: str, title: str) -> str:
 
     if any(kw_hit(b, low) for b in cfg.get("product_brands", [])):
         return "쇼핑"
+    # '청소법·보관법·버리는 법' 같은 살림 방법 글은 제품명이 있어도 리빙에 둔다.
+    howto = any(kw_hit(k, low) for k in cfg.get("howto_keywords", []))
     items = cfg.get("product_items", [])
     signals = cfg.get("product_signals", [])
-    if any(kw_hit(i, low) for i in items) and any(kw_hit(s, low) for s in signals):
+    if not howto and any(kw_hit(i, low) for i in items) and any(kw_hit(s, low) for s in signals):
         return "쇼핑"
 
     strong_travel = ("여행", "호텔", "숙소", "료칸", "온천", "항공", "공항", "숙박", "풀빌라", "자쿠지", "버스투어", "객실", "1박", "2박")
@@ -1329,6 +1373,9 @@ def normalize_post(post: dict, cfg: dict) -> dict:
         post["catLocked"] = True
     elif not post.get("catLocked") or post.get("cat") not in valid:
         post["cat"] = classify(cfg, post["blog"], post["title"])
+    # 문을 닫은 글(앱테크·퀴즈·운세)은 고정 카테고리보다 우선해 내보내지 않는다.
+    if post["cat"] not in valid:
+        post["cat"] = ""
     return post
 
 
@@ -1386,6 +1433,8 @@ def merge_posts(existing: list[dict], incoming: list[dict], cfg: dict) -> tuple[
             "imgRemote": item["imgRemote"],
             "tags": item.get("tags", []),
         }
+        if not post["cat"]:
+            continue  # 앱테크성 글은 처음부터 데이터에 넣지 않는다
         posts.append(post)
         ids.add(new_id)
         by_url[key_url] = post
@@ -1560,7 +1609,7 @@ CSS = """
 :root{
 --ink:#18181B;--muted:#6B675E;--line:#E6E0D4;--bg:#F6F3EC;--surface:#FFFFFF;--soft:#F2EDE3;
 --accent:#037A3B;--accent-soft:#E6F2EA;
---travel:#0f766e;--economy:#b45309;--living:#1d4ed8;--shopping:#be2350;--apptech:#4d7c0f;
+--travel:#0f766e;--economy:#b45309;--living:#1d4ed8;--shopping:#be2350;
 --radius:14px;--max:1120px;
 --shadow:0 1px 2px rgba(24,24,27,.04),0 12px 26px -14px rgba(24,24,27,.20);
 }
@@ -1630,7 +1679,6 @@ button{font:inherit}
 .chip.economy{color:var(--economy);background:#fbf0e2}
 .chip.living{color:var(--living);background:#e8eefc}
 .chip.shopping{color:var(--shopping);background:#fce8ee}
-.chip.apptech{color:var(--apptech);background:#eef4e2}
 .card-title{font-size:1.03rem;font-weight:800;line-height:1.42;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .more-wrap{text-align:center;margin:32px 0 6px}
 .more{border:1px solid var(--line);background:var(--surface);padding:13px 34px;border-radius:999px;font-weight:800;font-size:.95rem;cursor:pointer;color:var(--ink)}
@@ -1918,7 +1966,7 @@ def render_index(cfg: dict, posts: list[dict], data: dict) -> str:
     if(!loading){{
       loading=fetch('/data.json',{{credentials:'same-origin'}}).then(function(r){{return r.json();}}).then(function(d){{
         all=(d.posts||[]).map(function(p){{return p;}});
-        var slugs={{'여행':'travel','경제':'economy','리빙':'living','쇼핑':'shopping','앱테크':'apptech'}};
+        var slugs={{'여행':'travel','경제':'economy','리빙':'living','쇼핑':'shopping'}};
         all.forEach(function(p){{p.catSlug=slugs[p.cat]||'';}});
         if(all.length){{
           var d0=all[0].date, dt=new Date(d0+'T00:00:00');
@@ -2067,7 +2115,7 @@ def render_article(cfg: dict, post: dict, posts: list[dict]) -> str:
     url = f"{base}/p/{post['id']}.html"
     art_title = display_title(post)
     title = f"{art_title} | {site['name']}"
-    desc = meta_description(post.get("excerpt") or "", 150) or f"{art_title} - {site['name']}"
+    desc = description_text(post, 150) or f"{art_title} - {site['name']}"
     image_url = base + (post.get("img") or "/assets/img/logo.png")
     body_html = ""
     guide_blocks = manual_guide_blocks(post)
@@ -2380,7 +2428,7 @@ def render_feed(cfg: dict, posts: list[dict], limit: int = 50) -> str:
             f"<item><title>{esc(short_title(p, cfg))}</title><link>{esc(base)}/p/{esc(p['id'])}.html</link>"
             f"<guid isPermaLink=\"true\">{esc(base)}/p/{esc(p['id'])}.html</guid>"
             f"<pubDate>{datetime.fromtimestamp(int(p['ts']), KST).strftime('%a, %d %b %Y %H:%M:%S +0900')}</pubDate>"
-            f"<description>{esc(meta_description(p.get('excerpt') or '', 200))}</description></item>"
+            f"<description>{esc(description_text(p, 200))}</description></item>"
         )
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -2466,7 +2514,7 @@ def ensure_og_cover() -> None:
             draw.rounded_rectangle((90, 150, 230, 290), radius=34, fill=(11, 107, 58))
             draw.text((160, 220), "인", font=ImageFont.truetype(font_path, 120), fill=(255, 255, 255), anchor="mm")
             draw.text((270, 222), "인포투데이 뉴스", font=title, fill=(17, 22, 27), anchor="lm")
-            draw.text((92, 350), "여행 · 경제 · 리빙 · 쇼핑 · 앱테크", font=sub, fill=(93, 103, 115))
+            draw.text((92, 350), "여행 · 경제 · 리빙 · 쇼핑", font=sub, fill=(93, 103, 115))
             draw.text((92, 410), "매일 아침, 생활에 바로 닿는 핵심 정보", font=sub, fill=(93, 103, 115))
             draw.text((92, 540), "news.infotoday.kr", font=sub, fill=(11, 107, 58))
         im.save(dest, "PNG", optimize=True)
@@ -2611,6 +2659,28 @@ def main() -> int:
             p["cat"] = locks[p["id"]]
             p["catLocked"] = True
 
+    # 카테고리에 맞지 않는 글(앱테크·퀴즈·운세 등)은 데이터·목록·사이트맵·RSS에서 내리고
+    # 개별 페이지도 지운다. 예나님 지시: "카테고리별로 그 카테고리에 맞는 내용만".
+    valid_cats = [c["name"] for c in cfg["categories"]]
+    dropped = [p for p in posts if p.get("cat") not in valid_cats or blocked_title(cfg, p.get("title") or "")]
+    if dropped:
+        posts = [p for p in posts if p not in dropped]
+        for p in dropped:
+            stale = P_DIR / f"{p['id']}.html"
+            if stale.exists():
+                stale.unlink()
+        log(f"· 카테고리 밖·앱테크성 글 {len(dropped)}건 내림")
+
+    # 이전 빌드에만 남아 있는 페이지(내린 글·없어진 카테고리)도 함께 정리한다.
+    keep_ids = {p["id"] for p in posts}
+    for stale in P_DIR.glob("*.html"):
+        if stale.stem not in keep_ids:
+            stale.unlink()
+    keep_slugs = {c["slug"] for c in cfg["categories"]}
+    for stale in C_DIR.glob("*.html"):
+        if stale.stem not in keep_slugs:
+            stale.unlink()
+
     if not args.no_images:
         downloaded = 0
         for p in posts:
@@ -2710,7 +2780,7 @@ def main() -> int:
     log(f"  - 카테고리 페이지: {len(cfg['categories'])}개 (/c/*.html)")
     log("  - 정책 페이지: privacy.html · terms.html")
     log(f"  - 이미지 파일: {len(list(IMG_DIR.glob('*')))}개")
-    log(f"  - 최신 기사: {posts[0]['date']} · {posts[0]['title'][:40]}" if posts else "  - 기사 없음")
+    log(f"  - 최신 기사: {posts[0]['date']} · {short_title(posts[0], cfg)[:40]}" if posts else "  - 기사 없음")
     log(f"  - 카테고리 분포: {', '.join(f'{k} {v}' for k, v in counts.items())}")
     return 0
 

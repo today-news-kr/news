@@ -57,6 +57,8 @@ def main() -> int:
     # 2) 기사 페이지
     cfg_early = json.loads(read(ROOT / "scripts" / "config.json"))
     guide_titles = cfg_early.get("guide_titles") or {}
+    title_overrides = cfg_early.get("title_overrides") or {}
+    home_titles = cfg_early.get("home_titles") or {}
     sample = posts[:5] + posts[-5:]
     for p in sample:
         path = ROOT / "p" / f"{p['id']}.html"
@@ -64,7 +66,13 @@ def main() -> int:
         if not path.exists():
             continue
         page = read(path)
-        shown = guide_titles.get(p["id"]) or news_style.rewrite_title(p["title"])
+        mapped = (
+            guide_titles.get(p["id"])
+            or title_overrides.get(p["id"])
+            or home_titles.get(p["title"])
+            or p["title"]
+        )
+        shown = news_style.rewrite_title(mapped)
         expected_title = html.escape(f"{shown} | 인포투데이 뉴스", quote=True)
         need(f"<title>{expected_title}</title>" in page, f"{path.name}: title 불일치")
         for tag in (
@@ -232,6 +240,43 @@ def main() -> int:
         found = next((p for p in posts if p["id"] == pid), None)
         if found:
             need(found["cat"] == cat, f"{pid}: 카테고리 {found['cat']} (지정값 {cat} 아님)")
+
+    # 12) 앱테크 제외 · 카테고리 순도 · 후기 표현 금지 (2026-12-18 예나님 지시)
+    cats_now = {c["name"] for c in cfg["categories"]}
+    need("앱테크" not in cats_now, "카테고리에 앱테크가 남아 있습니다")
+    need("앱테크" not in index, "메인 페이지에 '앱테크' 문구가 남아 있습니다")
+    need(not (ROOT / "c" / "apptech.html").exists(), "c/apptech.html 이 남아 있습니다")
+    for name in ("feed.xml", "rss.xml", "sitemap.xml"):
+        need("앱테크" not in read(ROOT / name), f"{name} 에 앱테크가 남아 있습니다")
+    bad_cat = [p["id"] for p in posts if p["cat"] not in cats_now]
+    need(not bad_cat, f"카테고리 밖 기사 {len(bad_cat)}건: {bad_cat[:3]}")
+
+    REVIEW = re.compile(r"(후기|내돈내산|솔직\s*(?:후기|리뷰)|써\s?보니|먹어\s?보니|다녀왔|실사용기)")
+    review_hits: list[str] = []
+    for p in posts:
+        home_title = p.get("homeTitle") or ""
+        if REVIEW.search(home_title):
+            review_hits.append(f"{p['id']} 목록 제목: {home_title[:60]}")
+        page = read(ROOT / "p" / f"{p['id']}.html")
+        t = re.search(r"<title>(.*?)</title>", page)
+        if t and REVIEW.search(html.unescape(t.group(1))):
+            review_hits.append(f"{p['id']} 기사 제목: {html.unescape(t.group(1))[:60]}")
+        d = re.search(r'<meta name="description" content="([^"]*)"', page)
+        if d and REVIEW.search(html.unescape(d.group(1))):
+            review_hits.append(f"{p['id']} 메타 설명: {html.unescape(d.group(1))[:60]}")
+    need(not review_hits, f"제목·설명에 후기 표현 {len(review_hits)}건: {review_hits[:5]}")
+
+    # 카테고리 페이지에는 그 카테고리 기사만 보인다.
+    by_cat: dict[str, set[str]] = {}
+    for p in posts:
+        by_cat.setdefault(p["cat"], set()).add(p["id"])
+    for c in cfg["categories"]:
+        page = read(ROOT / "c" / f"{c['slug']}.html")
+        for other, ids in by_cat.items():
+            if other == c["name"]:
+                continue
+            leaked = [i for i in ids if f'/p/{i}.html"' in page]
+            need(not leaked, f"{c['slug']}.html 에 '{other}' 기사 {len(leaked)}건이 섞였습니다: {leaked[:3]}")
 
     print(f"· 검사 기사 {len(posts)}건 / sitemap URL {len(locs)}건 / index {size:,} bytes")
     for w in warnings:

@@ -38,7 +38,7 @@
 :root{
 --ink:#18181B;--muted:#6B675E;--line:#E6E0D4;--bg:#F6F3EC;--surface:#FFFFFF;--soft:#F2EDE3;
 --accent:#037A3B;--accent-soft:#E6F2EA;
---travel:#0f766e;--economy:#b45309;--living:#1d4ed8;--shopping:#be2350;--apptech:#4d7c0f;
+--travel:#0f766e;--economy:#b45309;--living:#1d4ed8;--shopping:#be2350;
 --radius:14px;--max:1120px;
 --shadow:0 1px 2px rgba(24,24,27,.04),0 12px 26px -14px rgba(24,24,27,.20);
 }
@@ -108,7 +108,6 @@ button{font:inherit}
 .chip.economy{color:var(--economy);background:#fbf0e2}
 .chip.living{color:var(--living);background:#e8eefc}
 .chip.shopping{color:var(--shopping);background:#fce8ee}
-.chip.apptech{color:var(--apptech);background:#eef4e2}
 .card-title{font-size:1.03rem;font-weight:800;line-height:1.42;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .more-wrap{text-align:center;margin:32px 0 6px}
 .more{border:1px solid var(--line);background:var(--surface);padding:13px 34px;border-radius:999px;font-weight:800;font-size:.95rem;cursor:pointer;color:var(--ink)}
@@ -226,9 +225,9 @@ button{font:inherit}
     <a class="brand" href="/" aria-label="인포투데이 뉴스 홈">
       <span class="mark" aria-hidden="true">인</span><span class="brand-name">인포투데이 뉴스</span>
     </a>
-    <div class="head-date" id="siteDate">2026년 12월 18일 금요일 기준 · 전체 633개 기사</div>
+    <div class="head-date" id="siteDate">2026년 12월 18일 금요일 기준 · 전체 333개 기사</div>
   </div>
-  <nav class="cat-nav" aria-label="카테고리"><a href="/">전체</a><a href="/c/travel.html">여행</a><a href="/c/economy.html" aria-current="page">경제</a><a href="/c/living.html">리빙</a><a href="/c/shopping.html">쇼핑</a><a href="/c/apptech.html">앱테크</a></nav>
+  <nav class="cat-nav" aria-label="카테고리"><a href="/">전체</a><a href="/c/travel.html">여행</a><a href="/c/economy.html" aria-current="page">경제</a><a href="/c/living.html">리빙</a><a href="/c/shopping.html">쇼핑</a></nav>
 </header>
 <main class="art" id="main">
   <nav class="crumb" aria-label="위치"><a href="/">홈</a><span>›</span><a href="/c/economy.html">경제</a></nav>
@@ -241,7 +240,7 @@ button{font:inherit}
     </div>
     <figure class="hero-img" style="margin:22px 0"><img src="/assets/img/all-withyou-224499472066.jpg" alt="매달 40만 원에 보너스 30% 달라는 부모님, 내 가정 경제 무너지데 계속 드려야 하나?" width="800" height="450" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></figure>
     <p class="curation-lead"><b>인포투데이 경제 큐레이션</b>생활 금융·경제 이슈와 실전 확인 사항을 정리했습니다.</p>
-    <div class="body"><p class="lead">22살 첫 취업 때부터 부모님 집 월세를 도맡아 내고, 매달 생활비 30~40만 원에 보너스 30%까지 챙겨드린 딸이 있습니다.</p><p>지금은 34살, 19개월 아이를 키우는 워킹맘이 됐습니다. 최근에는 친정엄마가 살 집까지 본인 현금과 대출을 보태 마련해 드렸지만, 여전히 보너스 30%를 달라는 요구가 계속된다는 사연이 올라왔습니다.</p><p>가족 간 도리의 문제로 보이기 쉽지만, 실제로는 한 가정의 자산 형성을 막는 심각한 가계 재무 리스크다.</p><p>[1. 매달 40만 원+보너스 30%, 10년이면 사라지는 돈 매달 40만 원이면 1년에 480만 원입니다. 여기에 연 보너스 500만 원 기준으로 30%인 150만 원을 더하면 1년에만 630만 원이 고정으로 빠져나갑니다.</p><p>이 금액을 10년 동안 보내면 원금만 6,300만 원입니다. 연 4~5%대 예·적금이나 안전자산에 넣어뒀을 때 붙는 복리 이자까지 합치면, 약 8,000만 원 가까운 종잣돈이 우리 집 통장에서 사라지는 셈입니다.</p><p>[2. 내 집 마련과 대출 한도까지 흔들립니다. 결혼 후 아이까지 있는 가정에서 매년 630만 원의 현금흐름이 막히면 주거 사다리부터 무너집니다.</p><p>당장 매달 빠져나가는 고정비 때문에 주택담보대출 원리금 상환 여력이 줄어 대출 한도 자체가 깎이기 쉽습니다.</p><p>사연 속 주인공처럼 부모님 주거 문제와 명의가 얽히면서 정작 부부가 살 집을 제때 매수하지 못하면, 수억 원대 시세 상승 기회비용까지 고스란히 떠안게 됩니다.</p><p>아이 교육비와 비상금 저축이 밀리면서 가계 재무 구조가 한 번 꼬이면 회복하는 데 몇 배의 시간이 걸립니다.</p><p>[3. 다주택·증여세 세금 폭탄 위험 부모님 집을 자녀 명의로 사드리거나 생활비를 큰 금액으로 계속 보내면 세금 문제도 함께 따라옵니다.</p><p>자녀가 본인의 집을 추가로 살 때 1가구 2주택이 되면서 취득세와 양도소득세 부담이 크게 늘어납니다.</p><p>반대로 부모님께 집 명의를 넘기려 해도 수천만 원대 증여세가 발생해 이러지도 저러지도 못하는 상황이 옵니다.</p><p>[4. 가정 경제를 지키는 부모님 지원 기준 내 가정을 무너뜨리지 않으려면 경제적 기준을 숫자로 세워야 합니다.</p></div>
+    <div class="body"><p class="lead">22살 첫 취업 때부터 부모님 집 월세를 도맡아 내고 매달 생활비 30~40만 원에 보너스 30%까지 챙겨드린 딸이 있습니다.</p><p>지금은 34살, 19개월 아이를 키우는 워킹맘이 됐습니다. 최근에는 친정엄마가 살 집까지 본인 현금과 대출을 보태 마련해 드렸지만 여전히 보너스 30%를 달라는 요구가 계속된다는 사연이 올라왔습니다.</p><p>가족 간 도리의 문제로 보이기 쉽지만 실제로는 한 가정의 자산 형성을 막는 심각한 가계 재무 리스크다.</p><p>[1. 매달 40만 원+보너스 30%, 10년이면 사라지는 돈 매달 40만 원이면 1년에 480만 원입니다. 여기에 연 보너스 500만 원 기준으로 30%인 150만 원을 더하면 1년에만 630만 원이 고정으로 빠져나갑니다.</p><p>이 금액을 10년 동안 보내면 원금만 6,300만 원입니다. 연 4~5%대 예·적금이나 안전자산에 넣어뒀을 때 붙는 복리 이자까지 합치면 약 8,000만 원 가까운 종잣돈이 우리 집 통장에서 사라지는 셈입니다.</p><p>[2. 내 집 마련과 대출 한도까지 흔들립니다. 결혼 후 아이까지 있는 가정에서 매년 630만 원의 현금흐름이 막히면 주거 사다리부터 무너집니다.</p><p>당장 매달 빠져나가는 고정비 때문에 주택담보대출 원리금 상환 여력이 줄어 대출 한도 자체가 깎이기 쉽습니다.</p><p>사연 속 주인공처럼 부모님 주거 문제와 명의가 얽히면서 정작 부부가 살 집을 제때 매수하지 못하면 수억 원대 시세 상승 기회비용까지 고스란히 떠안게 됩니다.</p><p>아이 교육비와 비상금 저축이 밀리면서 가계 재무 구조가 한 번 꼬이면 회복하는 데 몇 배의 시간이 걸립니다.</p><p>[3. 다주택·증여세 세금 폭탄 위험 부모님 집을 자녀 명의로 사드리거나 생활비를 큰 금액으로 계속 보내면 세금 문제도 함께 따라옵니다.</p><p>자녀가 본인의 집을 추가로 살 때 1가구 2주택이 되면서 취득세와 양도소득세 부담이 크게 늘어납니다.</p><p>반대로 부모님께 집 명의를 넘기려 해도 수천만 원대 증여세가 발생해 이러지도 저러지도 못하는 상황이 옵니다.</p><p>[4. 가정 경제를 지키는 부모님 지원 기준 내 가정을 무너뜨리지 않으려면 경제적 기준을 숫자로 세워야 합니다.</p></div>
     <div class="src">
       <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
       <a class="cta" href="https://blog.naver.com/all-withyou/224499472066" target="_blank" rel="sponsored nofollow noopener">네이버 블로그 원문 전체보기 ›</a>
@@ -249,7 +248,7 @@ button{font:inherit}
     </div>
     <div class="keywords" aria-label="키워드"><span>부모님생활비</span><span>부모님용돈</span><span>부모님경제적지원</span><span>결혼후생활비</span><span>워킹맘재테크</span><span>맞벌이가정재테크</span><span>가계부관리</span><span>내집마련</span></div>
   </article>
-  <nav class="pn" aria-label="이전·다음 기사"><a class="prev" href="/p/rkwhr83-224499637462.html">← 카카오뱅크 AI 이모지 카카오페이 퀴즈 정답 12월 1일 OX 앱테크 꿀팁</a><a class="next" href="/p/rkwhr83-224499572721.html">토스 두근두근 1등 찍기 행운퀴즈 정답 12월 1일 놓치면 손해 팁 →</a></nav>
+  <nav class="pn" aria-label="이전·다음 기사"><a class="prev" href="/p/rkwhr83-10.html">← 하우스텐보스 겨울 일루미네이션, 입장권 사기 전에 꼭 확인할 것</a><a class="next" href="/p/rkwhr83-51.html">일본 마운자로 이제 못 산다고? 선입금까지 취소되는 이유 →</a></nav>
     <section class="related">
       <h2>같은 경제 기사 더 보기</h2>
       <div class="grid"><a class="card" href="/p/all-withyou-224520279514.html" aria-label="미국주식 양도소득세 250만원 공제와 12월 연말 절세 가이드"><span class="card-img"><img src="/assets/img/all-withyou-224520279514.jpg" alt="미국주식 양도소득세 250만원 공제와 12월 연말 절세 가이드" width="800" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip economy">경제</span><time datetime="2026-12-17">2026년 12월 17일</time></span><span class="card-title">미국주식 양도소득세 250만원 공제와 12월 연말 절세 가이드</span></a><a class="card" href="/p/all-withyou-224520177437.html" aria-label="월배당 ETF 종류별 현금흐름 포트폴리오 구성 가이드"><span class="card-img"><img src="/assets/img/all-withyou-224520177437.jpg" alt="월배당 ETF 종류별 현금흐름 포트폴리오 구성 가이드" width="800" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip economy">경제</span><time datetime="2026-12-17">2026년 12월 17일</time></span><span class="card-title">월배당 ETF 종류별 현금흐름 포트폴리오 구성 가이드</span></a><a class="card" href="/p/all-withyou-224520176584.html" aria-label="코스피 반등 전망 CNBC 인터뷰 이재명 대통령 경제 가이드"><span class="card-img"><img src="/assets/img/all-withyou-224520176584.jpg" alt="코스피 반등 전망 CNBC 인터뷰 이재명 대통령 경제 가이드" width="800" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip economy">경제</span><time datetime="2026-12-17">2026년 12월 17일</time></span><span class="card-title">코스피 반등 전망 CNBC 인터뷰 이재명 대통령 경제 가이드</span></a><a class="card" href="/p/all-withyou-224520172584.html" aria-label="한미반도체 SK하이닉스 HBM 관련주 외국인 기관 매매동향 가이드"><span class="card-img"><img src="/assets/img/all-withyou-224520172584.jpg" alt="한미반도체 SK하이닉스 HBM 관련주 외국인 기관 매매동향 가이드" width="800" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span><span class="card-meta"><span class="chip economy">경제</span><time datetime="2026-12-17">2026년 12월 17일</time></span><span class="card-title">한미반도체 SK하이닉스 HBM 관련주 외국인 기관 매매동향 가이드</span></a></div>
@@ -260,11 +259,11 @@ button{font:inherit}
   <div class="foot-in">
     <div>
       <b>인포투데이 뉴스</b>
-      <p style="margin:0">여행·경제·리빙·쇼핑·앱테크 핵심 생활 정보를 매일 큐레이션해 전하는 인포투데이 뉴스입니다.</p>
+      <p style="margin:0">여행·경제·리빙·쇼핑 핵심 생활 정보를 매일 큐레이션해 전하는 인포투데이 뉴스입니다.</p>
     </div>
     <div>
       <b>카테고리</b>
-      <a href="/">전체 기사</a><a href="/c/travel.html">여행</a><a href="/c/economy.html">경제</a><a href="/c/living.html">리빙</a><a href="/c/shopping.html">쇼핑</a><a href="/c/apptech.html">앱테크</a>
+      <a href="/">전체 기사</a><a href="/c/travel.html">여행</a><a href="/c/economy.html">경제</a><a href="/c/living.html">리빙</a><a href="/c/shopping.html">쇼핑</a>
     </div>
     <div>
       <b>안내</b>
