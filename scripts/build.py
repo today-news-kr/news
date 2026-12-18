@@ -2166,7 +2166,9 @@ def render_article(cfg: dict, post: dict, posts: list[dict]) -> str:
             parts.append(f'<a class="next" href="/p/{esc(older["id"])}.html">{esc(short_title(older, cfg))} →</a>')
         pn = f'<nav class="pn" aria-label="이전·다음 기사">{"".join(parts)}</nav>'
 
-    tags = [t for t in (post.get("tags") or []) if t][:8]
+    # 후기·리뷰 같은 블로그 태그는 키워드 칩으로도 노출하지 않는다.
+    REVIEW_TAG = re.compile(r"(후기|리뷰|내돈내산|써\s?보|개봉)")
+    tags = [t for t in (post.get("tags") or []) if t and not REVIEW_TAG.search(t)][:8]
     tag_html = ""
     if tags:
         tag_html = '<div class="keywords" aria-label="키워드">' + "".join(f"<span>{esc(t)}</span>" for t in tags) + "</div>"
@@ -2247,7 +2249,7 @@ def render_article(cfg: dict, post: dict, posts: list[dict]) -> str:
     {curation}
     <div class="body">{body_html}</div>
     <div class="src">
-      <p class="src-note">사진과 자세한 후기는 원문에서 이어집니다.</p>
+      <p class="src-note">사진과 세부 내용은 원문에서 이어집니다.</p>
       <a class="cta" href="{esc(source_href)}" target="_blank" rel="sponsored nofollow noopener">{esc(source_label)}</a>
       <p class="fine">이 기사는 공개된 원출처의 정보를 일부 요약해 정리했습니다. 전체 내용과 세부 조건은 원문에서 확인할 수 있습니다.</p>
     </div>
