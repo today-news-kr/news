@@ -228,7 +228,7 @@ button{font:inherit}
     <a class="brand" href="/" aria-label="인포투데이 뉴스 홈">
       <span class="mark" aria-hidden="true">인</span><h1 class="brand-name">인포투데이 뉴스</h1>
     </a>
-    <div class="head-date" id="siteDate">2026년 12월 18일 금요일 기준 · 전체 341개 기사</div>
+    <div class="head-date" id="siteDate">2026년 12월 19일 토요일 기준 · 전체 341개 기사</div>
   </div>
   <nav class="cat-nav" aria-label="카테고리"><a href="/" aria-current="page">전체</a><a href="/c/travel.html">여행</a><a href="/c/economy.html">경제</a><a href="/c/living.html">리빙</a><a href="/c/shopping.html">쇼핑</a></nav>
 </header>
@@ -236,12 +236,12 @@ button{font:inherit}
   <p class="tagline">여행·경제·리빙·쇼핑 핵심 생활 정보를 매일 큐레이션해 전하는 인포투데이 뉴스입니다.</p>
   <section class="hero" id="hero" aria-label="주요 기사">
       <a class="lead" href="/p/nj9415-224520241958.html">
-        <span class="lead-img"><img src="/assets/img/nj9415-224520241958.jpg" alt="고려은단 비타민C 1000 600정 효능과 하루 권장량 섭취 가이드" width="800" height="471" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span>
+        <span class="lead-img"><img src="/assets/img/nj9415-224520241958.jpg" alt="고려은단 비타민C 1000 600정, 섭취 전 확인할 함량과 주의점" width="800" height="471" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback.svg'"></span>
         <span class="kicker">리빙</span>
-        <h2>고려은단 비타민C 1000 600정 효능과 하루 권장량 섭취 가이드</h2>
+        <h2>고려은단 비타민C 1000 600정, 섭취 전 확인할 함량과 주의점</h2>
         <time datetime="2026-12-18">2026년 12월 18일</time>
       </a>
-      <div class="side"><h2>최신 주요 기사</h2><ol><li><a href="/p/rkwhr83-224520468012.html"><span class="t">소노벨 비발디파크 객실 가격 및 스키장 리프트권 패키지 가이드</span></a></li><li><a href="/p/all-withyou-224521577347.html"><span class="t">반도체 호황 초과세수 민생지원금 1인당 69만원 지급 가이드</span></a></li><li><a href="/p/rkwhr83-224521656023.html"><span class="t">아산 파라다이스 스파 도고 온천 캐빈파크 카라반 숙박 가이드</span></a></li><li><a href="/p/rkwhr83-224521678160.html"><span class="t">에버랜드 크리스마스 위시 기간 퍼레이드 불꽃쇼 입장권 할인 안내</span></a></li></ol></div>
+      <div class="side"><h2>최신 주요 기사</h2><ol><li><a href="/p/rkwhr83-224520468012.html"><span class="t">겨울 홍천 비발디파크, 리프트 할인과 셔틀·객실 이용 정리</span></a></li><li><a href="/p/all-withyou-224521577347.html"><span class="t">K-보너스 국민배당 1인당 69만원 계산과 쟁점 정리</span></a></li><li><a href="/p/rkwhr83-224521656023.html"><span class="t">아산 도고온천 카라반 숙소, 스파 할인과 대욕장 이용 정리</span></a></li><li><a href="/p/rkwhr83-224521678160.html"><span class="t">에버랜드 겨울 축제 관람 가이드, 산타 행진과 야간 불꽃쇼 일정</span></a></li></ol></div>
     </section>
   <div class="feed-head">
     <h2>최신 기사</h2>
@@ -301,9 +301,7 @@ button{font:inherit}
         var slugs={'여행':'travel','경제':'economy','리빙':'living','쇼핑':'shopping'};
         all.forEach(function(p){p.catSlug=slugs[p.cat]||'';});
         if(all.length){
-          var d0=all[0].date, dt=new Date(d0+'T00:00:00');
-          var wd=['일요일','월요일','화요일','수요일','목요일','금요일','토요일'][dt.getDay()];
-          if(dateEl) dateEl.textContent=dfmt(d0)+' '+wd+' 기준 · 전체 '+all.length.toLocaleString()+'개 기사';
+          // 상단 기준일은 빌드한 날짜(서버가 그린 값)를 그대로 둔다. 기사 날짜로 덮어쓰지 않는다.
           if(countEl) countEl.textContent='전체 '+all.length.toLocaleString()+'개';
         }
         shown=BATCH;

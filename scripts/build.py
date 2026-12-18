@@ -1794,6 +1794,15 @@ FONT_LINK = (
 )
 
 
+def build_day() -> str:
+    """상단 기준일 — 기사 날짜가 아니라 이 빌드를 만든 날(KST)을 쓴다.
+
+    새 글이 아직 없는 아침에도 화면이 전날 날짜에 머물지 않도록 한다(예나님 지시 2026-12-19).
+    깃허브 액션이 하루 세 번 다시 빌드하므로 그때마다 그날 날짜로 바뀐다.
+    """
+    return datetime.now(KST).strftime("%Y-%m-%d")
+
+
 def site_header(cfg: dict, active: str, is_home: bool, latest: str, total: int) -> str:
     word = "<h1 class=\"brand-name\">" if is_home else "<span class=\"brand-name\">"
     word_end = "</h1>" if is_home else "</span>"
@@ -1801,7 +1810,8 @@ def site_header(cfg: dict, active: str, is_home: bool, latest: str, total: int) 
     for c in cfg["categories"]:
         on = ' aria-current="page"' if active == c["name"] else ""
         nav.append(f'<a href="{category_url(cfg, c["name"])}"{on}>{esc(c["name"])}</a>')
-    date_line = f"{fmt_date_ko(latest)} {weekday_ko(latest)} 기준 · 전체 {total:,}개 기사"
+    day = build_day()
+    date_line = f"{fmt_date_ko(day)} {weekday_ko(day)} 기준 · 전체 {total:,}개 기사"
     return f"""<header class="site-head">
   <div class="head-in">
     <a class="brand" href="/" aria-label="{esc(cfg['site']['name'])} 홈">
@@ -1969,9 +1979,7 @@ def render_index(cfg: dict, posts: list[dict], data: dict) -> str:
         var slugs={{'여행':'travel','경제':'economy','리빙':'living','쇼핑':'shopping'}};
         all.forEach(function(p){{p.catSlug=slugs[p.cat]||'';}});
         if(all.length){{
-          var d0=all[0].date, dt=new Date(d0+'T00:00:00');
-          var wd=['일요일','월요일','화요일','수요일','목요일','금요일','토요일'][dt.getDay()];
-          if(dateEl) dateEl.textContent=dfmt(d0)+' '+wd+' 기준 · 전체 '+all.length.toLocaleString()+'개 기사';
+          // 상단 기준일은 빌드한 날짜(서버가 그린 값)를 그대로 둔다. 기사 날짜로 덮어쓰지 않는다.
           if(countEl) countEl.textContent='전체 '+all.length.toLocaleString()+'개';
         }}
         shown=BATCH;
