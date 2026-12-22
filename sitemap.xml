@@ -1,12 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://news.infotoday.kr/</loc><lastmod>2026-12-21</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://news.infotoday.kr/privacy.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://news.infotoday.kr/terms.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://news.infotoday.kr/c/travel.html</loc><lastmod>2026-12-21</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://news.infotoday.kr/c/economy.html</loc><lastmod>2026-12-21</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://news.infotoday.kr/c/living.html</loc><lastmod>2026-12-21</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://news.infotoday.kr/c/shopping.html</loc><lastmod>2026-12-21</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://news.infotoday.kr/</loc><lastmod>2026-12-22</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://news.infotoday.kr/privacy.html</loc><lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://news.infotoday.kr/terms.html</loc><lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://news.infotoday.kr/c/travel.html</loc><lastmod>2026-12-22</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://news.infotoday.kr/c/economy.html</loc><lastmod>2026-12-22</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://news.infotoday.kr/c/living.html</loc><lastmod>2026-12-22</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://news.infotoday.kr/c/shopping.html</loc><lastmod>2026-12-22</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://news.infotoday.kr/p/nj9415-224526304094.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://news.infotoday.kr/p/nj9415-224522243110.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://news.infotoday.kr/p/rkwhr83-224525385585.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://news.infotoday.kr/p/nj9415-224522222598.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://news.infotoday.kr/p/rkwhr83-224525396874.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://news.infotoday.kr/p/all-withyou-224524397886.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://news.infotoday.kr/p/all-withyou-224524393448.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://news.infotoday.kr/p/rkwhr83-224525303862.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://news.infotoday.kr/p/all-withyou-224524389389.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://news.infotoday.kr/p/rkwhr83-224525262248.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
